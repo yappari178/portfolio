@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><style>
+  :root{--ink:#141414;--mute:#8a8a8a;--line:#e3e3e1;--ph:#efefed;--bg:#fbfbfa;--accent:#2f5bff;--pad:22px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e9e6;font-family:"Inter","Noto Sans CJK JP",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .page{width:390px;background:var(--bg);position:relative}
+  .wrap{padding-left:var(--pad);padding-right:var(--pad)}
+  .label{font:500 10px/1 "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .ph{background:var(--ph);position:relative;overflow:hidden}
+  .ph::before,.ph::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top right,transparent calc(50% - .5px),#dcdcd8 50%,transparent calc(50% + .5px)),
+               linear-gradient(to top left,transparent calc(50% - .5px),#dcdcd8 50%,transparent calc(50% + .5px));}
+  .ph span{position:absolute;left:10px;bottom:9px;z-index:1;font:500 9px/1 "Inter";letter-spacing:.14em;color:#a3a3a0;text-transform:uppercase}
+  .mk{position:absolute;z-index:5;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:600 11px/22px "Inter";text-align:center;box-shadow:0 0 0 4px rgba(47,91,255,.15)}
+  section,header,footer{position:relative}
+  header{height:60px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font:600 13px/1 "Inter"}
+  .menu{display:flex;align-items:center;gap:14px;font:400 10px/1 "DejaVu Sans Mono";color:var(--mute)}
+  .burger{width:22px;display:flex;flex-direction:column;gap:6px}.burger i{height:1px;background:var(--ink)}
+  .dot{width:5px;height:5px;border-radius:50%;background:#3bb273;display:inline-block;margin-right:6px}
+  .hero{height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .hero svg{width:340px;height:auto}
+  .hero .tag{margin-top:30px;font:400 12.5px/1.8 "Inter";color:#555;text-align:center}
+  .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent)}
+  .statement{padding-top:90px;padding-bottom:110px}
+  .statement p{margin-top:22px;font:400 25px/1.6 "Noto Sans CJK JP";letter-spacing:.02em}
+  .statement em{display:block;margin-top:22px;font-style:normal;font-size:14px;line-height:2;color:var(--mute)}
+  .shead{display:flex;align-items:baseline;justify-content:space-between;padding-top:16px;border-top:1px solid var(--ink)}
+  .shead h2{font:500 40px/1 "Inter Display","Inter";letter-spacing:-.035em;display:flex;gap:8px}
+  .shead h2 sup{font:500 11px/1 "DejaVu Sans Mono";letter-spacing:0;color:var(--mute);position:relative;top:4px}
+  .shead .num{font:500 11px/1 "DejaVu Sans Mono";color:var(--mute)}
+  .works{padding-top:30px;padding-bottom:100px}
+  .item{margin-top:44px}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+  .meta b{font:500 15px/1.3 "Inter"}
+  .meta span{font:400 11px/1 "Inter";color:var(--mute)}
+  .row{display:grid;grid-template-columns:34px 1fr 50px 20px;align-items:center;height:60px;border-bottom:1px solid var(--line);font:400 14px/1 "Inter"}
+  .row:first-of-type{border-top:1px solid var(--line)}
+  .row .n,.row .y{font:400 10px/1 "DejaVu Sans Mono";color:var(--mute)}
+  .row b{font:500 16px/1 "Inter"}
+  .btn{display:flex;justify-content:center;margin-top:36px}
+  .btn span{font:500 12px/1 "Inter";padding:14px 24px;border:1px solid var(--ink);border-radius:999px}
+  .about{padding-bottom:100px}
+  .about h3{margin-top:24px;font:400 20px/1.7 "Noto Sans CJK JP";letter-spacing:.02em}
+  .about p{margin-top:18px;font:400 13px/2 "Noto Sans CJK JP";color:#555}
+  .tl{margin-top:30px}
+  .tl div{display:grid;grid-template-columns:96px 1fr;padding:14px 0;border-top:1px solid var(--line);font:400 13px/1.5 "Inter"}
+  .tl div:last-child{border-bottom:1px solid var(--line)}
+  .tl .y{font:400 10px/1.9 "DejaVu Sans Mono";color:var(--mute)}
+  .services{padding-bottom:100px}
+  .svc{padding:26px 0;border-bottom:1px solid var(--line)}
+  .svc .top{display:flex;justify-content:space-between;align-items:center}
+  .svc h4{font:500 24px/1.1 "Inter Display","Inter";letter-spacing:-.03em}
+  .svc .pm{font:300 22px/1 "Inter";color:var(--mute)}
+  .svc p{margin-top:14px;font:400 13px/1.9 "Noto Sans CJK JP";color:#555}
+  .tools{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .tools span{font:500 11px/1 "Inter";padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:#666}
+  .contact{background:#141414;color:#f4f4f2;padding-top:90px;padding-bottom:60px}
+  .contact .label{color:#8f8f8c}
+  .contact h2{margin-top:24px;font:500 46px/1.02 "Inter Display","Inter";letter-spacing:-.045em}
+  .mail{margin-top:44px;padding-bottom:16px;border-bottom:1px solid #3a3a3a;display:flex;justify-content:space-between;align-items:center}
+  .mail b{font:400 20px/1 "Inter"}
+  .mail span{font:500 9px/1 "Inter";letter-spacing:.12em;color:#8f8f8c}
+  .sns{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font:500 13px/1 "Inter"}
+  .avail{margin-top:36px;font:400 12px/1 "Inter";color:#bdbdba}
+  footer{background:#141414;padding-bottom:30px}
+  footer .in{border-top:1px solid #2c2c2c;padding-top:30px;display:flex;flex-direction:column;align-items:center;gap:18px}
+  footer svg{width:130px;height:auto}
+  footer .row2{display:flex;justify-content:space-between;width:100%}
+  /* overlay menu */
+  .overlay{width:390px;height:844px;background:#141414;color:#f4f4f2;position:relative}
+  .overlay header .logo{color:#f4f4f2}
+  .overlay nav{padding:80px 22px 0;display:flex;flex-direction:column;gap:6px}
+  .overlay nav a{font:500 52px/1.15 "Inter Display","Inter";letter-spacing:-.04em;display:flex;align-items:baseline;gap:12px}
+  .overlay nav a sup{font:400 11px/1 "DejaVu Sans Mono";color:#8f8f8c;letter-spacing:0}
+  .overlay .bottom{position:absolute;bottom:34px;left:22px;right:22px;display:flex;justify-content:space-between;font:500 12px/1 "Inter";color:#bdbdba}
+
+  .role{margin-top:30px;font:500 15px/1.5 "Inter";text-align:center}.role span{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+  .status{margin-top:16px;display:inline-flex;align-items:center;font:400 11.5px/1 "Noto Sans CJK JP";color:#555;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .resume{font:500 10px/1 "Inter";padding:8px 11px;border:1px solid var(--ink);border-radius:999px;color:var(--ink)}
+  .intro{padding-top:90px;padding-bottom:90px}
+  .intro h3{margin-top:20px;font:400 21px/1.75 "Noto Sans CJK JP";letter-spacing:.02em}
+  .st{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+  .st .n{font:400 10px/1 "DejaVu Sans Mono";color:var(--mute)} .st h4{margin-top:10px;font:500 16px/1.5 "Noto Sans CJK JP"} .st p{margin-top:6px;font:400 12.5px/1.9 "Noto Sans CJK JP";color:#555}
+  .case{margin-top:40px}
+  .idx{display:block;margin-top:16px;font:400 10px/1 "DejaVu Sans Mono";color:var(--mute)}
+  .case h3{margin-top:10px;font:500 24px/1.15 "Inter Display","Inter";letter-spacing:-.03em}
+  .case .lead{margin-top:10px;font:400 12.5px/1.9 "Noto Sans CJK JP";color:#555}
+  .facts{margin-top:16px}.facts div{display:grid;grid-template-columns:70px 1fr;padding:9px 0;border-top:1px solid var(--line);font:400 12px/1.5 "Inter","Noto Sans CJK JP"}
+  .facts div:last-child{border-bottom:1px solid var(--line)} .facts b{font:500 9px/1.9 "Inter";letter-spacing:.12em;color:var(--mute)}
+  .kpi{margin-top:16px;display:flex;gap:26px}.kpi b{display:block;font:500 26px/1 "Inter Display","Inter";letter-spacing:-.03em}.kpi span{display:block;margin-top:6px;font:400 10.5px/1.3 "Noto Sans CJK JP";color:var(--mute)}
+  .read{display:inline-block;margin-top:18px;font:500 12px/1 "Inter";border-bottom:1px solid var(--ink);padding-bottom:5px}
+  .job{padding:22px 0;border-bottom:1px solid var(--line)}
+  .job .y{font:400 10px/1 "DejaVu Sans Mono";color:var(--mute)} .job b{display:block;margin-top:10px;font:500 18px/1.3 "Inter"} .job .r{display:block;margin-top:6px;font:400 12px/1.5 "Noto Sans CJK JP";color:var(--mute)}
+  .job ul{margin-top:12px;list-style:none}.job li{font:400 12.5px/1.9 "Noto Sans CJK JP";color:#444;padding-left:16px;position:relative}.job li::before{content:"—";position:absolute;left:0;color:#bbb}
+  .skg{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+  .skg h4{font:500 9.5px/1 "Inter";letter-spacing:.14em;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+  .skg ul{margin-top:12px;list-style:none}.skg li{font:400 13px/2 "Inter","Noto Sans CJK JP"}
+  .looking{margin-top:26px;padding:20px;background:#f3f3f1}.looking h5{font:500 9.5px/1 "Inter";letter-spacing:.14em;color:var(--mute)}
+  .looking p{margin-top:10px !important;font:400 13px/1.9 "Noto Sans CJK JP";color:#333 !important}
+  .cb{margin-top:14px;border:1px solid #3a3a3a;padding:18px 18px;display:flex;justify-content:space-between;align-items:center}
+  .cb span{font:500 9px/1 "Inter";letter-spacing:.14em;color:#8f8f8c;display:block;margin-bottom:10px}.cb b{font:400 17px/1 "Inter","Noto Sans CJK JP"}
+  .cb.main{background:#f4f4f2;color:#141414;border-color:#f4f4f2}
+
+.f2{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #141414;position:relative}
+.f2 div{padding:14px 0;border-bottom:1px solid var(--line)}.f2 div:nth-child(odd){padding-right:10px}.f2 div:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+.f2 b{display:block;font:500 9px/1 Inter;letter-spacing:.14em;color:var(--mute)}.f2 span{display:block;margin-top:8px;font:500 13.5px/1.4 Inter,"Noto Sans CJK JP"}
+.bw{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.bw .bar{height:24px;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid var(--line);background:#fafaf9}.bw .bar i{width:7px;height:7px;border-radius:50%;background:#e2e2df}
+.mk2{position:absolute;z-index:6;height:22px;padding:0 8px;border-radius:11px;background:#ff5a1f;color:#fff;font:600 10px/22px Inter;box-shadow:0 0 0 4px rgba(255,90,31,.15)}
+</style></head>
+<body>
+<div style="display:flex;gap:60px;align-items:flex-start">
+<div class="page" id="sp">
+  <header class="wrap"><div class="logo">Taishi Inaba</div><div class="menu"><span style="font:500 10px/1 Inter;color:#141414">GitHub</span><span class="resume">Résumé ↓</span><div class="burger"><i></i><i></i></div></div>
+    <div class="mk" style="left:126px;top:19px">A</div></header>
+  <section class="hero wrap">
+    <svg viewBox="130 120 1980 530"><path fill="#141414" fill-rule="evenodd" d="M1018.0 358.0 L1014.5 358.6 L1011.1 360.8 L1008.7 364.0 L1007.6 367.5 L1008.0 370.5 L1009.8 374.0 L1012.5 376.2 L1015.5 377.3 L1019.0 377.0 L1023.0 375.0 L1025.7 372.0 L1026.9 368.5 L1026.5 364.0 L1024.8 361.1 L1022.0 359.0ZM779.5 351.7 L775.5 351.0 L771.0 352.0 L767.1 354.6 L765.0 357.5 L763.3 361.5 L763.4 365.5 L765.2 369.0 L768.0 371.2 L771.5 372.3 L777.0 371.4 L781.5 369.0 L784.3 366.0 L785.8 361.5 L785.4 358.0 L783.2 354.2ZM1075.5 424.0 L1074.4 422.5 L1072.0 422.0 L1019.5 427.9 L995.5 431.6 L986.0 432.5 L979.0 432.2 L976.8 431.3 L976.3 429.5 L977.4 427.5 L982.4 421.5 L983.4 418.5 L983.2 414.5 L982.0 412.0 L980.0 410.0 L977.0 408.7 L974.5 408.5 L970.0 409.5 L942.0 423.1 L926.5 430.0 L918.0 433.0 L911.6 434.5 L910.7 433.7 L910.8 432.5 L917.5 421.0 L918.9 416.5 L918.8 413.5 L917.5 409.5 L914.9 406.3 L911.0 404.0 L906.5 402.9 L899.5 403.5 L886.5 407.3 L874.5 412.0 L858.5 419.6 L856.3 419.8 L857.0 417.5 L860.8 413.0 L868.0 405.9 L888.5 392.7 L925.5 367.0 L943.0 352.0 L951.3 343.5 L954.2 339.5 L955.6 336.0 L955.9 333.0 L954.9 328.0 L953.2 325.0 L950.0 322.3 L946.5 321.0 L943.0 320.6 L937.5 321.8 L928.0 325.9 L919.0 331.2 L909.5 338.1 L899.0 347.0 L881.0 364.0 L862.3 384.5 L845.5 404.4 L833.5 412.0 L819.5 419.1 L817.7 419.3 L816.8 418.7 L814.9 411.5 L813.3 409.0 L810.5 406.6 L804.5 404.0 L800.5 403.5 L796.5 403.8 L788.0 405.8 L774.5 410.6 L720.0 433.3 L713.2 435.5 L712.7 434.4 L714.0 432.5 L722.0 425.4 L727.8 421.7 L730.0 418.0 L729.9 414.0 L727.4 409.8 L724.0 408.0 L719.5 407.6 L714.5 409.4 L693.0 421.1 L674.0 430.1 L656.0 437.9 L647.7 440.5 L647.1 439.7 L648.0 438.0 L658.0 428.0 L670.2 418.4 L672.2 414.5 L672.1 410.5 L670.9 407.5 L669.4 405.8 L665.2 403.0 L660.0 397.6 L657.0 396.0 L648.5 394.5 L635.5 395.3 L620.5 398.4 L599.0 405.6 L583.5 412.4 L564.0 422.7 L551.0 430.9 L542.0 437.5 L534.5 444.0 L529.3 449.5 L524.7 455.5 L523.0 459.0 L522.5 462.5 L523.1 466.0 L524.5 469.0 L527.7 473.4 L531.0 476.0 L536.0 478.3 L540.0 479.2 L550.5 479.2 L565.5 475.6 L579.0 470.5 L593.5 463.8 L622.0 447.9 L624.3 448.7 L628.2 455.0 L632.5 458.4 L637.0 459.8 L644.5 459.8 L651.0 458.2 L659.5 455.0 L685.5 442.2 L688.0 441.5 L689.9 442.2 L692.6 448.5 L696.5 452.2 L702.5 454.4 L710.0 454.3 L726.5 448.8 L767.0 431.6 L788.0 423.7 L791.8 423.0 L792.5 423.8 L791.8 425.5 L780.9 439.0 L762.0 452.7 L757.7 458.0 L756.8 460.5 L756.8 463.0 L759.0 468.5 L762.5 471.5 L767.5 472.4 L772.0 471.2 L778.0 467.7 L786.0 462.0 L797.0 452.5 L811.0 443.0 L812.2 442.8 L812.8 443.3 L812.1 447.5 L812.3 450.0 L813.2 452.5 L815.2 455.4 L820.0 458.4 L823.0 459.0 L825.5 458.7 L829.5 456.8 L849.0 443.1 L862.5 435.4 L878.5 427.5 L893.5 422.3 L895.0 422.5 L895.4 423.6 L891.7 430.0 L890.5 433.5 L890.0 439.0 L890.9 443.0 L893.1 446.5 L896.5 449.4 L901.5 451.9 L905.5 452.5 L913.5 451.9 L923.5 448.8 L954.0 434.7 L956.4 435.6 L959.1 441.0 L962.5 444.6 L966.5 447.3 L970.0 448.7 L974.5 449.8 L981.5 450.5 L996.0 449.2 L1013.5 445.4 L1032.5 440.2 L1073.0 426.6 L1074.7 425.5ZM637.1 411.5 L636.0 413.4 L621.0 423.5 L608.0 433.8 L601.0 442.0 L589.0 448.8 L573.0 456.0 L560.0 460.7 L547.5 463.0 L545.5 462.9 L544.3 462.0 L544.3 460.0 L545.7 457.5 L552.0 450.8 L565.5 440.3 L580.5 431.4 L592.0 425.5 L611.0 417.8 L621.5 414.4 L635.5 411.1ZM925.8 347.0 L925.3 348.5 L923.0 350.8 L914.5 357.5 L912.6 357.9 L913.5 356.3 L924.0 347.6ZM1074.2 515.0 L1076.5 521.5 L1080.0 525.5 L1087.0 529.3 L1096.0 531.0 L1107.5 530.3 L1118.5 527.7 L1130.0 523.5 L1141.0 518.1 L1160.5 506.2 L1181.5 490.2 L1202.0 472.0 L1258.0 418.9 L1261.0 416.5 L1264.5 415.3 L1288.5 414.0 L1300.5 415.0 L1302.4 415.8 L1303.2 417.1 L1302.9 419.0 L1300.4 422.5 L1290.0 433.0 L1267.0 452.7 L1263.6 456.5 L1262.6 458.5 L1262.3 461.0 L1262.7 463.5 L1264.3 467.0 L1267.5 470.3 L1270.0 471.5 L1272.5 471.8 L1277.5 470.1 L1304.0 451.8 L1321.5 441.0 L1336.0 433.4 L1349.0 427.5 L1349.8 427.8 L1349.9 429.0 L1344.5 438.0 L1343.6 441.5 L1343.8 444.0 L1346.0 449.0 L1348.6 452.4 L1352.0 454.9 L1356.5 456.5 L1360.5 456.8 L1366.5 455.3 L1390.0 445.5 L1391.6 446.3 L1394.0 452.0 L1398.5 456.5 L1405.0 459.0 L1411.0 459.2 L1419.5 457.3 L1430.5 452.9 L1442.5 447.0 L1458.5 437.6 L1459.8 437.6 L1461.0 438.2 L1464.2 442.5 L1468.0 445.5 L1471.0 446.9 L1475.0 447.5 L1480.0 447.3 L1484.5 446.2 L1501.0 439.5 L1503.4 439.0 L1504.3 439.5 L1504.9 440.5 L1505.2 446.0 L1506.4 450.5 L1508.8 455.0 L1512.5 459.4 L1516.5 462.5 L1521.5 464.7 L1526.0 465.7 L1531.5 466.0 L1538.0 465.0 L1543.0 463.5 L1551.0 460.1 L1559.0 456.0 L1572.5 447.0 L1587.8 433.5 L1589.8 432.5 L1590.9 433.5 L1591.3 438.0 L1592.2 440.5 L1593.6 443.0 L1596.5 446.0 L1602.5 449.4 L1611.5 451.0 L1622.0 449.5 L1633.0 445.9 L1645.0 440.7 L1667.0 428.6 L1668.5 428.2 L1670.1 428.8 L1674.5 433.9 L1679.0 437.3 L1684.0 440.0 L1690.0 442.2 L1703.5 444.6 L1719.5 445.0 L1799.5 434.4 L1860.5 428.5 L1896.5 426.0 L1969.0 422.5 L2015.5 421.5 L2050.0 420.0 L2080.5 420.0 L2088.5 418.8 L2090.5 417.3 L2091.1 415.0 L2090.5 413.6 L2089.0 412.1 L2084.5 410.9 L2049.0 408.0 L2022.0 407.0 L1971.5 407.0 L1966.0 407.5 L1952.0 407.5 L1894.5 410.0 L1842.0 413.5 L1785.0 418.9 L1730.0 426.2 L1716.5 427.5 L1711.0 427.5 L1698.5 425.9 L1693.5 424.5 L1689.5 422.5 L1687.4 420.5 L1686.5 418.5 L1688.5 409.5 L1687.8 406.5 L1686.2 404.1 L1674.5 396.0 L1670.0 394.5 L1663.5 393.5 L1651.5 394.2 L1640.0 396.8 L1622.0 404.2 L1612.5 409.6 L1610.0 410.4 L1601.5 410.8 L1599.8 409.4 L1598.9 402.0 L1596.7 398.0 L1593.0 395.0 L1590.0 393.9 L1585.5 393.2 L1584.6 391.9 L1586.0 389.7 L1599.5 378.0 L1615.0 363.0 L1625.0 351.5 L1629.3 345.5 L1633.1 339.0 L1635.1 334.0 L1636.0 328.5 L1635.6 325.0 L1634.4 321.5 L1632.4 318.6 L1629.0 316.2 L1625.5 315.0 L1621.5 314.6 L1611.0 317.0 L1603.5 320.4 L1596.0 324.5 L1581.0 335.1 L1565.0 349.0 L1548.5 366.0 L1537.6 379.0 L1522.8 399.0 L1512.0 417.0 L1508.0 420.2 L1490.5 427.7 L1481.0 430.5 L1479.0 430.5 L1477.9 429.7 L1477.8 428.5 L1481.0 423.0 L1482.3 418.5 L1481.9 415.0 L1479.8 411.3 L1471.0 405.1 L1467.0 403.2 L1458.0 401.5 L1452.0 401.9 L1443.0 403.5 L1431.0 407.5 L1420.0 413.0 L1404.0 422.6 L1380.5 432.4 L1370.5 436.0 L1368.7 436.1 L1368.1 435.3 L1368.8 433.5 L1377.8 422.0 L1380.1 418.0 L1380.9 415.0 L1380.6 411.5 L1379.1 408.0 L1376.5 405.3 L1373.5 403.5 L1370.5 402.7 L1368.0 402.7 L1360.5 404.8 L1346.0 410.5 L1324.1 420.7 L1322.8 419.8 L1322.6 414.5 L1321.4 410.0 L1318.9 406.6 L1315.5 404.1 L1306.0 401.1 L1301.0 400.3 L1284.5 399.1 L1282.6 398.0 L1284.0 395.5 L1302.5 377.5 L1334.3 343.0 L1346.1 327.5 L1353.9 315.5 L1357.6 308.5 L1361.3 299.5 L1363.0 290.5 L1362.5 284.0 L1359.7 277.0 L1355.0 271.6 L1352.0 269.4 L1348.0 267.4 L1340.5 265.1 L1328.0 263.5 L1320.0 263.8 L1302.5 266.6 L1283.0 271.8 L1262.0 280.0 L1242.0 289.9 L1224.5 300.1 L1208.0 311.5 L1194.0 322.7 L1180.5 335.5 L1170.8 346.5 L1160.8 359.5 L1156.0 367.0 L1149.6 380.0 L1146.1 391.5 L1145.0 400.5 L1146.0 409.0 L1148.8 416.0 L1153.5 421.8 L1158.5 425.2 L1166.0 428.0 L1173.5 429.0 L1187.0 427.7 L1229.5 419.8 L1232.1 420.0 L1232.1 421.5 L1205.0 448.0 L1185.5 466.1 L1168.0 481.4 L1150.0 494.7 L1132.0 505.6 L1116.0 512.7 L1103.5 515.8 L1096.5 516.0 L1092.5 515.1 L1090.7 513.4 L1090.2 511.5 L1091.0 508.5 L1093.5 503.5 L1097.2 498.5 L1103.5 491.5 L1111.0 484.7 L1122.0 476.3 L1134.5 468.1 L1153.5 457.1 L1171.5 447.5 L1172.9 445.9 L1172.9 444.2 L1171.5 443.2 L1169.0 443.1 L1152.0 447.8 L1134.5 454.9 L1123.0 461.1 L1113.0 467.3 L1102.5 475.1 L1091.5 484.5 L1085.8 490.5 L1080.3 497.5 L1077.4 502.5 L1074.5 510.5ZM1455.8 417.5 L1455.6 418.8 L1454.5 420.1 L1439.5 431.6 L1421.5 439.8 L1414.5 441.8 L1412.6 441.4 L1413.1 439.0 L1416.5 435.7 L1433.5 423.5 L1441.0 420.1 L1446.0 418.5 L1453.5 417.1ZM1661.3 408.6 L1660.5 410.5 L1649.0 418.5 L1643.4 423.7 L1639.5 426.1 L1632.0 429.5 L1621.5 433.0 L1613.5 434.4 L1612.1 434.2 L1611.4 433.5 L1612.2 431.0 L1616.0 427.2 L1623.0 421.8 L1630.5 417.4 L1637.5 414.2 L1648.0 410.4 L1657.5 408.2 L1660.0 408.0ZM1572.6 401.6 L1572.0 407.5 L1572.4 410.5 L1574.2 415.0 L1576.8 419.0 L1577.3 421.0 L1576.1 423.5 L1572.5 427.5 L1566.0 433.1 L1556.5 439.4 L1550.0 443.1 L1541.5 447.0 L1535.0 449.0 L1530.5 449.5 L1527.5 448.9 L1524.7 446.9 L1523.0 444.0 L1522.7 440.0 L1524.6 433.5 L1527.1 429.8 L1552.0 414.7 L1570.0 402.0 L1571.5 401.4ZM1615.8 334.3 L1615.9 335.5 L1614.9 337.5 L1606.9 349.0 L1590.5 366.0 L1570.5 382.5 L1548.0 398.0 L1546.6 398.0 L1546.5 397.0 L1547.3 395.5 L1558.7 381.0 L1572.5 365.5 L1580.0 358.0 L1592.0 347.6 L1600.5 341.3 L1611.0 335.3 L1614.0 334.1ZM1343.9 284.1 L1345.1 287.0 L1345.5 290.0 L1345.0 293.5 L1343.4 298.5 L1336.4 312.0 L1327.0 325.5 L1314.2 341.0 L1300.5 356.0 L1267.0 389.5 L1255.0 400.7 L1252.0 402.0 L1226.0 406.2 L1180.0 415.2 L1173.5 415.5 L1169.0 414.8 L1166.0 413.5 L1163.0 410.5 L1161.0 405.5 L1160.5 401.0 L1161.5 393.0 L1166.3 380.0 L1172.8 368.5 L1183.2 354.5 L1194.5 342.5 L1208.5 330.2 L1220.0 321.4 L1234.0 312.1 L1258.0 298.9 L1278.0 290.2 L1294.5 284.5 L1310.0 280.7 L1322.0 279.0 L1328.5 279.0 L1336.0 280.0 L1341.0 281.7ZM1128.3 226.0 L1124.1 219.5 L1120.2 214.5 L1116.0 210.0 L1108.5 203.6 L1094.0 194.0 L1085.0 189.4 L1073.0 184.0 L1052.5 176.8 L1023.0 168.6 L998.0 163.1 L957.0 156.2 L920.5 151.3 L877.5 147.0 L846.0 144.5 L796.0 142.0 L759.5 141.0 L698.0 141.0 L692.5 141.5 L654.5 142.0 L593.5 145.0 L551.5 148.0 L508.0 152.3 L442.0 160.3 L404.5 165.8 L372.5 171.7 L336.0 179.6 L308.0 186.9 L278.0 195.8 L255.5 203.6 L220.0 218.1 L203.0 226.4 L183.5 237.9 L169.5 248.2 L162.7 254.5 L158.0 260.0 L154.0 266.0 L151.2 272.5 L149.7 278.5 L149.5 284.0 L150.0 288.0 L152.2 294.5 L154.8 299.0 L160.5 306.0 L166.5 311.7 L175.5 318.6 L194.5 329.6 L212.0 337.4 L236.0 345.7 L260.0 351.8 L294.0 357.1 L322.0 359.5 L351.0 360.5 L396.5 359.5 L432.0 357.5 L459.5 355.1 L484.5 352.2 L534.0 344.7 L586.5 335.9 L588.3 336.2 L588.1 337.2 L564.5 354.6 L542.5 372.8 L518.5 395.0 L501.0 412.5 L468.8 448.0 L452.7 467.0 L435.1 489.0 L414.8 516.5 L403.6 533.5 L387.4 561.5 L380.0 577.0 L373.5 594.5 L371.0 608.5 L371.3 616.0 L372.5 622.5 L374.7 628.5 L377.1 631.9 L380.5 634.2 L384.5 635.0 L388.0 634.2 L390.9 632.3 L393.4 629.0 L396.5 623.0 L398.6 617.0 L399.9 610.5 L398.8 609.0 L394.8 608.2 L393.9 606.0 L397.8 593.0 L403.0 579.5 L409.9 564.5 L426.6 534.5 L443.4 509.0 L465.5 479.5 L499.2 440.0 L516.0 422.0 L539.0 399.0 L566.0 375.2 L584.0 361.4 L609.0 345.0 L633.5 332.5 L645.5 328.5 L653.5 327.5 L672.5 327.5 L684.0 328.4 L695.0 326.7 L699.0 325.0 L702.0 322.0 L703.4 318.5 L702.8 315.0 L699.9 310.9 L695.0 308.3 L686.5 306.3 L676.0 305.5 L665.0 306.8 L642.5 311.1 L591.0 317.3 L496.5 332.7 L467.0 336.7 L435.5 340.0 L395.5 343.0 L369.0 344.0 L350.0 344.0 L321.5 343.0 L289.0 339.7 L268.0 336.3 L254.5 333.4 L235.5 328.2 L221.5 323.4 L205.5 316.9 L194.0 311.0 L182.5 303.5 L174.7 296.5 L170.6 290.5 L169.2 287.0 L168.5 283.0 L169.6 277.0 L172.5 271.0 L176.2 266.0 L183.0 259.2 L194.5 250.4 L206.5 243.0 L218.5 236.6 L234.0 229.5 L263.0 218.1 L292.0 208.5 L329.5 198.1 L370.0 189.2 L405.5 182.7 L467.0 173.8 L508.0 168.9 L553.5 164.5 L613.5 160.5 L662.5 158.5 L717.0 157.7 L756.0 158.0 L806.0 159.5 L866.5 163.5 L911.5 167.8 L953.0 173.4 L993.0 180.2 L1032.0 189.0 L1050.0 194.3 L1071.5 202.0 L1090.0 211.0 L1102.5 219.8 L1110.1 228.0 L1113.9 234.0 L1115.6 238.5 L1116.9 243.5 L1117.0 250.5 L1116.4 255.0 L1114.8 260.5 L1109.9 270.0 L1102.3 280.5 L1090.5 293.0 L1068.0 312.4 L1045.0 329.0 L1043.5 331.3 L1043.9 332.0 L1045.0 332.2 L1054.0 329.4 L1073.5 321.1 L1089.5 311.8 L1099.0 305.0 L1107.0 298.2 L1115.0 290.0 L1121.0 283.0 L1124.5 278.0 L1129.2 269.5 L1132.1 262.0 L1133.7 255.0 L1134.4 247.5 L1133.3 239.5 L1131.5 233.0Z"/></svg>
+    <p class="role">Frontend Engineer<span>with a background in design</span></p>
+    <span class="status"><span class="dot"></span>現在、新しいポジションを探しています</span>
+    <div class="scroll label">Scroll<i></i></div>
+  </section>
+  <section class="intro wrap">
+    <span class="label">(Profile)</span>
+    <h3>東京の制作会社でWebサイトの実装を担当している、フロントエンドエンジニアです。</h3>
+    <div class="st"><span class="n">01</span><h4>デザインの意図を汲んだ実装</h4><p>デザイン専門学校の出身。余白や動きまで意図を理解して再現します。</p></div>
+    <div class="st"><span class="n">02</span><h4>運用まで見据えたコード</h4><p>公開後の改修や更新のしやすさまで考えて組みます。</p></div>
+    <div class="st"><span class="n">03</span><h4>気づかれない部分の改善</h4><p>表示速度や操作感など、体験を左右する部分を整えます。</p></div>
+    <div class="f2"><div><b>ROLE</b><span>Frontend Engineer</span></div><div><b>EXPERIENCE</b><span>実務 00年</span></div><div><b>MAIN STACK</b><span>HTML / CSS / JS</span></div><div><b>LOCATION</b><span>東京</span></div><div style="grid-column:1/3;border-left:0;padding-left:0"><b>AVAILABLE</b><span>2027.04〜（応相談）</span></div>
+      <div class="mk2" style="left:-8px;top:-11px;padding:0 7px;border:0">B</div></div>
+  </section>
+  <section class="works wrap">
+    <div class="shead"><h2>Works<sup>(03)</sup></h2><span class="num">01 / 05</span></div>
+    <div class="case" style="position:relative">
+      <div class="bw"><div class="bar"><i></i><i></i><i></i></div><div class="ph" style="height:236px"><span>Screen recording</span></div></div>
+      <span class="idx">Case 01 — Corporate site — 2025</span><h3>Project Title One</h3>
+      <p class="lead">プロジェクトの概要が1〜2行で入ります。</p>
+      <div class="facts"><div><b>ROLE</b><span>フロントエンド実装、CMS構築</span></div><div><b>STACK</b><span>Next.js / TypeScript / microCMS</span></div><div><b>POINT</b><span>スクロール演出、画像の最適化</span></div></div>
+      <div class="kpi"><div><b>00→00</b><span>Lighthouse Performance</span></div><div><b>0.0s</b><span>LCP（改善後）</span></div></div>
+      <span class="read">Live site ↗</span>　<span class="read">Case study →</span>
+      <div class="mk" style="right:-8px;top:250px">B</div>
+    </div>
+    <div class="case">
+      <div class="bw"><div class="bar"><i></i><i></i><i></i></div><div class="ph" style="height:236px"><span>Screen recording</span></div></div>
+      <span class="idx">Case 02 — Recruit site — 2024</span><h3>Project Title Two</h3>
+      <p class="lead">プロジェクトの概要が1〜2行で入ります。</p>
+      <div class="facts"><div><b>ROLE</b><span>実装、WordPressテーマ開発</span></div><div><b>STACK</b><span>WordPress / PHP / GSAP</span></div></div>
+      <span class="read">Read case study →</span>
+    </div>
+    <div style="margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div><div class="ph" style="height:130px"><span>Case 03</span></div><div class="meta"><b style="font-size:13px">個人開発</b></div><span class="label" style="font-size:8.5px">React / Sanity</span></div>
+      <div><div class="ph" style="height:130px"><span>Other</span></div><div class="meta"><b style="font-size:13px">その他の実績</b></div><span class="label" style="font-size:8.5px">NDA含む一覧</span></div>
+    </div>
+    <p class="label" style="margin-top:24px;line-height:1.7">(非公開の案件は面談時にご説明します)</p>
+  </section>
+  <section class="services wrap" style="padding-bottom:90px">
+    <div class="shead"><h2>Skills</h2><span class="num">02 / 05</span></div>
+    <div style="margin-top:20px;display:flex;gap:14px;font:400 10px/1 'Noto Sans CJK JP';color:#777"><span>● 実務で主に使用</span><span style="color:#9a9a96">● 実務経験あり</span><span>○ 学習中</span></div>
+    <div class="skg">
+      <div><h4>MARKUP / STYLE</h4><ul><li>● HTML</li><li>● CSS / Sass</li><li style="color:#777">● Tailwind CSS</li></ul></div>
+      <div><h4>JAVASCRIPT</h4><ul><li>● JavaScript</li><li style="color:#777">● TypeScript</li><li style="color:#777">● React / Next.js</li></ul></div>
+      <div><h4>CMS / INFRA</h4><ul><li>● WordPress</li><li style="color:#777">● microCMS</li><li>○ Sanity</li></ul></div>
+      <div><h4>TOOLS / DESIGN</h4><ul><li>● Git / GitHub</li><li>● Figma</li><li style="color:#777">● Claude Code</li></ul></div>
+    </div>
+  </section>
+  <section class="services wrap" style="padding-bottom:90px;position:relative">
+    <div class="shead"><h2>This Site</h2><span class="num">03 / 05</span></div>
+    <p style="margin-top:22px;font:400 19px/1.7 'Noto Sans CJK JP'">このサイト自体も、<br>ひとつの作品です。</p>
+    <p style="margin-top:12px;font:400 12.5px/1.9 'Noto Sans CJK JP';color:#555">冒頭のサインは、手書きの画像から線の骨格と書き順を割り出し、SVGで1画ずつ描いています。</p>
+    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:#fff;border:1px solid var(--line);padding:8px"><img src="pipe_1.png" style="width:100%;display:block"></div>
+      <div style="background:#fff;border:1px solid var(--line);padding:8px"><img src="pipe_2.png" style="width:100%;display:block"></div>
+      <div style="background:#fff;border:1px solid var(--line);padding:8px"><img src="pipe_3.png" style="width:100%;display:block"></div>
+      <div style="background:#fff;border:1px solid var(--line);padding:8px"><img src="pipe_4.png" style="width:100%;display:block"></div>
+    </div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div style="border:1px solid var(--line);background:#fff;padding:12px 4px"><b style="font:500 22px/1 Inter">100</b><div class="label" style="margin-top:6px;font-size:8px">Perf.</div></div>
+      <div style="border:1px solid var(--line);background:#fff;padding:12px 4px"><b style="font:500 22px/1 Inter">100</b><div class="label" style="margin-top:6px;font-size:8px">A11y</div></div>
+      <div style="border:1px solid var(--line);background:#fff;padding:12px 4px"><b style="font:500 22px/1 Inter">100</b><div class="label" style="margin-top:6px;font-size:8px">Best Pr.</div></div>
+    </div>
+    <span class="read">View source on GitHub ↗</span>
+    <div class="mk" style="right:14px;top:62px">C</div>
+  </section>
+  <section class="about wrap">
+    <div class="shead"><h2>About</h2><span class="num">04 / 05</span></div>
+    <div class="ph" style="height:340px;margin-top:26px"><span>Portrait — 4:5</span></div>
+    <h3>デザインを学び、いまはコードで形にしています。</h3>
+    <div class="tl" style="margin-top:20px"><div><span class="y">Now</span><span>制作会社 — フロントエンドエンジニア</span></div><div><span class="y">2012</span><span>上京、Web制作の仕事へ</span></div><div><span class="y">—</span><span>福岡デザイン専門学校 卒業</span></div></div>
+    <div class="looking" style="position:relative"><h5>(WHAT I’M LOOKING FOR)</h5><p>「どう作るか」「どう改善するか」から関われるチームを探しています。</p></div>
+  </section>
+  <section class="contact"><div class="wrap">
+    <span class="label">(Contact) — 05 / 05</span>
+    <h2>Thank you for visiting.</h2>
+    <p style="margin-top:18px;font:400 13px/1.9 'Noto Sans CJK JP';color:#bdbdba">カジュアル面談のご相談も歓迎です。</p>
+    <div style="margin-top:26px">
+      <div class="cb main"><div><span style="color:#777">EMAIL</span><b>hello@example.com</b></div><b>↗</b></div>
+      <div class="cb"><div><span>RÉSUMÉ</span><b>職務経歴書（PDF）</b></div><b>↓</b></div>
+      <div class="cb"><div><span>CODE</span><b>GitHub</b></div><b>↗</b></div>
+    </div>
+  </div></section>
+  <footer><div class="wrap in">
+    <svg viewBox="130 120 1980 530"><path fill="#f4f4f2" fill-rule="evenodd" d="M1018.0 358.0 L1014.5 358.6 L1011.1 360.8 L1008.7 364.0 L1007.6 367.5 L1008.0 370.5 L1009.8 374.0 L1012.5 376.2 L1015.5 377.3 L1019.0 377.0 L1023.0 375.0 L1025.7 372.0 L1026.9 368.5 L1026.5 364.0 L1024.8 361.1 L1022.0 359.0ZM779.5 351.7 L775.5 351.0 L771.0 352.0 L767.1 354.6 L765.0 357.5 L763.3 361.5 L763.4 365.5 L765.2 369.0 L768.0 371.2 L771.5 372.3 L777.0 371.4 L781.5 369.0 L784.3 366.0 L785.8 361.5 L785.4 358.0 L783.2 354.2ZM1075.5 424.0 L1074.4 422.5 L1072.0 422.0 L1019.5 427.9 L995.5 431.6 L986.0 432.5 L979.0 432.2 L976.8 431.3 L976.3 429.5 L977.4 427.5 L982.4 421.5 L983.4 418.5 L983.2 414.5 L982.0 412.0 L980.0 410.0 L977.0 408.7 L974.5 408.5 L970.0 409.5 L942.0 423.1 L926.5 430.0 L918.0 433.0 L911.6 434.5 L910.7 433.7 L910.8 432.5 L917.5 421.0 L918.9 416.5 L918.8 413.5 L917.5 409.5 L914.9 406.3 L911.0 404.0 L906.5 402.9 L899.5 403.5 L886.5 407.3 L874.5 412.0 L858.5 419.6 L856.3 419.8 L857.0 417.5 L860.8 413.0 L868.0 405.9 L888.5 392.7 L925.5 367.0 L943.0 352.0 L951.3 343.5 L954.2 339.5 L955.6 336.0 L955.9 333.0 L954.9 328.0 L953.2 325.0 L950.0 322.3 L946.5 321.0 L943.0 320.6 L937.5 321.8 L928.0 325.9 L919.0 331.2 L909.5 338.1 L899.0 347.0 L881.0 364.0 L862.3 384.5 L845.5 404.4 L833.5 412.0 L819.5 419.1 L817.7 419.3 L816.8 418.7 L814.9 411.5 L813.3 409.0 L810.5 406.6 L804.5 404.0 L800.5 403.5 L796.5 403.8 L788.0 405.8 L774.5 410.6 L720.0 433.3 L713.2 435.5 L712.7 434.4 L714.0 432.5 L722.0 425.4 L727.8 421.7 L730.0 418.0 L729.9 414.0 L727.4 409.8 L724.0 408.0 L719.5 407.6 L714.5 409.4 L693.0 421.1 L674.0 430.1 L656.0 437.9 L647.7 440.5 L647.1 439.7 L648.0 438.0 L658.0 428.0 L670.2 418.4 L672.2 414.5 L672.1 410.5 L670.9 407.5 L669.4 405.8 L665.2 403.0 L660.0 397.6 L657.0 396.0 L648.5 394.5 L635.5 395.3 L620.5 398.4 L599.0 405.6 L583.5 412.4 L564.0 422.7 L551.0 430.9 L542.0 437.5 L534.5 444.0 L529.3 449.5 L524.7 455.5 L523.0 459.0 L522.5 462.5 L523.1 466.0 L524.5 469.0 L527.7 473.4 L531.0 476.0 L536.0 478.3 L540.0 479.2 L550.5 479.2 L565.5 475.6 L579.0 470.5 L593.5 463.8 L622.0 447.9 L624.3 448.7 L628.2 455.0 L632.5 458.4 L637.0 459.8 L644.5 459.8 L651.0 458.2 L659.5 455.0 L685.5 442.2 L688.0 441.5 L689.9 442.2 L692.6 448.5 L696.5 452.2 L702.5 454.4 L710.0 454.3 L726.5 448.8 L767.0 431.6 L788.0 423.7 L791.8 423.0 L792.5 423.8 L791.8 425.5 L780.9 439.0 L762.0 452.7 L757.7 458.0 L756.8 460.5 L756.8 463.0 L759.0 468.5 L762.5 471.5 L767.5 472.4 L772.0 471.2 L778.0 467.7 L786.0 462.0 L797.0 452.5 L811.0 443.0 L812.2 442.8 L812.8 443.3 L812.1 447.5 L812.3 450.0 L813.2 452.5 L815.2 455.4 L820.0 458.4 L823.0 459.0 L825.5 458.7 L829.5 456.8 L849.0 443.1 L862.5 435.4 L878.5 427.5 L893.5 422.3 L895.0 422.5 L895.4 423.6 L891.7 430.0 L890.5 433.5 L890.0 439.0 L890.9 443.0 L893.1 446.5 L896.5 449.4 L901.5 451.9 L905.5 452.5 L913.5 451.9 L923.5 448.8 L954.0 434.7 L956.4 435.6 L959.1 441.0 L962.5 444.6 L966.5 447.3 L970.0 448.7 L974.5 449.8 L981.5 450.5 L996.0 449.2 L1013.5 445.4 L1032.5 440.2 L1073.0 426.6 L1074.7 425.5ZM637.1 411.5 L636.0 413.4 L621.0 423.5 L608.0 433.8 L601.0 442.0 L589.0 448.8 L573.0 456.0 L560.0 460.7 L547.5 463.0 L545.5 462.9 L544.3 462.0 L544.3 460.0 L545.7 457.5 L552.0 450.8 L565.5 440.3 L580.5 431.4 L592.0 425.5 L611.0 417.8 L621.5 414.4 L635.5 411.1ZM925.8 347.0 L925.3 348.5 L923.0 350.8 L914.5 357.5 L912.6 357.9 L913.5 356.3 L924.0 347.6ZM1074.2 515.0 L1076.5 521.5 L1080.0 525.5 L1087.0 529.3 L1096.0 531.0 L1107.5 530.3 L1118.5 527.7 L1130.0 523.5 L1141.0 518.1 L1160.5 506.2 L1181.5 490.2 L1202.0 472.0 L1258.0 418.9 L1261.0 416.5 L1264.5 415.3 L1288.5 414.0 L1300.5 415.0 L1302.4 415.8 L1303.2 417.1 L1302.9 419.0 L1300.4 422.5 L1290.0 433.0 L1267.0 452.7 L1263.6 456.5 L1262.6 458.5 L1262.3 461.0 L1262.7 463.5 L1264.3 467.0 L1267.5 470.3 L1270.0 471.5 L1272.5 471.8 L1277.5 470.1 L1304.0 451.8 L1321.5 441.0 L1336.0 433.4 L1349.0 427.5 L1349.8 427.8 L1349.9 429.0 L1344.5 438.0 L1343.6 441.5 L1343.8 444.0 L1346.0 449.0 L1348.6 452.4 L1352.0 454.9 L1356.5 456.5 L1360.5 456.8 L1366.5 455.3 L1390.0 445.5 L1391.6 446.3 L1394.0 452.0 L1398.5 456.5 L1405.0 459.0 L1411.0 459.2 L1419.5 457.3 L1430.5 452.9 L1442.5 447.0 L1458.5 437.6 L1459.8 437.6 L1461.0 438.2 L1464.2 442.5 L1468.0 445.5 L1471.0 446.9 L1475.0 447.5 L1480.0 447.3 L1484.5 446.2 L1501.0 439.5 L1503.4 439.0 L1504.3 439.5 L1504.9 440.5 L1505.2 446.0 L1506.4 450.5 L1508.8 455.0 L1512.5 459.4 L1516.5 462.5 L1521.5 464.7 L1526.0 465.7 L1531.5 466.0 L1538.0 465.0 L1543.0 463.5 L1551.0 460.1 L1559.0 456.0 L1572.5 447.0 L1587.8 433.5 L1589.8 432.5 L1590.9 433.5 L1591.3 438.0 L1592.2 440.5 L1593.6 443.0 L1596.5 446.0 L1602.5 449.4 L1611.5 451.0 L1622.0 449.5 L1633.0 445.9 L1645.0 440.7 L1667.0 428.6 L1668.5 428.2 L1670.1 428.8 L1674.5 433.9 L1679.0 437.3 L1684.0 440.0 L1690.0 442.2 L1703.5 444.6 L1719.5 445.0 L1799.5 434.4 L1860.5 428.5 L1896.5 426.0 L1969.0 422.5 L2015.5 421.5 L2050.0 420.0 L2080.5 420.0 L2088.5 418.8 L2090.5 417.3 L2091.1 415.0 L2090.5 413.6 L2089.0 412.1 L2084.5 410.9 L2049.0 408.0 L2022.0 407.0 L1971.5 407.0 L1966.0 407.5 L1952.0 407.5 L1894.5 410.0 L1842.0 413.5 L1785.0 418.9 L1730.0 426.2 L1716.5 427.5 L1711.0 427.5 L1698.5 425.9 L1693.5 424.5 L1689.5 422.5 L1687.4 420.5 L1686.5 418.5 L1688.5 409.5 L1687.8 406.5 L1686.2 404.1 L1674.5 396.0 L1670.0 394.5 L1663.5 393.5 L1651.5 394.2 L1640.0 396.8 L1622.0 404.2 L1612.5 409.6 L1610.0 410.4 L1601.5 410.8 L1599.8 409.4 L1598.9 402.0 L1596.7 398.0 L1593.0 395.0 L1590.0 393.9 L1585.5 393.2 L1584.6 391.9 L1586.0 389.7 L1599.5 378.0 L1615.0 363.0 L1625.0 351.5 L1629.3 345.5 L1633.1 339.0 L1635.1 334.0 L1636.0 328.5 L1635.6 325.0 L1634.4 321.5 L1632.4 318.6 L1629.0 316.2 L1625.5 315.0 L1621.5 314.6 L1611.0 317.0 L1603.5 320.4 L1596.0 324.5 L1581.0 335.1 L1565.0 349.0 L1548.5 366.0 L1537.6 379.0 L1522.8 399.0 L1512.0 417.0 L1508.0 420.2 L1490.5 427.7 L1481.0 430.5 L1479.0 430.5 L1477.9 429.7 L1477.8 428.5 L1481.0 423.0 L1482.3 418.5 L1481.9 415.0 L1479.8 411.3 L1471.0 405.1 L1467.0 403.2 L1458.0 401.5 L1452.0 401.9 L1443.0 403.5 L1431.0 407.5 L1420.0 413.0 L1404.0 422.6 L1380.5 432.4 L1370.5 436.0 L1368.7 436.1 L1368.1 435.3 L1368.8 433.5 L1377.8 422.0 L1380.1 418.0 L1380.9 415.0 L1380.6 411.5 L1379.1 408.0 L1376.5 405.3 L1373.5 403.5 L1370.5 402.7 L1368.0 402.7 L1360.5 404.8 L1346.0 410.5 L1324.1 420.7 L1322.8 419.8 L1322.6 414.5 L1321.4 410.0 L1318.9 406.6 L1315.5 404.1 L1306.0 401.1 L1301.0 400.3 L1284.5 399.1 L1282.6 398.0 L1284.0 395.5 L1302.5 377.5 L1334.3 343.0 L1346.1 327.5 L1353.9 315.5 L1357.6 308.5 L1361.3 299.5 L1363.0 290.5 L1362.5 284.0 L1359.7 277.0 L1355.0 271.6 L1352.0 269.4 L1348.0 267.4 L1340.5 265.1 L1328.0 263.5 L1320.0 263.8 L1302.5 266.6 L1283.0 271.8 L1262.0 280.0 L1242.0 289.9 L1224.5 300.1 L1208.0 311.5 L1194.0 322.7 L1180.5 335.5 L1170.8 346.5 L1160.8 359.5 L1156.0 367.0 L1149.6 380.0 L1146.1 391.5 L1145.0 400.5 L1146.0 409.0 L1148.8 416.0 L1153.5 421.8 L1158.5 425.2 L1166.0 428.0 L1173.5 429.0 L1187.0 427.7 L1229.5 419.8 L1232.1 420.0 L1232.1 421.5 L1205.0 448.0 L1185.5 466.1 L1168.0 481.4 L1150.0 494.7 L1132.0 505.6 L1116.0 512.7 L1103.5 515.8 L1096.5 516.0 L1092.5 515.1 L1090.7 513.4 L1090.2 511.5 L1091.0 508.5 L1093.5 503.5 L1097.2 498.5 L1103.5 491.5 L1111.0 484.7 L1122.0 476.3 L1134.5 468.1 L1153.5 457.1 L1171.5 447.5 L1172.9 445.9 L1172.9 444.2 L1171.5 443.2 L1169.0 443.1 L1152.0 447.8 L1134.5 454.9 L1123.0 461.1 L1113.0 467.3 L1102.5 475.1 L1091.5 484.5 L1085.8 490.5 L1080.3 497.5 L1077.4 502.5 L1074.5 510.5ZM1455.8 417.5 L1455.6 418.8 L1454.5 420.1 L1439.5 431.6 L1421.5 439.8 L1414.5 441.8 L1412.6 441.4 L1413.1 439.0 L1416.5 435.7 L1433.5 423.5 L1441.0 420.1 L1446.0 418.5 L1453.5 417.1ZM1661.3 408.6 L1660.5 410.5 L1649.0 418.5 L1643.4 423.7 L1639.5 426.1 L1632.0 429.5 L1621.5 433.0 L1613.5 434.4 L1612.1 434.2 L1611.4 433.5 L1612.2 431.0 L1616.0 427.2 L1623.0 421.8 L1630.5 417.4 L1637.5 414.2 L1648.0 410.4 L1657.5 408.2 L1660.0 408.0ZM1572.6 401.6 L1572.0 407.5 L1572.4 410.5 L1574.2 415.0 L1576.8 419.0 L1577.3 421.0 L1576.1 423.5 L1572.5 427.5 L1566.0 433.1 L1556.5 439.4 L1550.0 443.1 L1541.5 447.0 L1535.0 449.0 L1530.5 449.5 L1527.5 448.9 L1524.7 446.9 L1523.0 444.0 L1522.7 440.0 L1524.6 433.5 L1527.1 429.8 L1552.0 414.7 L1570.0 402.0 L1571.5 401.4ZM1615.8 334.3 L1615.9 335.5 L1614.9 337.5 L1606.9 349.0 L1590.5 366.0 L1570.5 382.5 L1548.0 398.0 L1546.6 398.0 L1546.5 397.0 L1547.3 395.5 L1558.7 381.0 L1572.5 365.5 L1580.0 358.0 L1592.0 347.6 L1600.5 341.3 L1611.0 335.3 L1614.0 334.1ZM1343.9 284.1 L1345.1 287.0 L1345.5 290.0 L1345.0 293.5 L1343.4 298.5 L1336.4 312.0 L1327.0 325.5 L1314.2 341.0 L1300.5 356.0 L1267.0 389.5 L1255.0 400.7 L1252.0 402.0 L1226.0 406.2 L1180.0 415.2 L1173.5 415.5 L1169.0 414.8 L1166.0 413.5 L1163.0 410.5 L1161.0 405.5 L1160.5 401.0 L1161.5 393.0 L1166.3 380.0 L1172.8 368.5 L1183.2 354.5 L1194.5 342.5 L1208.5 330.2 L1220.0 321.4 L1234.0 312.1 L1258.0 298.9 L1278.0 290.2 L1294.5 284.5 L1310.0 280.7 L1322.0 279.0 L1328.5 279.0 L1336.0 280.0 L1341.0 281.7ZM1128.3 226.0 L1124.1 219.5 L1120.2 214.5 L1116.0 210.0 L1108.5 203.6 L1094.0 194.0 L1085.0 189.4 L1073.0 184.0 L1052.5 176.8 L1023.0 168.6 L998.0 163.1 L957.0 156.2 L920.5 151.3 L877.5 147.0 L846.0 144.5 L796.0 142.0 L759.5 141.0 L698.0 141.0 L692.5 141.5 L654.5 142.0 L593.5 145.0 L551.5 148.0 L508.0 152.3 L442.0 160.3 L404.5 165.8 L372.5 171.7 L336.0 179.6 L308.0 186.9 L278.0 195.8 L255.5 203.6 L220.0 218.1 L203.0 226.4 L183.5 237.9 L169.5 248.2 L162.7 254.5 L158.0 260.0 L154.0 266.0 L151.2 272.5 L149.7 278.5 L149.5 284.0 L150.0 288.0 L152.2 294.5 L154.8 299.0 L160.5 306.0 L166.5 311.7 L175.5 318.6 L194.5 329.6 L212.0 337.4 L236.0 345.7 L260.0 351.8 L294.0 357.1 L322.0 359.5 L351.0 360.5 L396.5 359.5 L432.0 357.5 L459.5 355.1 L484.5 352.2 L534.0 344.7 L586.5 335.9 L588.3 336.2 L588.1 337.2 L564.5 354.6 L542.5 372.8 L518.5 395.0 L501.0 412.5 L468.8 448.0 L452.7 467.0 L435.1 489.0 L414.8 516.5 L403.6 533.5 L387.4 561.5 L380.0 577.0 L373.5 594.5 L371.0 608.5 L371.3 616.0 L372.5 622.5 L374.7 628.5 L377.1 631.9 L380.5 634.2 L384.5 635.0 L388.0 634.2 L390.9 632.3 L393.4 629.0 L396.5 623.0 L398.6 617.0 L399.9 610.5 L398.8 609.0 L394.8 608.2 L393.9 606.0 L397.8 593.0 L403.0 579.5 L409.9 564.5 L426.6 534.5 L443.4 509.0 L465.5 479.5 L499.2 440.0 L516.0 422.0 L539.0 399.0 L566.0 375.2 L584.0 361.4 L609.0 345.0 L633.5 332.5 L645.5 328.5 L653.5 327.5 L672.5 327.5 L684.0 328.4 L695.0 326.7 L699.0 325.0 L702.0 322.0 L703.4 318.5 L702.8 315.0 L699.9 310.9 L695.0 308.3 L686.5 306.3 L676.0 305.5 L665.0 306.8 L642.5 311.1 L591.0 317.3 L496.5 332.7 L467.0 336.7 L435.5 340.0 L395.5 343.0 L369.0 344.0 L350.0 344.0 L321.5 343.0 L289.0 339.7 L268.0 336.3 L254.5 333.4 L235.5 328.2 L221.5 323.4 L205.5 316.9 L194.0 311.0 L182.5 303.5 L174.7 296.5 L170.6 290.5 L169.2 287.0 L168.5 283.0 L169.6 277.0 L172.5 271.0 L176.2 266.0 L183.0 259.2 L194.5 250.4 L206.5 243.0 L218.5 236.6 L234.0 229.5 L263.0 218.1 L292.0 208.5 L329.5 198.1 L370.0 189.2 L405.5 182.7 L467.0 173.8 L508.0 168.9 L553.5 164.5 L613.5 160.5 L662.5 158.5 L717.0 157.7 L756.0 158.0 L806.0 159.5 L866.5 163.5 L911.5 167.8 L953.0 173.4 L993.0 180.2 L1032.0 189.0 L1050.0 194.3 L1071.5 202.0 L1090.0 211.0 L1102.5 219.8 L1110.1 228.0 L1113.9 234.0 L1115.6 238.5 L1116.9 243.5 L1117.0 250.5 L1116.4 255.0 L1114.8 260.5 L1109.9 270.0 L1102.3 280.5 L1090.5 293.0 L1068.0 312.4 L1045.0 329.0 L1043.5 331.3 L1043.9 332.0 L1045.0 332.2 L1054.0 329.4 L1073.5 321.1 L1089.5 311.8 L1099.0 305.0 L1107.0 298.2 L1115.0 290.0 L1121.0 283.0 L1124.5 278.0 L1129.2 269.5 L1132.1 262.0 L1133.7 255.0 L1134.4 247.5 L1133.3 239.5 L1131.5 233.0Z"/></svg>
+    <div class="row2"><span style="font:400 9.5px/1.6 'DejaVu Sans Mono';color:#6f6f6c">© 2026 Taishi Inaba<br>Last updated 2026.11.26</span><span style="font:400 9.5px/1.6 'DejaVu Sans Mono';color:#6f6f6c;text-align:right">Source ↗<br>Top ↑</span></div>
+  </div></footer>
+</div>
+
+<div class="overlay" id="menu">
+  <header class="wrap"><div class="logo">Taishi Inaba</div><div class="menu" style="color:#8f8f8c">Close <span style="font:300 22px/1 Inter;color:#f4f4f2">×</span></div></header>
+  <nav><a>Works<sup>01</sup></a><a>Skills<sup>02</sup></a><a>This Site<sup>03</sup></a><a>About<sup>04</sup></a><a>Contact<sup>05</sup></a></nav>
+  <div class="bottom"><span style="border:1px solid #f4f4f2;color:#f4f4f2;padding:12px 18px;border-radius:999px">Résumé (PDF) ↓</span><span style="align-self:center">GitHub ↗</span></div>
+  <div class="mk" style="left:300px;top:120px">D</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+
+  :root{
+    --ink:#141414; --mute:#8a8a8a; --line:#e3e3e1; --ph:#efefed; --bg:#fbfbfa;
+    --accent:#2f5bff;
+    --pad:64px; --gap:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e9e6;font-family:"Inter","Noto Sans CJK JP",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .board{display:flex;gap:0;width:1880px}
+  .page{width:1440px;background:var(--bg);position:relative}
+  .notes{width:440px;padding:56px 44px;background:#f3f3f1;border-left:1px solid var(--line)}
+  .wrap{padding:0 var(--pad)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+  .label{font:500 11px/1 "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .mono{font-family:"DejaVu Sans Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--mute)}
+  .rule{height:1px;background:var(--line)}
+  .ph{background:var(--ph);position:relative;overflow:hidden}
+  .ph::before,.ph::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top right,transparent calc(50% - .5px),#dcdcd8 50%,transparent calc(50% + .5px)),
+               linear-gradient(to top left,transparent calc(50% - .5px),#dcdcd8 50%,transparent calc(50% + .5px));}
+  .ph span{position:absolute;left:14px;bottom:12px;z-index:1;font:500 10px/1 "Inter";letter-spacing:.14em;color:#a3a3a0;text-transform:uppercase}
+  .mk{position:absolute;z-index:5;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+      font:600 12px/26px "Inter";text-align:center;box-shadow:0 0 0 4px rgba(47,91,255,.15)}
+  .gridlines{position:absolute;inset:0 var(--pad);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);pointer-events:none;z-index:0}
+  .gridlines i{background:rgba(47,91,255,.025);border-left:1px dashed rgba(47,91,255,.12);border-right:1px dashed rgba(47,91,255,.12)}
+  section,header,footer{position:relative;z-index:1}
+
+  /* header */
+  header{height:76px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font:600 14px/1 "Inter";letter-spacing:-.01em}
+  nav{display:flex;gap:36px;align-items:center;font:500 13px/1 "Inter"}
+  nav a{color:var(--ink);text-decoration:none}
+  .clock{display:flex;gap:8px;align-items:center}
+  .dot{width:6px;height:6px;border-radius:50%;background:#3bb273;display:inline-block}
+
+  /* hero */
+  .hero{height:820px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
+  .hero svg{width:860px;height:auto}
+  .hero .tag{margin-top:44px;font:400 15px/1.6 "Inter","Noto Sans CJK JP";color:#555;text-align:center;letter-spacing:.01em}
+  .hero .corner{position:absolute;bottom:40px}
+  .scroll{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent)}
+
+  /* statement */
+  .statement{padding-top:160px;padding-bottom:180px}
+  .statement p{grid-column:3/12;font:400 46px/1.5 "Noto Sans CJK JP";letter-spacing:.02em}
+  .statement p em{display:block;margin-top:36px;font-style:normal;color:var(--mute);font-size:18px;line-height:2;letter-spacing:.04em}
+  .statement .side{grid-column:1/3;padding-top:14px}
+
+  /* section head */
+  .shead{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 0;border-top:1px solid var(--ink)}
+  .shead h2{font:500 64px/1 "Inter Display","Inter";letter-spacing:-.035em;display:flex;align-items:baseline;gap:18px}
+  .shead h2 sup{font:500 14px/1 "DejaVu Sans Mono";letter-spacing:0;color:var(--mute);position:relative;top:-30px}
+  .shead .num{font:500 13px/1 "DejaVu Sans Mono";color:var(--mute)}
+
+  /* works */
+  .works{padding-top:120px;padding-bottom:160px}
+  .feat{margin-top:56px}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+  .meta b{font:500 18px/1.3 "Inter";letter-spacing:-.01em}
+  .meta span{font:400 13px/1 "Inter";color:var(--mute)}
+  .pair{margin-top:96px;align-items:start}
+  .list{margin-top:120px}
+  .row{display:grid;grid-template-columns:80px 1fr 260px 120px 40px;align-items:center;height:76px;border-bottom:1px solid var(--line);font:400 15px/1 "Inter"}
+  .row:first-child{border-top:1px solid var(--line)}
+  .row .n{font:400 12px/1 "DejaVu Sans Mono";color:var(--mute)}
+  .row b{font:500 22px/1 "Inter";letter-spacing:-.015em}
+  .row .c,.row .y{color:var(--mute);font-size:13px}
+  .row.hover{background:#f4f4f2}
+  .hoverthumb{position:absolute;width:220px;height:150px;left:560px;top:-46px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .btn{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 "Inter";padding:16px 26px;border:1px solid var(--ink);border-radius:999px}
+
+  /* about */
+  .about{padding-top:40px;padding-bottom:160px}
+  .bio h3{font:400 29px/1.6 "Noto Sans CJK JP";letter-spacing:.02em}
+  .bio p{margin-top:28px;font:400 15px/2 "Noto Sans CJK JP";color:#555}
+  .tl{margin-top:56px}
+  .tl div{display:grid;grid-template-columns:140px 1fr auto;padding:18px 0;border-top:1px solid var(--line);font:400 14px/1.4 "Inter","Noto Sans CJK JP"}
+  .tl div:last-child{border-bottom:1px solid var(--line)}
+  .tl .y{font:400 12px/1.6 "DejaVu Sans Mono";color:var(--mute)}
+  .tl .r{color:var(--mute);font-size:13px}
+  .clients{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px 34px;font:500 15px/1 "Inter";color:#b0b0ad}
+
+  /* services */
+  .services{padding-top:40px;padding-bottom:160px}
+  .svc{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:44px 0;border-bottom:1px solid var(--line);align-items:start}
+  .svc .n{grid-column:1/2;font:400 12px/1 "DejaVu Sans Mono";color:var(--mute);padding-top:12px}
+  .svc h4{grid-column:2/7;font:500 40px/1.1 "Inter Display","Inter";letter-spacing:-.03em}
+  .svc p{grid-column:7/11;font:400 14px/1.9 "Noto Sans CJK JP";color:#555}
+  .svc .tags{grid-column:11/13;display:flex;flex-direction:column;gap:8px;font:400 12px/1.4 "Inter";color:var(--mute)}
+  .tools{margin-top:56px;display:flex;gap:10px;flex-wrap:wrap}
+  .tools span{font:500 12px/1 "Inter";padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:#666}
+
+  /* contact */
+  .contact{padding-top:160px;padding-bottom:120px;background:#141414;color:#f4f4f2}
+  .contact .label{color:#8f8f8c}
+  .contact h2{margin-top:36px;font:500 120px/1 "Inter Display","Inter";letter-spacing:-.045em}
+  .mail{margin-top:72px;display:flex;align-items:center;justify-content:space-between;padding-bottom:26px;border-bottom:1px solid #3a3a3a}
+  .mail b{font:400 40px/1 "Inter";letter-spacing:-.02em}
+  .mail span{font:500 12px/1 "Inter";letter-spacing:.12em;color:#8f8f8c}
+  .cfoot{margin-top:72px;display:flex;justify-content:space-between;align-items:flex-end}
+  .sns{display:flex;gap:36px;font:500 14px/1 "Inter"}
+  .avail{display:flex;gap:10px;align-items:center;font:400 13px/1 "Inter";color:#bdbdba}
+  footer{background:#141414;color:#8f8f8c;padding:0 0 44px}
+  footer .in{border-top:1px solid #2c2c2c;padding-top:36px;display:flex;justify-content:space-between;align-items:center}
+  footer svg{width:150px;height:auto}
+
+  /* notes */
+  .notes h1{font:600 22px/1.3 "Inter","Noto Sans CJK JP";letter-spacing:-.01em}
+  .notes .sub{margin-top:10px;font:400 13px/1.7 "Noto Sans CJK JP";color:#777}
+  .note{display:grid;grid-template-columns:34px 1fr;gap:4px;margin-top:30px}
+  .note .mk{position:static;box-shadow:none}
+  .note h5{font:600 14px/1.5 "Noto Sans CJK JP"}
+  .note p{margin-top:6px;font:400 12.5px/1.85 "Noto Sans CJK JP";color:#666}
+  .spec{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+  .spec div{display:grid;grid-template-columns:96px 1fr;font:400 12px/1.8 "Inter","Noto Sans CJK JP";color:#555;padding:4px 0}
+  .spec div b{font-weight:500;color:#999}
+
+  .stage{width:1440px;position:relative;background:url(case_bg.png) 0 0/1440px auto}
+  .dim{position:absolute;inset:0;background:rgba(20,20,20,.55);backdrop-filter:blur(2px)}
+  .panel{position:relative;margin-left:auto;width:880px;background:var(--bg);min-height:100%;box-shadow:-30px 0 60px rgba(0,0,0,.15)}
+  .ptop{position:sticky;top:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--line);background:rgba(251,251,250,.95)}
+  .ptop .nav{display:flex;gap:26px;font:500 13px/1 "Inter"}
+  .close{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 "Inter"}
+  .close i{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:300;font-size:16px}
+  .pin{padding:56px 48px 80px}
+  .pin h1{margin-top:18px;font:500 56px/1.05 "Inter Display","Inter";letter-spacing:-.04em}
+  .pin .lead{margin-top:20px;font:400 16px/1.9 "Noto Sans CJK JP";color:#555;max-width:640px}
+  .meta4{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .meta4 div{padding:18px 16px 20px 0}.meta4 div+div{padding-left:16px;border-left:1px solid var(--line)}
+  .meta4 b{display:block;font:500 10.5px/1 "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .meta4 span{display:block;margin-top:12px;font:400 14px/1.6 "Inter","Noto Sans CJK JP"}
+  .browser{border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+  .browser .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);background:#fafaf9}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#e2e2df}
+  .browser .bar span{margin-left:12px;flex:1;height:20px;border-radius:6px;background:#f0f0ee;font:400 10.5px/20px "DejaVu Sans Mono";color:#999;padding-left:10px}
+  .blk{margin-top:72px;display:grid;grid-template-columns:150px 1fr;gap:24px}
+  .blk .h{font:400 12px/1.6 "DejaVu Sans Mono";color:var(--mute)}
+  .blk .h b{display:block;margin-top:6px;font:500 20px/1.3 "Inter";letter-spacing:-.01em;color:var(--ink)}
+  .blk p{font:400 15px/2 "Noto Sans CJK JP";color:#444}
+  .code{margin-top:24px;background:#1a1a1a;border-radius:8px;padding:22px 24px;font:400 12.5px/1.9 "DejaVu Sans Mono";color:#cfcfcb}
+  .code .k{color:#8fa8ff}.code .c{color:#777}.code .s{color:#b5d99c}
+  .ba{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ba .cap{display:flex;justify-content:space-between;margin-top:10px;font:500 11px/1 "Inter";letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .ba .cap b{font:500 13px/1 "DejaVu Sans Mono";letter-spacing:0;color:var(--ink)}
+  .kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi3 div{border:1px solid var(--line);background:#fff;padding:22px 20px}
+  .kpi3 b{display:block;font:500 34px/1 "Inter Display","Inter";letter-spacing:-.03em}
+  .kpi3 b i{font-style:normal;color:#bbb;font-weight:400}
+  .kpi3 span{display:block;margin-top:10px;font:400 12px/1.5 "Noto Sans CJK JP";color:var(--mute)}
+  .next{margin-top:90px;border-top:1px solid var(--ink);padding-top:26px;display:flex;justify-content:space-between;align-items:flex-end}
+  .next b{display:block;margin-top:14px;font:500 40px/1 "Inter Display","Inter";letter-spacing:-.035em}
+  .mk2{position:absolute;z-index:6;height:26px;padding:0 10px;border-radius:13px;background:#ff5a1f;color:#fff;font:600 11px/26px "Inter";box-shadow:0 0 0 4px rgba(255,90,31,.15)}
+  .cnote{position:absolute;left:48px;width:420px;background:#fff;border-radius:10px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  .cnote h5{font:600 14px/1.5 "Noto Sans CJK JP"} .cnote p{margin-top:8px;font:400 12.5px/1.85 "Noto Sans CJK JP";color:#666}
+  .cnote .tag{display:inline-block;font:600 10px/1 "Inter";letter-spacing:.12em;color:#ff5a1f;margin-bottom:10px}
+</style></head><body>
+<div class="stage">
+  <div class="dim"></div>
+  <div class="cnote" style="top:60px"><span class="tag">D — CASE STUDY PANEL</span><h5>シングルページのまま、詳細を読める</h5><p>「Case study →」を押すと右からパネルが開く。URLは /works/project-one のように変わるので、共有やブラウザの戻るボタンにも対応。Escキーや背景クリックで閉じる。</p></div>
+  <div class="cnote" style="top:300px"><span class="tag">STRUCTURE</span><h5>課題 → 工夫 → 結果 → 学び</h5><p>面接で聞かれる流れと同じ順番で書く。工夫のところに実際のコードとBefore/Afterを入れると、エンジニアとしての判断が具体的に伝わる。</p></div>
+  <div class="cnote" style="top:540px"><span class="tag">TIP</span><h5>NDA案件は「数値と考え方」だけでも</h5><p>画面を出せない案件も、課題・工夫・改善の数値だけなら書ける場合が多い。会社に確認したうえで掲載。</p></div>
+  <div class="panel">
+    <div class="ptop"><span class="mono">Case 01 / 03</span><div class="nav"><span style="color:#aaa">← Prev</span><span>Next →</span><span class="close">Close <i>×</i></span></div></div>
+    <div class="pin">
+      <span class="mono">Corporate site — 2025</span>
+      <h1>Project Title One</h1>
+      <p class="lead">案件の概要が2〜3行で入ります。どんなサイトで、自分がどこを担当したのかを簡潔に。</p>
+      <div class="meta4">
+        <div><b>Role</b><span>フロントエンド実装<br>CMS構築</span></div>
+        <div><b>Team</b><span>Director 1 / Designer 1<br>Engineer 2</span></div>
+        <div><b>Period</b><span>3ヶ月</span></div>
+        <div><b>Stack</b><span>Next.js / TypeScript<br>microCMS / Vercel</span></div>
+      </div>
+      <div class="browser" style="margin-top:40px"><div class="bar"><i></i><i></i><i></i><span>project-one.example.com</span></div><div class="ph" style="height:440px"><span>Screen recording</span></div></div>
+
+      <div class="blk"><div class="h">01<b>Challenge</b></div><p>どんな課題があったのかが入ります。例：写真の多いサイトで、スマホで開いたときの表示が遅く、離脱が多かった。</p></div>
+      <div class="blk"><div class="h">02<b>Approach</b></div><div>
+        <p>どう考えて、何をしたのかが入ります。例：画像を次世代フォーマットに変え、画面外の画像は遅延読み込みに。重いアニメーションはCSSに置き換えた。</p>
+        <div class="code"><div><span class="c">// 画面に入ったときだけ動画を読み込む</span></div><div><span class="k">const</span> io = <span class="k">new</span> IntersectionObserver(([e]) =&gt; {</div><div>&nbsp;&nbsp;<span class="k">if</span> (e.isIntersecting) video.src = video.dataset.src;</div><div>});</div></div>
+        <div class="ba"><div><div class="ph" style="height:200px"><span>Before</span></div><div class="cap"><span>Before</span><b>Performance 00</b></div></div><div><div class="ph" style="height:200px"><span>After</span></div><div class="cap"><span>After</span><b>Performance 00</b></div></div></div>
+      </div></div>
+      <div class="blk"><div class="h">03<b>Result</b></div><div class="kpi3"><div><b>00<i>→</i>00</b><span>Lighthouse Performance（モバイル）</span></div><div><b>0.0s</b><span>LCP（改善後）</span></div><div><b>−00%</b><span>直帰率</span></div></div></div>
+      <div class="blk"><div class="h">04<b>Learnings</b></div><p>この案件で学んだことや、次に活かしたいことが入ります。うまくいかなかった点も正直に書くと、面接での会話につながる。</p></div>
+      <div class="next"><div><span class="label">Next case</span><b>Project Title Two</b></div><span style="font:300 40px/1 Inter">→</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,81 @@
+/*
+ * デザイントークン
+ * 値は docs/wireframe-src/desktop.html（1440px）と mobile.html（390px）の実寸。
+ * 「スマホ値 → PC値」の可変サイズは 390px〜1440px の間で線形に変化させる。
+ *   clamp(最小, 切片 + 傾き vw, 最大)
+ *   傾き = (PC - SP) / 1050 * 100 / 切片 = SP - 傾き * 3.9
+ */
+
+:root {
+  /* ---------- Color ---------- */
+  --color-bg: #fbfbfa;
+  --color-text: #141414;
+  --color-text-sub: #555555; /* 本文の補足（ワイヤーの #555） */
+  --color-text-mute: #8a8a8a; /* ラベル・番号 */
+  --color-line: #e3e3e1;
+  --color-surface: #f3f3f1;
+  --color-placeholder: #efefed;
+  --color-white: #ffffff;
+  --color-available: #3bb273; /* 在籍状況のドットのみ */
+
+  /* 反転セクション（Contact / Footer） */
+  --color-inverse-bg: #141414;
+  --color-inverse-text: #f4f4f2;
+  --color-inverse-mute: #8f8f8c;
+  --color-inverse-line: #3a3a3a;
+
+  /* ---------- Font family（next/font の変数を受ける） ---------- */
+  --font-en: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-ja: var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ---------- Font size（SP → PC） ---------- */
+  --fs-label: 11px; /* 大文字ラベル。SP は 10px */
+  --fs-mono: 12px;
+  --fs-body: clamp(14px, 13.63px + 0.095vw, 15px);
+  --fs-role: clamp(15px, 13.14px + 0.476vw, 20px); /* Hero の肩書き */
+  --fs-strength: clamp(18px, 17.26px + 0.19vw, 20px);
+  --fs-statement: clamp(21px, 16.91px + 1.048vw, 32px);
+  --fs-work-title: clamp(24px, 20.29px + 0.952vw, 34px);
+  --fs-section: clamp(40px, 31.09px + 2.286vw, 64px);
+
+  /* ---------- Letter spacing / Line height ---------- */
+  --ls-heading: -0.035em;
+  --ls-label: 0.14em;
+  --ls-ja: 0.02em;
+  --lh-body: 1.9;
+  --lh-statement: 1.7;
+
+  /* ---------- Layout ---------- */
+  --page-max: 1440px;
+  --page-margin: clamp(22px, 6.4px + 4vw, 64px);
+  --grid-columns: 12;
+  --grid-gap: clamp(16px, 13.03px + 0.762vw, 24px);
+  --header-height: 76px;
+
+  /* ---------- Spacing（8 の倍数） ---------- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-section: clamp(90px, 67.71px + 5.714vw, 150px);
+
+  /* ---------- Misc ---------- */
+  --radius-pill: 999px;
+  --radius-chip: 4px;
+  --focus-ring: 2px solid var(--color-text);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-label: 10px;
+    --fs-mono: 11px;
+    --header-height: 64px;
+  }
+}
