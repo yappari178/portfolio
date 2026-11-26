@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { signatureData } from "./signature-data";
 import { SignatureAnimator } from "./SignatureAnimator";
+import type { SignatureTiming } from "./timing";
 import styles from "./Signature.module.css";
 
 type Props = {
@@ -8,6 +9,10 @@ type Props = {
   idPrefix?: string;
   /** true で読み込み時に書き順どおり再生する。false なら完成形を表示 */
   animate?: boolean;
+  /** 再生の速さなど。省略時は参照実装の値 */
+  timing?: Partial<SignatureTiming>;
+  /** true（既定）なら読み込み後に1回だけ再生し、書き終わりを data-intro で知らせる */
+  intro?: boolean;
   className?: string;
 };
 
@@ -16,7 +21,7 @@ type Props = {
  * SVG 本体（約 75KB のパスデータ）はサーバーで HTML として出力し、
  * クライアントには再生ロジック（SignatureAnimator）だけを送る。
  */
-export function Signature({ idPrefix = "sig", animate = false, className }: Props) {
+export function Signature({ idPrefix = "sig", animate = false, timing, intro = true, className }: Props) {
   const { viewBox, maskBox, ink, pieces } = signatureData;
   const inkId = `${idPrefix}-ink`;
 
@@ -69,7 +74,9 @@ export function Signature({ idPrefix = "sig", animate = false, className }: Prop
   const rootClass = [styles.root, animate ? styles.animated : "", className].filter(Boolean).join(" ");
 
   return animate ? (
-    <SignatureAnimator className={rootClass}>{svg}</SignatureAnimator>
+    <SignatureAnimator className={rootClass} id={idPrefix} timing={timing} intro={intro}>
+      {svg}
+    </SignatureAnimator>
   ) : (
     <div className={rootClass}>{svg}</div>
   );

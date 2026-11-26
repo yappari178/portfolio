@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { DEFAULT_TIMING, READY_EVENT, REPLAY_EVENT, type SignatureTiming } from "./timing";
 
 /*
  * 再生ロジックは assets/signature-animation.html の <script> をそのまま移植している。
@@ -8,10 +9,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * 線が交差する部分のインクは先にそこを通るピースだけが持っているため、
  * あとから通る線が先に見えてしまうことはない。
  */
-const SPEED = 1.6; // ペンの速さ (px / ms)
-const GAP = 140; // ストロークの間の「ペンを持ち上げる」時間 (ms)
-const MIN = 90; // 1ストロークの最短時間 (ms)
-const START_DELAY = 300; // 再生開始までの間 (ms)
+
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 type Piece = { el: SVGPathElement; len: number; from: number; last: number };
@@ -22,8 +20,8 @@ function markIntroDone() {
   document.documentElement.dataset.intro = "done";
 }
 
-// ページを読み込んでから1回だけ再生する（画面遷移で再マウントされても繰り返さない）
-let hasPlayed = false;
+// イントロのサインはページを読み込んでから1回だけ再生する（画面遷移で再マウントされても繰り返さない）
+let introPlayed = false;
 
 function setPiece(pc: Piece, shown: number) {
   const v = Math.min(pc.len, Math.max(0, shown));
@@ -35,8 +33,17 @@ function setPiece(pc: Piece, shown: number) {
   pc.el.style.visibility = v <= 0 ? "hidden" : "visible";
 }
 
-export function SignatureAnimator({ className, children }: { className?: string; children: ReactNode }) {
+type Props = {
+  id: string;
+  timing?: Partial<SignatureTiming>;
+  intro?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+export function SignatureAnimator({ id, timing, intro = true, className, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const { speed, gap, min, startDelay } = { ...DEFAULT_TIMING, ...timing };
 
   useEffect(() => {
     const root = ref.current;
@@ -44,14 +51,6 @@ export function SignatureAnimator({ className, children }: { className?: string;
 
     const pens = root.querySelectorAll<SVGPathElement>("[data-pen]");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (hasPlayed || reduced) {
-      // 完成形を表示
-      pens.forEach((p) => (p.style.visibility = "visible"));
-      markIntroDone();
-      return;
-    }
-    hasPlayed = true;
 
     // ピースをストロークごとにまとめ、ストローク内での開始位置を計算
     const strokes: Stroke[] = [];
@@ -63,44 +62,72 @@ export function SignatureAnimator({ className, children }: { className?: string;
       st.length += len;
     });
 
-    let t = START_DELAY;
+    let t = startDelay;
+    let end = 0;
     strokes.forEach((st) => {
-      st.pieces.forEach((pc) => {
-        pc.last = -1;
-        setPiece(pc, 0);
-      });
       st.start = t;
-      st.dur = Math.max(MIN, st.length / SPEED);
-      t += st.dur + GAP;
+      st.dur = Math.max(min, st.length / speed);
+      end = t + st.dur;
+      t += st.dur + gap;
     });
+    window.dispatchEvent(new CustomEvent(READY_EVENT, { detail: { id, duration: Math.round(end) } }));
 
     let raf = 0;
     let finished = false;
-    const t0 = performance.now();
-    const tick = () => {
-      const elapsed = performance.now() - t0;
-      let done = true;
-      strokes.forEach((st) => {
-        const k = Math.min(1, Math.max(0, (elapsed - st.start) / st.dur));
-        if (k < 1) done = false;
-        const pos = st.length * ease(k);
-        st.pieces.forEach((pc) => setPiece(pc, k >= 1 ? pc.len : pos - pc.from));
-      });
-      if (done) {
-        finished = true;
-        markIntroDone();
-      } else {
-        raf = requestAnimationFrame(tick);
-      }
+
+    const showAll = () => strokes.forEach((st) => st.pieces.forEach((pc) => setPiece(pc, pc.len)));
+
+    const play = () => {
+      cancelAnimationFrame(raf);
+      finished = false;
+      strokes.forEach((st) =>
+        st.pieces.forEach((pc) => {
+          pc.last = -1;
+          setPiece(pc, 0);
+        }),
+      );
+      const t0 = performance.now();
+      const tick = () => {
+        const elapsed = performance.now() - t0;
+        let done = true;
+        strokes.forEach((st) => {
+          const k = Math.min(1, Math.max(0, (elapsed - st.start) / st.dur));
+          if (k < 1) done = false;
+          const pos = st.length * ease(k);
+          st.pieces.forEach((pc) => setPiece(pc, k >= 1 ? pc.len : pos - pc.from));
+        });
+        if (done) {
+          finished = true;
+          if (intro) markIntroDone();
+        } else {
+          raf = requestAnimationFrame(tick);
+        }
+      };
+      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    const onReplay = (e: Event) => {
+      const target = (e as CustomEvent<{ id?: string }>).detail?.id;
+      if (!target || target === id) play();
+    };
+    window.addEventListener(REPLAY_EVENT, onReplay);
+
+    if (reduced || (intro && introPlayed)) {
+      // 完成形を表示
+      showAll();
+      if (intro) markIntroDone();
+    } else {
+      if (intro) introPlayed = true;
+      play();
+    }
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener(REPLAY_EVENT, onReplay);
       // 途中で外れた場合（開発時の StrictMode の二重実行を含む）は、次のマウントで最初から再生する
-      if (!finished) hasPlayed = false;
+      if (intro && !finished) introPlayed = false;
     };
-  }, []);
+  }, [id, intro, speed, gap, min, startDelay]);
 
   return (
     <div ref={ref} className={className}>

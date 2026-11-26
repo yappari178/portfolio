@@ -2,6 +2,11 @@ import { Signature } from "@/components/Signature/Signature";
 import { profile } from "@/content/profile";
 import styles from "./Hero.module.css";
 
+/*
+ * 肩書きとステータスは最初から表示する（LCP 対策。サイン自体は SVG なので LCP の対象外で、
+ * 肩書きを書き終わりまで隠すと LCP が約 6 秒になるため）。
+ * 書き終わってからフェードインするのはヘッダーと四隅だけ。
+ */
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -13,7 +18,7 @@ export function Hero() {
           <Signature animate idPrefix="hero-sig" className={styles.signature} />
         </h1>
 
-        <p className={`${styles.role} intro-fade`}>
+        <p className={styles.role}>
           {profile.role}
           <span className={styles.roleNote}>
             <span className={styles.dash}> — </span>
@@ -21,13 +26,13 @@ export function Hero() {
           </span>
         </p>
 
-        <p className={`${styles.status} intro-fade`} style={{ "--intro-delay": "120ms" } as React.CSSProperties}>
+        <p className={styles.status}>
           <span className={styles.dot} aria-hidden="true" />
           {profile.status}
         </p>
       </div>
 
-      <div className={`${styles.corners} intro-fade`} style={{ "--intro-delay": "240ms" } as React.CSSProperties}>
+      <div className={`${styles.corners} intro-fade`}>
         <p className={styles.cornerLeft}>{profile.hero.cornerLeft}</p>
         <a className={styles.scroll} href="#profile">
           Scroll
