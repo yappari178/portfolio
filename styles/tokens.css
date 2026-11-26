@@ -11,7 +11,7 @@
   --color-bg: #fbfbfa;
   --color-text: #141414;
   --color-text-sub: #555555; /* 本文の補足（ワイヤーの #555） */
-  --color-text-mute: #8a8a8a; /* ラベル・番号 */
+  --color-text-mute: #737373; /* ラベル・番号。ワイヤーの #8A8A8A はコントラスト不足（3.3:1）のため変更 */
   --color-line: #e3e3e1;
   --color-surface: #f3f3f1;
   --color-placeholder: #efefed;

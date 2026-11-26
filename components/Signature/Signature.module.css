@@ -1,0 +1,32 @@
+.root {
+  color: var(--color-text);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+}
+
+.ink {
+  fill: currentcolor;
+}
+
+/* マスク内のペン。白い部分だけインクが見える */
+.pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/*
+ * JS が動く環境では、再生が始まるまでペンを隠しておく（完成形が一瞬見えるのを防ぐ）。
+ * JS が無い／動きを減らす設定のときは完成形のまま表示される。
+ * 再生中・再生後は SignatureAnimator がインラインの visibility で上書きする。
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-js]) .animated .pen {
+    visibility: hidden;
+  }
+}

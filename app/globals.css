@@ -105,6 +105,23 @@ p {
   }
 }
 
+/* ---------- Intro ----------
+ * サインを書き終わったら（<html data-intro="done">）フェードインする要素。
+ * JS が無い・動きを減らす設定のときは最初から表示。遅延は --intro-delay で指定
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-fade {
+    transition:
+      opacity 0.9s var(--ease-out) var(--intro-delay, 0ms),
+      transform 0.9s var(--ease-out) var(--intro-delay, 0ms);
+  }
+
+  html[data-js]:not([data-intro="done"]) .intro-fade {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 /* ---------- Utilities ---------- */
 .container {
   width: 100%;
