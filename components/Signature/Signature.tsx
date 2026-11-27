@@ -9,7 +9,7 @@ type Props = {
   idPrefix?: string;
   /** true で読み込み時に書き順どおり再生する。false なら完成形を表示 */
   animate?: boolean;
-  /** 再生の速さなど。省略時は参照実装の値 */
+  /** 再生の速さなど。省略時はこのサイトの値（timing.ts の DEFAULT_TIMING） */
   timing?: Partial<SignatureTiming>;
   /** true（既定）なら読み込み後に1回だけ再生し、書き終わりを data-intro で知らせる */
   intro?: boolean;

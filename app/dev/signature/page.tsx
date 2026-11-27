@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 /**
  * 開発用：サインの再生速度の比較ページ（/dev/signature）。本番ビルドでは 404。
- * 速さ以外（ストローク間の休み・最短時間・開始待ち）は参照実装の値のまま。
+ * 速さと緩急以外（ストローク間の休み・最短時間・開始待ち）は参照実装の値のまま。
  */
 export const metadata: Metadata = {
   title: "Signature speed (dev)",
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 const VARIANTS = [
-  { id: "s16", label: "SPEED 1.6（現在・参照実装）", speed: 1.6 },
-  { id: "s20", label: "SPEED 2.0", speed: 2.0 },
+  { id: "s16", label: "SPEED 1.6（参照実装）", speed: 1.6 },
+  { id: "s20", label: "SPEED 2.0（採用）", speed: 2.0 },
   { id: "s24", label: "SPEED 2.4", speed: 2.4 },
   { id: "s30", label: "SPEED 3.0", speed: 3.0 },
 ];

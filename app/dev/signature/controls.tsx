@@ -53,9 +53,9 @@ export function Duration({ id }: { id: string }) {
 }
 
 const EASE_OPTIONS: { value: EaseName; label: string; note: string }[] = [
-  { value: "quad", label: "Quad（現在）", note: "中間で平均の2倍" },
+  { value: "quad", label: "Quad（参照実装）", note: "中間で平均の2倍" },
   { value: "cubic", label: "Cubic", note: "3倍" },
-  { value: "quart", label: "Quart", note: "4倍" },
+  { value: "quart", label: "Quart（採用）", note: "4倍" },
   { value: "expo", label: "Expo", note: "約6.9倍" },
 ];
 

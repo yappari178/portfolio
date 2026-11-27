@@ -5,12 +5,12 @@
  * 時間内での速さの配分だけが変わる。数字はストロークの中間での速さ（平均の何倍か）
  */
 export const EASINGS = {
-  /** 参照実装の値。中間で平均の 2 倍 */
+  /** 参照実装の緩急。中間で平均の 2 倍 */
   quad: (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
   /** 中間で 3 倍 */
   cubic: (t: number) =>
     t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2,
-  /** 中間で 4 倍 */
+  /** 中間で 4 倍（このサイトで採用） */
   quart: (t: number) =>
     t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2,
   /** 中間で約 6.9 倍。書き出し・書き終わりがかなりゆっくりになる */
@@ -39,13 +39,23 @@ export type SignatureTiming = {
   ease: EaseName;
 };
 
-/** 参照実装（assets/signature-animation.html）の値 */
-export const DEFAULT_TIMING: SignatureTiming = {
+/** 参照実装（assets/signature-animation.html）の値。形・書き順の確認（画素比較）用 */
+export const REFERENCE_TIMING: SignatureTiming = {
   speed: 1.6,
   gap: 140,
   min: 90,
   startDelay: 300,
   ease: "quad",
+};
+
+/**
+ * このサイトで使う値（2026-11-27 /dev/signature で比較して決定）。
+ * 参照実装より速く（4.70 → 3.99 秒）、ストローク内の緩急を強めにしている
+ */
+export const DEFAULT_TIMING: SignatureTiming = {
+  ...REFERENCE_TIMING,
+  speed: 2.0,
+  ease: "quart",
 };
 
 /** 再生し直すイベント。detail に id を入れるとそのサインだけ、空なら全部 */
