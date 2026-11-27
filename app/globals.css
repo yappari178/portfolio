@@ -209,3 +209,8 @@ main:focus {
   border: 0;
   clip: rect(0 0 0 0);
 }
+
+/* モーダル（スマホメニュー・Case study パネル）が開いている間は背面のページをスクロールさせない */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

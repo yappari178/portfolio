@@ -49,8 +49,35 @@ export type Work = {
   };
   /** Live site・Demo・GitHub など外部リンク */
   links: WorkLink[];
-  /** Case study（/works/[slug]）があるか。ステップ6で中身を追加 */
-  hasCaseStudy: boolean;
+  /** Case study（/works/[slug] のパネル）。無ければ「Case study →」を出さない */
+  caseStudy?: CaseStudy;
+};
+
+/** Before / After の片側 */
+export type Shot = {
+  /** 画像 URL。null の間は仮の枠 */
+  image: string | null;
+  alt: string;
+  /** 右下に出す数値など（例「Performance 00」） */
+  value?: string;
+};
+
+/**
+ * Case study の中身。面接で聞かれる流れと同じ「課題 → 工夫 → 結果 → 学び」の順に書く
+ */
+export type CaseStudy = {
+  /** 2〜3行の概要。どんなサイトで、自分がどこを担当したか */
+  lead: string;
+  /** 見出し下の4項目（Role / Team / Period / Stack）。改行は配列で */
+  meta: { label: string; lines: string[] }[];
+  challenge: string;
+  approach: {
+    body: string;
+    code?: Work["code"];
+    beforeAfter?: { before: Shot; after: Shot };
+  };
+  result: { kpis: Kpi[]; body?: string };
+  learnings: string;
 };
 
 export type OtherWork = {
@@ -106,7 +133,48 @@ export function LazyImage({ src, alt }: { src: string; alt: string }) {
 }`,
     },
     links: [{ label: "Live site", href: "https://example.com/" }],
-    hasCaseStudy: true,
+    caseStudy: {
+      lead: "案件の概要が2〜3行で入ります。どんなサイトで、自分がどこを担当したのかを簡潔に。",
+      meta: [
+        { label: "Role", lines: ["フロントエンド実装", "CMS構築"] },
+        { label: "Team", lines: ["Director 1 / Designer 1", "Engineer 2"] },
+        { label: "Period", lines: ["3ヶ月"] },
+        {
+          label: "Stack",
+          lines: ["Next.js / TypeScript", "microCMS / Vercel"],
+        },
+      ],
+      challenge:
+        "どんな課題があったのかが入ります。例：写真の多いサイトで、スマホで開いたときの表示が遅く、離脱が多かった。",
+      approach: {
+        body: "どう考えて、何をしたのかが入ります。例：画像を次世代フォーマットに変え、画面外の画像は遅延読み込みに。重いアニメーションはCSSに置き換えた。",
+        code: {
+          filename: "lazy-video.ts",
+          lang: "ts",
+          source: `// 画面に入ったときだけ動画を読み込む
+const io = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) video.src = video.dataset.src;
+});`,
+        },
+        beforeAfter: {
+          before: { image: null, alt: "改善前の画面", value: "Performance 00" },
+          after: { image: null, alt: "改善後の画面", value: "Performance 00" },
+        },
+      },
+      result: {
+        kpis: [
+          {
+            before: "00",
+            after: "00",
+            label: "Lighthouse Performance（モバイル）",
+          },
+          { after: "0.0s", label: "LCP（改善後）" },
+          { after: "−00%", label: "直帰率" },
+        ],
+      },
+      learnings:
+        "この案件で学んだことや、次に活かしたいことが入ります。うまくいかなかった点も正直に書くと、面接での会話につながる。",
+    },
   },
   {
     slug: "project-two",
@@ -137,7 +205,23 @@ add_action('init', function () {
 });`,
     },
     links: [{ label: "Live site", href: "https://example.com/" }],
-    hasCaseStudy: true,
+    caseStudy: {
+      lead: "案件の概要が2〜3行で入ります。どんなサイトで、自分がどこを担当したのかを簡潔に。",
+      meta: [
+        { label: "Role", lines: ["実装", "WordPressテーマ開発"] },
+        { label: "Team", lines: ["Director 1 / Designer 1", "Engineer 1"] },
+        { label: "Period", lines: ["2ヶ月"] },
+        { label: "Stack", lines: ["WordPress / PHP", "Sass / GSAP"] },
+      ],
+      challenge: "どんな課題があったのかが入ります。",
+      approach: {
+        body: "どう考えて、何をしたのかが入ります。",
+      },
+      result: {
+        kpis: [{ after: "00%", label: "更新作業の時間（削減）" }],
+      },
+      learnings: "この案件で学んだことや、次に活かしたいことが入ります。",
+    },
   },
   {
     slug: "project-three",
@@ -157,7 +241,6 @@ add_action('init', function () {
       { label: "Demo", href: "https://example.com/" },
       { label: "GitHub", href: "https://github.com/" },
     ],
-    hasCaseStudy: false,
   },
 ];
 

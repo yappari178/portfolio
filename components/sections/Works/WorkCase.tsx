@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Chips } from "@/components/ui/Chips/Chips";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { Placeholder } from "@/components/ui/Placeholder/Placeholder";
@@ -129,13 +130,17 @@ export function WorkCase({ work, index, reverse }: Props) {
               </a>
             </li>
           ))}
-          {work.hasCaseStudy && (
-            // Case study パネル（/works/[slug]）はステップ6で実装。それまでは無効表示
+          {work.caseStudy && (
             <li>
-              <span className={styles.link} aria-disabled="true">
+              {/* トップページからはパネルで開く（app/(home)/@modal）。スクロール位置は保つ */}
+              <Link
+                href={`/works/${work.slug}`}
+                className={styles.link}
+                scroll={false}
+              >
                 Case study <span aria-hidden="true">→</span>
-                <span className="visually-hidden">（準備中）</span>
-              </span>
+                <span className="visually-hidden">（{work.title}）</span>
+              </Link>
             </li>
           )}
         </ul>

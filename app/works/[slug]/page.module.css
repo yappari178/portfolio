@@ -1,0 +1,5 @@
+/* 単独ページ：パネルと同じ幅の列を中央に置く */
+.page {
+  max-width: 880px;
+  margin-inline: auto;
+}

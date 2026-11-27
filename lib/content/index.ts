@@ -18,6 +18,29 @@ export async function getWork(slug: string) {
   return works.find((w) => w.slug === slug) ?? null;
 }
 
+/** Case study がある作品だけ（/works/[slug] の生成と前後の移動に使う） */
+export async function getCaseStudies() {
+  return works.filter((w) => w.caseStudy);
+}
+
+/**
+ * Case study 1件と、前後の作品。Case study が無い slug は null
+ */
+export async function getCaseStudy(slug: string) {
+  const list = await getCaseStudies();
+  const index = list.findIndex((w) => w.slug === slug);
+  if (index === -1) return null;
+  const pick = (w: (typeof list)[number] | undefined) =>
+    w ? { slug: w.slug, title: w.title } : null;
+  return {
+    work: list[index],
+    index: index + 1,
+    total: list.length,
+    prev: pick(list[index - 1]),
+    next: pick(list[index + 1]),
+  };
+}
+
 export async function getOtherWorks() {
   return otherWorks;
 }

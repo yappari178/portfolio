@@ -96,11 +96,6 @@
   }
 }
 
-/* 開いている間は背面のページをスクロールさせない */
-:global(html:has(dialog[open])) {
-  overflow: hidden;
-}
-
 .bar {
   display: flex;
   flex-shrink: 0;
