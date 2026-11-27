@@ -1,0 +1,40 @@
+import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
+import { getOtherWorks, getWorks } from "@/lib/content";
+import { OtherWorks } from "./OtherWorks";
+import { WorkCase } from "./WorkCase";
+import styles from "./Works.module.css";
+
+/** 01 Selected Works：代表作 + その他の実績リスト */
+export async function Works() {
+  const [works, others] = await Promise.all([getWorks(), getOtherWorks()]);
+
+  return (
+    <section
+      id="works"
+      className="container section"
+      aria-labelledby="works-title"
+    >
+      <SectionHead
+        id="works"
+        // スマホは「Works」だけ（ワイヤーフレーム mobile.html）
+        title={
+          <>
+            <span className={styles.selected}>Selected </span>Works
+          </>
+        }
+        count={works.length}
+      />
+
+      {works.map((work, i) => (
+        <WorkCase
+          key={work.slug}
+          work={work}
+          index={i + 1}
+          reverse={i % 2 === 1}
+        />
+      ))}
+
+      {others.length > 0 && <OtherWorks items={others} />}
+    </section>
+  );
+}

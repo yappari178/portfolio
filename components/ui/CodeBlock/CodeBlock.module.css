@@ -1,0 +1,40 @@
+.code {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-inverse-text);
+  background: var(--color-inverse-bg);
+}
+
+.filename {
+  flex: none;
+  padding: 14px 18px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-inverse-mute);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 18px 18px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 10.63px + 0.095vw, 12px);
+  line-height: 1.75;
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--color-inverse-text);
+  outline-offset: -2px;
+}
+
+/* Shiki が pre に付ける背景色はブロックの背景に合わせて消す */
+.scroll :global(pre) {
+  background: transparent !important;
+}
+
+.scroll :global(code) {
+  font-family: inherit;
+}

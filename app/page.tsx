@@ -5,6 +5,7 @@ import { Contact } from "@/components/sections/Contact/Contact";
 import { Hero } from "@/components/sections/Hero/Hero";
 import { Profile } from "@/components/sections/Profile/Profile";
 import { Skills } from "@/components/sections/Skills/Skills";
+import { Works } from "@/components/sections/Works/Works";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Profile />
-        {/* 01 Works（ステップ5） */}
+        <Works />
         <Skills />
         {/* 03 This Site（ステップ8） */}
         <About />

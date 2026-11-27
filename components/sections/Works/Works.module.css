@@ -1,0 +1,436 @@
+/* desktop.html の .case / .browser / .seg / .facts / .kpi / .links / .row3、mobile.html の .case / .bw */
+
+/* 見出し：スマホは「Works」だけ */
+@media (max-width: 1023px) {
+  .selected {
+    display: none;
+  }
+}
+
+/* ---------- 代表作 ---------- */
+.case {
+  margin-top: clamp(48px, 23.43px + 5.333vw, 100px);
+}
+
+.info {
+  margin-top: clamp(16px, 8px + 2vw, 28px);
+}
+
+@media (min-width: 1024px) {
+  .case {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .mediaCol {
+    grid-column: 1 / 8;
+  }
+
+  .info {
+    grid-column: 9 / 13;
+    margin-top: 0;
+  }
+
+  .case[data-reverse] .mediaCol {
+    grid-row: 1;
+    grid-column: 6 / 13;
+  }
+
+  .case[data-reverse] .info {
+    grid-row: 1;
+    grid-column: 1 / 5;
+  }
+}
+
+/* ---------- ブラウザ枠 ---------- */
+.media {
+  position: relative;
+}
+
+.browser {
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: clamp(6px, 4.51px + 0.381vw, 10px);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 18%);
+}
+
+.bar {
+  display: flex;
+  gap: clamp(5px, 4.26px + 0.19vw, 7px);
+  align-items: center;
+  height: clamp(26px, 21.54px + 1.143vw, 38px);
+  padding: 0 clamp(10px, 8.51px + 0.381vw, 14px);
+  background: #fafaf9;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bar i {
+  flex: none;
+  width: clamp(7px, 5.89px + 0.286vw, 10px);
+  aspect-ratio: 1;
+  background: #e2e2df;
+  border-radius: 50%;
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding-left: 12px;
+  margin-left: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 22px;
+  color: var(--color-text-mute);
+  white-space: nowrap;
+  background: #f0f0ee;
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .address {
+    display: none;
+  }
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: var(--aspect);
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- Design / Code 切り替え ---------- */
+.seg {
+  position: absolute;
+  right: clamp(10px, 7.77px + 0.571vw, 16px);
+  bottom: clamp(10px, 7.77px + 0.571vw, 16px);
+  z-index: 2;
+  display: flex;
+  padding: 4px;
+  background: rgb(20 20 20 / 86%);
+  border-radius: var(--radius-pill);
+}
+
+/* JS が無いと切り替えられないので出さない */
+html:not([data-js]) .seg {
+  display: none;
+}
+
+.segButton {
+  padding: 8px 14px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: #bbb;
+  border-radius: var(--radius-pill);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.segButton:hover {
+  color: var(--color-white);
+}
+
+.segButton[aria-pressed="true"] {
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+.segButton:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 1px;
+}
+
+/* ---------- 情報 ---------- */
+.idx {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  line-height: 1;
+  color: var(--color-text-mute);
+}
+
+.title {
+  margin-top: clamp(10px, 7.03px + 0.762vw, 18px);
+  font-family: var(--font-en);
+  font-size: var(--fs-work-title);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin-top: clamp(10px, 7.77px + 0.571vw, 16px);
+  font-family: var(--font-ja);
+  font-size: clamp(12.5px, 11.94px + 0.143vw, 14px);
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
+.facts {
+  margin-top: clamp(16px, 12.29px + 0.952vw, 26px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: clamp(86px, 84.51px + 0.381vw, 90px) 1fr; /* SP でも「CHALLENGE」が入る幅 */
+  align-items: start;
+  padding: clamp(9px, 8.26px + 0.19vw, 11px) 0;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 11.63px + 0.095vw, 13px);
+  line-height: 1.6;
+  border-top: 1px solid var(--color-line);
+}
+
+.fact dt {
+  font-family: var(--font-en);
+  font-size: clamp(10px, 9.63px + 0.095vw, 11px);
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.fact dd {
+  min-width: 0;
+}
+
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(26px, 23.03px + 0.762vw, 34px);
+  margin-top: clamp(16px, 12.29px + 0.952vw, 26px);
+}
+
+.kpiValue {
+  display: block;
+  font-family: var(--font-en);
+  font-size: clamp(26px, 24.51px + 0.381vw, 30px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.kpiValue i {
+  font-style: normal;
+  font-weight: 400;
+  color: #bbb;
+}
+
+.kpiLabel {
+  display: block;
+  margin-top: clamp(6px, 5.26px + 0.19vw, 8px);
+  font-family: var(--font-ja);
+  font-size: clamp(11px, 10.63px + 0.095vw, 12px);
+  line-height: 1.4;
+  color: var(--color-text-mute);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(20px, 17.77px + 0.571vw, 26px);
+  margin-top: clamp(18px, 14.29px + 0.952vw, 28px);
+}
+
+.link {
+  display: inline-block;
+  padding-bottom: clamp(5px, 4.63px + 0.095vw, 6px);
+  font-family: var(--font-en);
+  font-size: clamp(12px, 11.63px + 0.095vw, 13px);
+  font-weight: 500;
+  line-height: 1;
+  border-bottom: 1px solid var(--color-text);
+  transition: opacity 0.2s;
+}
+
+a.link:hover {
+  opacity: 0.6;
+}
+
+.link[aria-disabled="true"] {
+  color: var(--color-text-mute);
+  cursor: default;
+  border-color: var(--color-line);
+}
+
+/* ---------- その他の実績リスト ---------- */
+.other {
+  margin-top: clamp(64px, 20.57px + 11.143vw, 110px);
+}
+
+.otherHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  margin-bottom: clamp(14px, 11.03px + 0.762vw, 22px);
+}
+
+.otherNote {
+  line-height: 1.7;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "year end"
+    "title end"
+    "stack stack"
+    "role role";
+  grid-template-columns: 1fr auto;
+  gap: 10px 20px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.2s;
+}
+
+.row:first-child {
+  border-top: 1px solid var(--color-line);
+}
+
+.rowYear {
+  grid-area: year;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 10.63px + 0.095vw, 12px);
+  line-height: 1;
+  color: var(--color-text-mute);
+}
+
+.rowTitle {
+  grid-area: title;
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 16.26px + 0.19vw, 19px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.rowStack {
+  grid-area: stack;
+}
+
+.rowRole {
+  grid-area: role;
+  font-family: var(--font-ja);
+  font-size: clamp(12px, 11.63px + 0.095vw, 13px);
+  line-height: 1.5;
+  color: var(--color-text-mute);
+}
+
+.rowEnd {
+  grid-area: end;
+  justify-self: end;
+}
+
+.rowArrow {
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nda {
+  display: inline-block;
+  padding: 6px 8px;
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  letter-spacing: 0.1em;
+  border: 1px dashed #c4c4c0;
+  border-radius: var(--radius-chip);
+}
+
+/* 行全体をリンクの押せる範囲にする */
+.rowLink::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.rowLink:focus-visible {
+  outline: none;
+}
+
+.rowLink:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: #f4f4f2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-areas: "year title stack role end";
+    grid-template-columns: 70px 1.4fr 1.6fr 1fr 70px;
+    min-height: 76px;
+    padding: 14px 0;
+  }
+}
+
+/* ホバーで出るサムネイル（PC のみ。位置は HoverThumb.tsx が transform で動かす） */
+.thumb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  visibility: hidden;
+  width: 220px;
+  height: 150px;
+  margin: -75px 0 0 28px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-placeholder);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 8%);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.thumb[data-visible] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.thumb img {
+  object-fit: cover;
+}

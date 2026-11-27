@@ -8,6 +8,19 @@ import { about } from "@/content/about";
 import { sections } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { skillLevels, skills } from "@/content/skills";
+import { otherWorks, works } from "@/content/works";
+
+export async function getWorks() {
+  return works;
+}
+
+export async function getWork(slug: string) {
+  return works.find((w) => w.slug === slug) ?? null;
+}
+
+export async function getOtherWorks() {
+  return otherWorks;
+}
 
 export async function getProfile() {
   return profile;

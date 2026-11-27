@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getSection } from "@/lib/content";
 import type { Section } from "@/content/navigation";
 import styles from "./SectionHead.module.css";
@@ -5,7 +6,7 @@ import styles from "./SectionHead.module.css";
 type Props = {
   id: Section["id"];
   /** 省略時は content/navigation.ts のラベル */
-  title?: string;
+  title?: ReactNode;
   /** 見出しの右肩に「(03)」のように件数を出す */
   count?: number;
 };
