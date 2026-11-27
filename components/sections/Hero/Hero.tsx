@@ -1,5 +1,5 @@
 import { Signature } from "@/components/Signature/Signature";
-import { getProfile } from "@/lib/content";
+import { getProfile, getThisSite } from "@/lib/content";
 import styles from "./Hero.module.css";
 
 /*
@@ -8,7 +8,17 @@ import styles from "./Hero.module.css";
  * 書き終わってからフェードインするのはヘッダーと四隅だけ。
  */
 export async function Hero() {
-  const profile = await getProfile();
+  const [profile, { lighthouse }] = await Promise.all([
+    getProfile(),
+    getThisSite(),
+  ]);
+  // 実測値から「Lighthouse 93–100」のように作る（全部 100 なら「Lighthouse 100」、未計測なら出さない）
+  const values = lighthouse.scores.map((s) => s.value);
+  const scored = values.every((v) => v !== null) ? (values as number[]) : null;
+  const min = scored && Math.min(...scored);
+  const max = scored && Math.max(...scored);
+  const lighthouseText =
+    min === null ? "" : ` · Lighthouse ${min === max ? max : `${min}–${max}`}`;
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.center}>
@@ -39,7 +49,10 @@ export async function Hero() {
           Scroll
           <span className={styles.scrollLine} aria-hidden="true" />
         </a>
-        <p className={styles.cornerRight}>{profile.hero.cornerRight}</p>
+        <p className={styles.cornerRight}>
+          {profile.hero.cornerRight}
+          {lighthouseText}
+        </p>
       </div>
     </section>
   );

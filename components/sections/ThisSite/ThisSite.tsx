@@ -83,7 +83,7 @@ export async function ThisSite() {
           </ul>
           <p className={styles.scoreNote}>
             {lighthouse.measuredAt
-              ? `${lighthouse.measuredAt} 計測`
+              ? `${lighthouse.measuredAt} 計測（トップページ）`
               : "公開後に計測して掲載します"}
           </p>
 

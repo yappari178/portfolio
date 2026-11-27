@@ -20,8 +20,8 @@ export const profile = {
 
   hero: {
     cornerLeft: "Portfolio 2026",
-    // 「Lighthouse 100」は実測値に合わせること（CLAUDE.md 2章）
-    cornerRight: "Built with Next.js · Lighthouse 100",
+    // 後ろに「· Lighthouse 93–100」のような実測値が自動で付く（content/this-site.ts のスコアから）
+    cornerRight: "Built with Next.js",
   },
 
   /** Profile セクション */

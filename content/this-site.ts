@@ -67,12 +67,13 @@ const pos = st.length * ease(k);
 st.pieces.forEach((pc) => setPiece(pc, k >= 1 ? pc.len : pos - pc.from));`,
   },
   lighthouse: {
-    measuredAt: null,
+    // 本番（Vercel）のトップページを Lighthouse 12・モバイル設定で3回測った中央値
+    measuredAt: "2026.11.27",
     scores: [
-      { label: "Performance", value: null },
-      { label: "Accessibility", value: null },
-      { label: "Best Practices", value: null },
-      { label: "SEO", value: null },
+      { label: "Performance", value: 93 },
+      { label: "Accessibility", value: 100 },
+      { label: "Best Practices", value: 100 },
+      { label: "SEO", value: 100 },
     ],
   },
   stack: ["Next.js", "TypeScript", "CSS Modules", "Vercel"],
