@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { sections } from "@/content/navigation";
+import { profile } from "@/content/profile";
+import { GridSwitch } from "./GridSwitch";
+import { MobileMenu } from "./MobileMenu";
+import styles from "./Header.module.css";
+
+/**
+ * 固定ヘッダー。中身はサインを書き終わってからフェードインする（intro-fade）。
+ * PC（1024px〜）はナビを横並び、それより狭い幅はメニューボタン＋全画面メニュー
+ */
+export function Header() {
+  return (
+    <header className={styles.header}>
+      <div className={`container intro-fade ${styles.bar}`}>
+        <Link href="/" className={styles.logo}>
+          {profile.name.en}
+        </Link>
+
+        <div className={styles.right}>
+          <nav className={styles.nav} aria-label="メイン">
+            <ul className={styles.links}>
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className={styles.link}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.grid}>
+            <GridSwitch />
+          </div>
+
+          <a
+            href={profile.links.github}
+            className={styles.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+            <span className="visually-hidden">（新しいタブで開きます）</span>
+          </a>
+
+          <a href={profile.links.resume} className={styles.resume} download>
+            Résumé<span className={styles.pdf}> (PDF)</span>{" "}
+            <span className={styles.arrow} aria-hidden="true">
+              ↓
+            </span>
+          </a>
+
+          <div className={styles.menu}>
+            <MobileMenu
+              name={profile.name.en}
+              sections={sections}
+              links={profile.links}
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

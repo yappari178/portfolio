@@ -7,6 +7,11 @@ export const profile = {
   role: "Frontend Engineer",
   roleNote: "with a background in design",
   status: "現在、新しいポジションを探しています",
+  links: {
+    // 仮の値。本人の GitHub と職務経歴書 PDF（public/ に置く想定）に差し替える
+    github: "https://github.com/",
+    resume: "/resume.pdf",
+  },
   hero: {
     cornerLeft: "Portfolio 2026",
     // 「Lighthouse 100」は実測値に合わせること（CLAUDE.md 2章）

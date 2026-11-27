@@ -117,8 +117,16 @@ p {
   }
 
   html[data-js]:not([data-intro="done"]) .intro-fade {
+    pointer-events: none; /* 見えないうちはクリックさせない */
     opacity: 0;
     transform: translateY(8px);
+  }
+
+  /* 書き終わる前にキーボードで移動してきた場合は、その場で表示する */
+  html[data-js]:not([data-intro="done"]) .intro-fade:focus-within {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -134,6 +142,30 @@ p {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--grid-gap);
+}
+
+/* キーボード操作で最初に Tab を押したときだけ現れる */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--color-bg);
+  background: var(--color-text);
+  border-radius: var(--radius-pill);
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-text);
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 .visually-hidden {

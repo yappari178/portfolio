@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { INSPECT_STORAGE_KEY } from "@/lib/inspect";
 import { inter, jetbrainsMono, notoSansJp } from "./fonts";
 import "../styles/tokens.css";
 import "./globals.css";
@@ -14,11 +15,13 @@ export const viewport: Viewport = {
 };
 
 /*
- * 描画前に JS が使えることを <html data-js> で知らせる（サインの初期非表示・フェードイン用）。
- * 万一サインの再生が始まらなくても、一定時間後には必ず全体を表示する保険を入れておく
+ * 描画前に実行する小さなスクリプト。
+ * - JS が使えることを <html data-js> で知らせる（サインの初期非表示・フェードイン用）
+ * - 万一サインの再生が始まらなくても、一定時間後には必ず全体を表示する保険
+ * - Inspect mode（Grid スイッチ）の状態を復元する（表示後に切り替わるちらつきを防ぐ）
  */
-const bootScript = `document.documentElement.dataset.js="";setTimeout(function(){document.documentElement.dataset.intro="done"},INTRO_FALLBACK_MS)`;
-// サインの再生は約 4.6 秒。回線や端末が遅くても再生中に割り込まないよう余裕を取る
+const bootScript = `(function(d){d.dataset.js="";setTimeout(function(){d.dataset.intro="done"},INTRO_FALLBACK_MS);try{if(localStorage.getItem(INSPECT_KEY)==="1")d.dataset.inspect=""}catch(e){}})(document.documentElement)`;
+// サインの再生は約 3.5 秒。回線や端末が遅くても再生中に割り込まないよう余裕を取る
 const INTRO_FALLBACK_MS = 9000;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: bootScript.replace("INTRO_FALLBACK_MS", String(INTRO_FALLBACK_MS)),
+            __html: bootScript
+              .replace("INTRO_FALLBACK_MS", String(INTRO_FALLBACK_MS))
+              .replace("INSPECT_KEY", JSON.stringify(INSPECT_STORAGE_KEY)),
           }}
         />
       </head>

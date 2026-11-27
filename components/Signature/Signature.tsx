@@ -21,7 +21,13 @@ type Props = {
  * SVG 本体（約 75KB のパスデータ）はサーバーで HTML として出力し、
  * クライアントには再生ロジック（SignatureAnimator）だけを送る。
  */
-export function Signature({ idPrefix = "sig", animate = false, timing, intro = true, className }: Props) {
+export function Signature({
+  idPrefix = "sig",
+  animate = false,
+  timing,
+  intro = true,
+  className,
+}: Props) {
   const { viewBox, maskBox, ink, pieces } = signatureData;
   const inkId = `${idPrefix}-ink`;
 
@@ -52,7 +58,9 @@ export function Signature({ idPrefix = "sig", animate = false, timing, intro = t
                 className={styles.pen}
                 data-pen=""
                 data-s={piece.stroke}
-                style={piece.width ? { strokeWidth: String(piece.width) } : undefined}
+                style={
+                  piece.width ? { strokeWidth: String(piece.width) } : undefined
+                }
                 d={piece.pen}
               />
             </mask>
@@ -71,10 +79,17 @@ export function Signature({ idPrefix = "sig", animate = false, timing, intro = t
     </svg>
   );
 
-  const rootClass = [styles.root, animate ? styles.animated : "", className].filter(Boolean).join(" ");
+  const rootClass = [styles.root, animate ? styles.animated : "", className]
+    .filter(Boolean)
+    .join(" ");
 
   return animate ? (
-    <SignatureAnimator className={rootClass} id={idPrefix} timing={timing} intro={intro}>
+    <SignatureAnimator
+      className={rootClass}
+      id={idPrefix}
+      timing={timing}
+      intro={intro}
+    >
       {svg}
     </SignatureAnimator>
   ) : (
