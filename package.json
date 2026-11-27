@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "fonts:subset": "node tools/font-subset.mjs",
+    "fonts:check": "node tools/font-subset.mjs --check",
+    "prebuild": "node tools/font-subset.mjs --check"
   },
   "dependencies": {
     "next": "16.4.6",

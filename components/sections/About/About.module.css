@@ -75,6 +75,11 @@
   background: var(--color-surface);
 }
 
+/* 面（#F3F3F1）の上では #737373 だと 4.26:1 で足りないので少し濃く（4.8:1） */
+.looking .smallLabel {
+  color: #6b6b6b;
+}
+
 .smallLabel {
   font-family: var(--font-en);
   font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);

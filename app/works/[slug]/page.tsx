@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study/CaseStudy";
 import { Footer } from "@/components/layout/Footer/Footer";
@@ -9,15 +9,22 @@ export async function generateStaticParams() {
   return (await getCaseStudies()).map((w) => ({ slug: w.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/works/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/works/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const data = await getCaseStudy(slug);
   if (!data) return {};
+  const title = `${data.work.title} — Case study`;
+  const description = data.work.caseStudy?.lead;
+  const url = `/works/${slug}`;
   return {
-    title: `${data.work.title} — Case study | Taishi Inaba`,
-    description: data.work.caseStudy?.lead,
+    title,
+    description,
+    alternates: { canonical: url },
+    // openGraph は丸ごと上書きになるので、親（OGP 画像・サイト名など）を引き継ぐ
+    openGraph: { ...(await parent).openGraph, title, description, url },
   };
 }
 

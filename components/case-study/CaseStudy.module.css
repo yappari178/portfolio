@@ -47,9 +47,10 @@
   opacity: 0.6;
 }
 
+/* 押せない Prev / Next。薄くしすぎるとコントラスト不足になるので、補足文字の色に留める */
 .disabled {
   color: var(--color-text-mute);
-  opacity: 0.6;
+  cursor: default;
 }
 
 .close {

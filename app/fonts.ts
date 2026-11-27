@@ -1,4 +1,5 @@
-import { Inter, JetBrains_Mono, Noto_Sans_JP } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 /** 英字。opsz 軸を含め、見出しサイズでは Inter Display 相当の字形になる */
 export const inter = Inter({
@@ -9,15 +10,17 @@ export const inter = Inter({
 });
 
 /**
- * 和文。Google Fonts 側で unicode-range ごとに分割されているため、
- * 実際に使う文字のファイルだけが読み込まれる。サイズが大きいので preload はしない
+ * 和文。サイトで使っている文字だけに絞った Noto Sans JP（可変フォント、ウェイト 400〜500）。
+ * next/font/google だと unicode-range で約120分割され、描画を止める CSS とリクエスト数が大きくなるため自前で持つ。
+ * 文言を変えたら `npm run fonts:subset` で作り直す（ビルド前の `fonts:check` が足りない文字を知らせる）
  */
-export const notoSansJp = Noto_Sans_JP({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+export const notoSansJp = localFont({
+  src: "./fonts/NotoSansJP-subset.woff2",
+  weight: "400 500",
   variable: "--font-noto-sans-jp",
   display: "swap",
-  preload: false,
+  // 和文の代わりの字形はヒラギノなど（tokens.css）。Arial ベースの自動調整は合わないので使わない
+  adjustFontFallback: false,
 });
 
 /** 番号・年号・技術チップ */
