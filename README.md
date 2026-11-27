@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taishi Inaba — Portfolio
 
-## Getting Started
+Frontend Engineer — with a background in design.
+転職活動用のポートフォリオサイトのソースコードです。
 
-First, run the development server:
+## 技術スタック
+
+- Next.js（App Router）+ TypeScript
+- CSS Modules + CSS 変数（`styles/tokens.css`）。Tailwind は不使用
+- `next/font`（Inter / JetBrains Mono）＋ 使っている文字だけに絞った Noto Sans JP
+- Shiki（コードの色付けはビルド時に済ませる）
+- Vercel
+
+## 見どころ
+
+- **サインの手書きアニメーション**（`components/Signature/`）
+  手書き画像から線の骨格と書き順を求め、インクを「書かれる時刻」ごとに約100ピースに分けて SVG マスクで描画。交差部分で後の線が先に見えないように調整しています
+- **Case study パネル**（`app/(home)/@modal/(.)works/[slug]`）
+  Intercepting / Parallel Routes で、トップページからはパネル、直接アクセスでは単独ページとして表示。ネイティブの `<dialog>` でフォーカス管理
+- **Inspect mode**（`components/inspect/`）
+  ヘッダーの Grid スイッチで、グリッド線や余白・文字の指定を重ねて表示。数値は表示中の CSS から計算
+- **コンテンツの取り出し口**（`lib/content/`）
+  画面側はデータの出どころを知らない作り。将来ヘッドレス CMS に移すときはここだけ差し替える
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+文言を変えて和文フォントに無い文字が増えた場合は、ビルド時に警告が出ます。
+`npm run fonts:subset` で作り直してください（Python の fonttools / brotli と、
+`tools/fonts/src/NotoSansJP-VF.ttf` が必要）。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## フォントのライセンス
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Noto Sans JP は SIL Open Font License 1.1（`app/fonts/NotoSansJP-OFL.txt`）。

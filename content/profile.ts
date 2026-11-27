@@ -12,8 +12,8 @@ export const profile = {
 
   links: {
     // 仮の値。本人の GitHub、このサイトのリポジトリ、職務経歴書 PDF（public/ に置く想定）に差し替える
-    github: "https://github.com/",
-    source: "https://github.com/",
+    github: "https://github.com/yappari178",
+    source: "https://github.com/yappari178/portfolio",
     resume: "/resume.pdf",
     email: "hello@example.com",
   },

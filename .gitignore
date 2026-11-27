@@ -42,3 +42,7 @@ next-env.d.ts
 
 # 和文フォントの元ファイル（9.6MB。tools/font-subset.mjs の入力。サブセット結果の app/fonts/ は管理する）
 /tools/fonts/src/
+
+# Claude Code への作業指示・引き継ぎメモ（手元だけで使う。公開しない）
+/CLAUDE.md
+/START-HERE.md
