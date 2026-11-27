@@ -1,0 +1,199 @@
+/* desktop.html の .colophon / .pipe / .code / .score、mobile.html の This Site */
+
+/* ---------- 導入 ---------- */
+.intro {
+  display: grid;
+  gap: 12px var(--grid-gap);
+  margin-top: clamp(22px, 9.37px + 3.238vw, 56px);
+}
+
+.statement {
+  font-family: var(--font-ja);
+  font-size: clamp(19px, 14.91px + 1.048vw, 30px);
+  line-height: 1.6;
+  letter-spacing: var(--ls-ja);
+}
+
+.body {
+  font-family: var(--font-ja);
+  font-size: clamp(12.5px, 11.76px + 0.19vw, 14.5px);
+  line-height: 2;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .statement {
+    grid-column: 1 / 7;
+  }
+
+  .body {
+    grid-column: 7 / 13;
+  }
+}
+
+/* ---------- 4工程 ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(10px, 4.8px + 1.333vw, 24px);
+  margin-top: clamp(20px, 6.63px + 3.429vw, 56px);
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* 工程の間の矢印（最後以外） */
+  .step:not(:last-child)::after {
+    position: absolute;
+    top: 76px;
+    right: calc(var(--grid-gap) / -2);
+    color: #bbb;
+    content: "→";
+    transform: translateX(50%);
+  }
+}
+
+.step {
+  position: relative;
+}
+
+.stepImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(96px, 69.26px + 6.857vw, 170px);
+  padding: clamp(8px, 5.77px + 0.571vw, 14px);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+}
+
+.stepImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stepTitle {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: clamp(10px, 7.77px + 0.571vw, 16px);
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 12.26px + 0.19vw, 15px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--color-text-mute);
+}
+
+.stepBody {
+  margin-top: 6px;
+  font-family: var(--font-ja);
+  font-size: clamp(11.5px, 11.13px + 0.095vw, 12.5px);
+  line-height: 1.8;
+  color: var(--color-text-mute);
+}
+
+/* ---------- コード + スコア ---------- */
+.detail {
+  display: grid;
+  gap: 32px var(--grid-gap);
+  align-items: start;
+  margin-top: clamp(32px, 23.09px + 2.286vw, 56px);
+}
+
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .code {
+    grid-column: 1 / 8;
+  }
+
+  .side {
+    grid-column: 8 / 13;
+  }
+}
+
+.code {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 4.29px + 0.952vw, 18px);
+  margin-top: 14px;
+}
+
+/* PC の右列は狭いので 2×2 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .scores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.score {
+  padding: clamp(12px, 8.29px + 0.952vw, 22px) 4px;
+  text-align: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+}
+
+.scoreValue {
+  display: block;
+  font-family: var(--font-en);
+  font-size: clamp(22px, 17.54px + 1.143vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.scoreLabel {
+  display: block;
+  margin-top: clamp(6px, 4.51px + 0.381vw, 10px);
+  font-family: var(--font-en);
+  font-size: clamp(8.5px, 7.94px + 0.143vw, 10px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.scoreNote {
+  margin: 10px 0 22px;
+  font-family: var(--font-ja);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-mute);
+}
+
+.source {
+  display: inline-block;
+  padding-bottom: 6px;
+  margin-top: clamp(18px, 14.29px + 0.952vw, 28px);
+  font-family: var(--font-en);
+  font-size: clamp(12px, 11.63px + 0.095vw, 13px);
+  font-weight: 500;
+  line-height: 1;
+  border-bottom: 1px solid var(--color-text);
+  transition: opacity 0.2s;
+}
+
+.source:hover {
+  opacity: 0.6;
+}

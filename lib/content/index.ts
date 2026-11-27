@@ -8,6 +8,7 @@ import { about } from "@/content/about";
 import { sections } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { skillLevels, skills } from "@/content/skills";
+import { thisSite } from "@/content/this-site";
 import { otherWorks, works } from "@/content/works";
 
 export async function getWorks() {
@@ -51,6 +52,10 @@ export async function getProfile() {
 
 export async function getSkills() {
   return { levels: skillLevels, categories: skills };
+}
+
+export async function getThisSite() {
+  return thisSite;
 }
 
 export async function getAbout() {

@@ -6,6 +6,7 @@ import { Contact } from "@/components/sections/Contact/Contact";
 import { Hero } from "@/components/sections/Hero/Hero";
 import { Profile } from "@/components/sections/Profile/Profile";
 import { Skills } from "@/components/sections/Skills/Skills";
+import { ThisSite } from "@/components/sections/ThisSite/ThisSite";
 import { Works } from "@/components/sections/Works/Works";
 
 export default function Home() {
@@ -20,7 +21,7 @@ export default function Home() {
         <Profile />
         <Works />
         <Skills />
-        {/* 03 This Site（ステップ8） */}
+        <ThisSite />
         <About />
         <Contact />
       </main>
