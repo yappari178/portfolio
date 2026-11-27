@@ -144,6 +144,36 @@ p {
   column-gap: var(--grid-gap);
 }
 
+/* 「(Profile)」などの小さな大文字ラベル */
+.label {
+  font-family: var(--font-en);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}
+
+/* 和文の見出し・ステートメント：文節で折り返す（対応ブラウザのみ） */
+.ja-phrase {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* PC（1024px〜）でだけ改行する <br> */
+@media (max-width: 1023px) {
+  .br-pc {
+    display: none;
+  }
+}
+
+/* セクションの共通の上下余白。見出しの罫線の上は狭く、下（次のセクションまで）は広く */
+.section {
+  padding-top: clamp(30px, 26.29px + 0.952vw, 40px);
+  padding-bottom: var(--space-section);
+}
+
 /* キーボード操作で最初に Tab を押したときだけ現れる */
 .skip-link {
   position: fixed;

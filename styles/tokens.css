@@ -35,7 +35,7 @@
   --fs-mono: 12px;
   --fs-body: clamp(14px, 13.63px + 0.095vw, 15px);
   --fs-role: clamp(15px, 13.14px + 0.476vw, 20px); /* Hero の肩書き */
-  --fs-strength: clamp(18px, 17.26px + 0.19vw, 20px);
+  --fs-strength: clamp(16px, 14.51px + 0.381vw, 20px);
   --fs-statement: clamp(21px, 16.91px + 1.048vw, 32px);
   --fs-work-title: clamp(24px, 20.29px + 0.952vw, 34px);
   --fs-section: clamp(40px, 31.09px + 2.286vw, 64px);

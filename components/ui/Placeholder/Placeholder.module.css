@@ -1,0 +1,44 @@
+.ph {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.ph::before,
+.ph::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.ph::before {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.5px),
+    #dcdcd8 50%,
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.ph::after {
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.5px),
+    #dcdcd8 50%,
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.text {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  z-index: 1;
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}

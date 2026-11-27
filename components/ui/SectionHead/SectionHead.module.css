@@ -1,0 +1,43 @@
+/* desktop.html / mobile.html の .shead */
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: clamp(16px, 13.77px + 0.571vw, 22px);
+  border-top: 1px solid var(--color-text);
+}
+
+.title {
+  display: flex;
+  gap: clamp(8px, 4.29px + 0.952vw, 18px);
+  align-items: baseline;
+  font-family: var(--font-en);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--ls-heading);
+}
+
+.count {
+  position: relative;
+  top: clamp(
+    -30px,
+    16.63px - 3.238vw,
+    4px
+  ); /* SP は少し下げ（4px）、PC は肩に上げる（-30px） */
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 9.89px + 0.286vw, 14px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  letter-spacing: 0;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 10.26px + 0.19vw, 13px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+}

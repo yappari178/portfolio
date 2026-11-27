@@ -1,0 +1,73 @@
+/* desktop.html / mobile.html の footer */
+
+.footer {
+  padding-bottom: clamp(30px, 24.8px + 1.333vw, 44px);
+  color: var(--color-inverse-mute);
+  background: var(--color-inverse-bg);
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-inverse-text);
+}
+
+.inner {
+  display: grid;
+  grid-template-areas:
+    "signature signature"
+    "meta links";
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding-top: clamp(30px, 27.77px + 0.571vw, 36px);
+  border-top: 1px solid #2c2c2c;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.meta:first-child {
+  grid-area: meta;
+}
+
+.links {
+  grid-area: links;
+  align-items: flex-end;
+}
+
+.links a {
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: var(--color-inverse-text);
+}
+
+.signature {
+  grid-area: signature;
+  justify-self: center;
+  width: clamp(130px, 122.57px + 1.905vw, 150px);
+  height: auto;
+  color: var(--color-inverse-text);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    grid-template-areas: "meta signature links";
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .meta {
+    flex-direction: row;
+    gap: 28px;
+  }
+
+  .links {
+    justify-content: flex-end;
+  }
+}

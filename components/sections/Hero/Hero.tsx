@@ -1,5 +1,5 @@
 import { Signature } from "@/components/Signature/Signature";
-import { profile } from "@/content/profile";
+import { getProfile } from "@/lib/content";
 import styles from "./Hero.module.css";
 
 /*
@@ -7,7 +7,8 @@ import styles from "./Hero.module.css";
  * 肩書きを書き終わりまで隠すと LCP が約 6 秒になるため）。
  * 書き終わってからフェードインするのはヘッダーと四隅だけ。
  */
-export function Hero() {
+export async function Hero() {
+  const profile = await getProfile();
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.center}>

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { sections } from "@/content/navigation";
-import { profile } from "@/content/profile";
+import { getProfile, getSections } from "@/lib/content";
 import { GridSwitch } from "./GridSwitch";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
@@ -9,7 +8,9 @@ import styles from "./Header.module.css";
  * 固定ヘッダー。中身はサインを書き終わってからフェードインする（intro-fade）。
  * PC（1024px〜）はナビを横並び、それより狭い幅はメニューボタン＋全画面メニュー
  */
-export function Header() {
+export async function Header() {
+  const profile = await getProfile();
+  const sections = getSections();
   return (
     <header className={styles.header}>
       <div className={`container intro-fade ${styles.bar}`}>

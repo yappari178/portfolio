@@ -1,0 +1,154 @@
+/* desktop.html の .intro / .strengths / .facts5、mobile.html の .intro / .st / .f2 */
+
+.profile {
+  padding-block: var(--space-section);
+}
+
+/* ---------- 自己紹介 ---------- */
+.lead {
+  row-gap: 20px;
+}
+
+.label {
+  grid-column: 1 / -1;
+}
+
+.statement {
+  grid-column: 1 / -1;
+  font-family: var(--font-ja);
+  font-size: var(--fs-statement);
+  line-height: var(--lh-statement);
+  letter-spacing: var(--ls-ja);
+}
+
+/* ---------- 強み ---------- */
+.strengths {
+  display: grid;
+  gap: clamp(30px, 22.57px + 1.905vw, 50px) var(--grid-gap);
+  margin-top: clamp(30px, 7.71px + 5.714vw, 90px);
+}
+
+.strength {
+  padding-top: clamp(16px, 13.77px + 0.571vw, 22px);
+  border-top: 1px solid var(--color-line);
+}
+
+.num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  line-height: 1;
+  color: var(--color-text-mute);
+}
+
+.strengthTitle {
+  margin-top: clamp(10px, 7.03px + 0.762vw, 18px);
+  font-family: var(--font-ja);
+  font-size: var(--fs-strength);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.strengthBody {
+  margin-top: clamp(6px, 3.77px + 0.571vw, 12px);
+  font-family: var(--font-ja);
+  font-size: clamp(12.5px, 11.94px + 0.143vw, 14px);
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 基本情報 ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(36px, 15.94px + 5.143vw, 90px);
+  border-top: 1px solid var(--color-text);
+}
+
+.fact {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.fact:nth-child(odd) {
+  padding-right: 10px;
+}
+
+.fact:nth-child(even) {
+  padding-left: 12px;
+  border-left: 1px solid var(--color-line);
+}
+
+/* 5つ目（Available）は横いっぱい */
+.fact:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.factLabel {
+  font-family: var(--font-en);
+  font-size: clamp(9px, 8.44px + 0.143vw, 10.5px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}
+
+.factValue {
+  margin-top: clamp(8px, 5.77px + 0.571vw, 14px);
+  font-size: clamp(13.5px, 12.2px + 0.333vw, 17px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+.factNote {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-mute);
+}
+
+/* ---------- タブレット〜 ---------- */
+@media (min-width: 768px) {
+  .label {
+    grid-column: 1 / 3;
+    padding-top: 14px;
+  }
+
+  .statement {
+    grid-column: 3 / 12;
+  }
+
+  .strengths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1024px) {
+  .facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .fact,
+  .fact:nth-child(odd),
+  .fact:nth-child(even) {
+    padding: 22px 20px 24px;
+    border-bottom: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fact:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .facts {
+    border-bottom: 1px solid var(--color-line);
+  }
+}

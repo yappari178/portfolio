@@ -1,0 +1,128 @@
+/* desktop.html の .about / .bio / .tl2 / .looking / .personal、mobile.html の .about / .tl / .looking */
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: 26px var(--grid-gap);
+  margin-top: clamp(26px, 8.91px + 4.381vw, 72px);
+}
+
+.portrait,
+.bio {
+  grid-column: 1 / -1;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: clamp(12px, 10.51px + 0.381vw, 16px);
+  font-family: var(--font-en);
+  font-size: clamp(11px, 10.26px + 0.19vw, 13px);
+  line-height: 1;
+  color: var(--color-text-mute);
+}
+
+.heading {
+  font-family: var(--font-ja);
+  font-size: clamp(20px, 16.66px + 0.857vw, 29px);
+  line-height: 1.65;
+  letter-spacing: var(--ls-ja);
+}
+
+.timeline {
+  margin-top: clamp(20px, 14.06px + 1.524vw, 36px);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: clamp(96px, 83.37px + 3.238vw, 130px) 1fr;
+  padding-block: clamp(14px, 13.63px + 0.095vw, 15px);
+  font-size: clamp(13px, 12.63px + 0.095vw, 14px);
+  line-height: 1.6;
+  border-top: 1px solid var(--color-line);
+}
+
+.event:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.year {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  line-height: 1.9;
+  color: var(--color-text-mute);
+}
+
+.note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--color-text-mute);
+}
+
+.looking {
+  padding: clamp(20px, 17.77px + 0.571vw, 26px)
+    clamp(20px, 17.03px + 0.762vw, 28px);
+  margin-top: clamp(26px, 20.8px + 1.333vw, 40px);
+  background: var(--color-surface);
+}
+
+.smallLabel {
+  font-family: var(--font-en);
+  font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}
+
+.lookingText {
+  margin-top: clamp(10px, 9.26px + 0.19vw, 12px);
+  font-family: var(--font-ja);
+  font-size: clamp(13px, 12.44px + 0.143vw, 14.5px);
+  line-height: 1.9;
+  color: #333;
+}
+
+/* ---------- 人柄 ---------- */
+.personal {
+  display: grid;
+  gap: 24px var(--grid-gap);
+  margin-top: clamp(40px, 28.11px + 3.048vw, 72px);
+}
+
+.trait {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.traitText {
+  margin-top: 14px;
+  font-family: var(--font-ja);
+  font-size: clamp(13px, 12.63px + 0.095vw, 14px);
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 768px) {
+  .portrait {
+    grid-column: 1 / 6;
+  }
+
+  .bio {
+    grid-column: 7 / 13;
+  }
+
+  .personal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
