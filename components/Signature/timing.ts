@@ -50,11 +50,11 @@ export const REFERENCE_TIMING: SignatureTiming = {
 
 /**
  * このサイトで使う値（2026-11-27 /dev/signature で比較して決定）。
- * 参照実装より速く（4.70 → 3.99 秒）、ストローク内の緩急を強めにしている
+ * 参照実装より速く（4.70 → 3.52 秒）、ストローク内の緩急を強めにしている
  */
 export const DEFAULT_TIMING: SignatureTiming = {
   ...REFERENCE_TIMING,
-  speed: 2.0,
+  speed: 2.4,
   ease: "quart",
 };
 
