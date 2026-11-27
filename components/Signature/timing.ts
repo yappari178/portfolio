@@ -1,5 +1,31 @@
 // サーバー／クライアントのどちらからも読めるよう、"use client" のファイルとは分けておく
 
+/**
+ * ストローク内の緩急（ease-in-out）。どれを選んでもストロークの所要時間は変わらず、
+ * 時間内での速さの配分だけが変わる。数字はストロークの中間での速さ（平均の何倍か）
+ */
+export const EASINGS = {
+  /** 参照実装の値。中間で平均の 2 倍 */
+  quad: (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
+  /** 中間で 3 倍 */
+  cubic: (t: number) =>
+    t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  /** 中間で 4 倍 */
+  quart: (t: number) =>
+    t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2,
+  /** 中間で約 6.9 倍。書き出し・書き終わりがかなりゆっくりになる */
+  expo: (t: number) =>
+    t <= 0
+      ? 0
+      : t >= 1
+        ? 1
+        : t < 0.5
+          ? Math.pow(2, 20 * t - 10) / 2
+          : (2 - Math.pow(2, -20 * t + 10)) / 2,
+} satisfies Record<string, (t: number) => number>;
+
+export type EaseName = keyof typeof EASINGS;
+
 export type SignatureTiming = {
   /** ペンの速さ (px / ms) */
   speed: number;
@@ -9,10 +35,18 @@ export type SignatureTiming = {
   min: number;
   /** 再生開始までの間 (ms) */
   startDelay: number;
+  /** ストローク内の緩急 */
+  ease: EaseName;
 };
 
 /** 参照実装（assets/signature-animation.html）の値 */
-export const DEFAULT_TIMING: SignatureTiming = { speed: 1.6, gap: 140, min: 90, startDelay: 300 };
+export const DEFAULT_TIMING: SignatureTiming = {
+  speed: 1.6,
+  gap: 140,
+  min: 90,
+  startDelay: 300,
+  ease: "quad",
+};
 
 /** 再生し直すイベント。detail に id を入れるとそのサインだけ、空なら全部 */
 export const REPLAY_EVENT = "signature:replay";

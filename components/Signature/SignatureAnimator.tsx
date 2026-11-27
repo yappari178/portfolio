@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { DEFAULT_TIMING, READY_EVENT, REPLAY_EVENT, type SignatureTiming } from "./timing";
+import { useContext, useEffect, useRef, type ReactNode } from "react";
+import {
+  DEFAULT_TIMING,
+  EASINGS,
+  READY_EVENT,
+  REPLAY_EVENT,
+  type SignatureTiming,
+} from "./timing";
+import { TimingOverrideContext } from "./TimingOverride";
 
 /*
  * 再生ロジックは assets/signature-animation.html の <script> をそのまま移植している。
@@ -9,8 +16,6 @@ import { DEFAULT_TIMING, READY_EVENT, REPLAY_EVENT, type SignatureTiming } from 
  * 線が交差する部分のインクは先にそこを通るピースだけが持っているため、
  * あとから通る線が先に見えてしまうことはない。
  */
-
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 type Piece = { el: SVGPathElement; len: number; from: number; last: number };
 type Stroke = { pieces: Piece[]; length: number; start: number; dur: number };
@@ -41,23 +46,41 @@ type Props = {
   children: ReactNode;
 };
 
-export function SignatureAnimator({ id, timing, intro = true, className, children }: Props) {
+export function SignatureAnimator({
+  id,
+  timing,
+  intro = true,
+  className,
+  children,
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const { speed, gap, min, startDelay } = { ...DEFAULT_TIMING, ...timing };
+  const override = useContext(TimingOverrideContext);
+  const {
+    speed,
+    gap,
+    min,
+    startDelay,
+    ease: easeName,
+  } = { ...DEFAULT_TIMING, ...timing, ...override };
 
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
 
     const pens = root.querySelectorAll<SVGPathElement>("[data-pen]");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const ease = EASINGS[easeName];
 
     // ピースをストロークごとにまとめ、ストローク内での開始位置を計算
     const strokes: Stroke[] = [];
     pens.forEach((el) => {
       const s = Number(el.dataset.s);
       const len = el.getTotalLength();
-      const st = strokes[s] ?? (strokes[s] = { pieces: [], length: 0, start: 0, dur: 0 });
+      const st =
+        strokes[s] ??
+        (strokes[s] = { pieces: [], length: 0, start: 0, dur: 0 });
       st.pieces.push({ el, len, from: st.length, last: -1 });
       st.length += len;
     });
@@ -70,12 +93,17 @@ export function SignatureAnimator({ id, timing, intro = true, className, childre
       end = t + st.dur;
       t += st.dur + gap;
     });
-    window.dispatchEvent(new CustomEvent(READY_EVENT, { detail: { id, duration: Math.round(end) } }));
+    window.dispatchEvent(
+      new CustomEvent(READY_EVENT, {
+        detail: { id, duration: Math.round(end) },
+      }),
+    );
 
     let raf = 0;
     let finished = false;
 
-    const showAll = () => strokes.forEach((st) => st.pieces.forEach((pc) => setPiece(pc, pc.len)));
+    const showAll = () =>
+      strokes.forEach((st) => st.pieces.forEach((pc) => setPiece(pc, pc.len)));
 
     const play = () => {
       cancelAnimationFrame(raf);
@@ -94,7 +122,9 @@ export function SignatureAnimator({ id, timing, intro = true, className, childre
           const k = Math.min(1, Math.max(0, (elapsed - st.start) / st.dur));
           if (k < 1) done = false;
           const pos = st.length * ease(k);
-          st.pieces.forEach((pc) => setPiece(pc, k >= 1 ? pc.len : pos - pc.from));
+          st.pieces.forEach((pc) =>
+            setPiece(pc, k >= 1 ? pc.len : pos - pc.from),
+          );
         });
         if (done) {
           finished = true;
@@ -127,7 +157,7 @@ export function SignatureAnimator({ id, timing, intro = true, className, childre
       // 途中で外れた場合（開発時の StrictMode の二重実行を含む）は、次のマウントで最初から再生する
       if (intro && !finished) introPlayed = false;
     };
-  }, [id, intro, speed, gap, min, startDelay]);
+  }, [id, intro, speed, gap, min, startDelay, easeName]);
 
   return (
     <div ref={ref} className={className}>
