@@ -130,12 +130,13 @@
   transition: transform 0.2s var(--ease-out);
 }
 
+/* オンのときは Inspect mode の注釈と同じ色 */
 .switch[aria-checked="true"] {
-  color: var(--color-text);
+  color: var(--color-inspect);
 }
 
 .switch[aria-checked="true"] .track {
-  background: var(--color-text);
+  background: var(--color-inspect);
 }
 
 .switch[aria-checked="true"] .thumb {

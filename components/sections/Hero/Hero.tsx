@@ -19,7 +19,7 @@ export async function Hero() {
           <Signature animate idPrefix="hero-sig" className={styles.signature} />
         </h1>
 
-        <p className={styles.role}>
+        <p className={styles.role} data-spec="font">
           {profile.role}
           <span className={styles.roleNote}>
             <span className={styles.dash}> — </span>

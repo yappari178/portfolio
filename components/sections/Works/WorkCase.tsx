@@ -38,6 +38,7 @@ export function WorkCase({ work, index, reverse }: Props) {
       className={styles.case}
       data-reverse={reverse || undefined}
       aria-labelledby={titleId}
+      data-spec={index === 1 ? "space" : undefined}
     >
       <div className={styles.mediaCol}>
         <WorkMedia
@@ -62,7 +63,11 @@ export function WorkCase({ work, index, reverse }: Props) {
         <p className={styles.idx}>
           Case {pad(index)} — {work.category} — {work.year}
         </p>
-        <h3 id={titleId} className={styles.title}>
+        <h3
+          id={titleId}
+          className={styles.title}
+          data-spec={index === 1 ? "font" : undefined}
+        >
           {work.title}
         </h3>
         <p className={`${styles.lead} ja-phrase`}>{work.lead}</p>

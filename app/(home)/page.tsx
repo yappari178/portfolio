@@ -1,3 +1,4 @@
+import { InspectLayer } from "@/components/inspect/InspectLayer";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
 import { About } from "@/components/sections/About/About";
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <InspectLayer />
     </>
   );
 }

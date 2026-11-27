@@ -1,0 +1,120 @@
+/* docs/wireframes/inspect-mode.png。PC（1024px 以上）のみ表示 */
+
+.root {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .root {
+    display: block;
+  }
+}
+
+/* ---------- グリッド線 ---------- */
+.fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* ヘッダー（100）の下 */
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  width: 100%;
+  max-width: var(--page-max);
+  height: 100%;
+  padding-inline: var(--page-margin);
+  margin-inline: auto;
+}
+
+.grid i {
+  background: rgb(240 67 95 / 5%);
+  border-inline: 1px solid rgb(240 67 95 / 30%);
+}
+
+.gridTags {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--header-height) + 16px);
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--page-max);
+  padding-inline: var(--page-margin);
+  margin-inline: auto;
+}
+
+/* ---------- 共通のラベル ---------- */
+.tag {
+  display: inline-block;
+  padding: 5px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+  background: var(--color-inspect);
+  border-radius: 2px;
+}
+
+/* ---------- 右上のパネル ---------- */
+.panel {
+  position: fixed;
+  top: calc(var(--header-height) + 24px);
+  right: var(--page-margin);
+  z-index: 95;
+  padding: 20px 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 2;
+  color: var(--color-inverse-text);
+  pointer-events: none;
+  background: var(--color-inverse-bg);
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 20%);
+}
+
+.panelTitle {
+  color: #ff8a9c;
+}
+
+.panelNote {
+  margin-top: 6px;
+  font-family: var(--font-ja);
+  font-size: 10px;
+  color: var(--color-inverse-mute);
+}
+
+/* ---------- 要素の注釈（ページ座標で配置） ---------- */
+.box,
+.gap {
+  position: absolute;
+  z-index: 89;
+  pointer-events: none;
+}
+
+.box {
+  outline: 1px solid var(--color-inspect);
+  background: rgb(240 67 95 / 6%);
+}
+
+.boxTag {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+}
+
+.gap {
+  width: 0;
+  border-left: 1px dashed var(--color-inspect);
+}
+
+.gapTag {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+}

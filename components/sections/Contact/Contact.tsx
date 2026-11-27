@@ -22,7 +22,7 @@ export async function Contact() {
           </p>
         </div>
 
-        <h2 id="contact-title" className={styles.heading}>
+        <h2 id="contact-title" className={styles.heading} data-spec="font">
           {contact.heading.map((line, i) => (
             <Fragment key={i}>
               {i > 0 && <br className="br-pc" />}

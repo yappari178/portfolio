@@ -17,6 +17,7 @@
   --color-placeholder: #efefed;
   --color-white: #ffffff;
   --color-available: #3bb273; /* 在籍状況のドットのみ */
+  --color-inspect: #d9214a; /* Inspect mode の注釈だけ（白文字とのコントラスト 4.9:1） */
 
   /* 反転セクション（Contact / Footer） */
   --color-inverse-bg: #141414;
@@ -26,9 +27,13 @@
 
   /* ---------- Font family（next/font の変数を受ける） ---------- */
   --font-en: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
-  --font-ja: var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-sans: var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-ja:
+    var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    sans-serif;
+  --font-sans:
+    var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* ---------- Font size（SP → PC） ---------- */
   --fs-label: 11px; /* 大文字ラベル。SP は 10px */

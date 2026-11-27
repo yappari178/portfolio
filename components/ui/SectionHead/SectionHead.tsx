@@ -21,8 +21,8 @@ export function SectionHead({ id, title, count }: Props) {
   const section = getSection(id);
 
   return (
-    <div className={styles.head}>
-      <h2 id={`${id}-title`} className={styles.title}>
+    <div className={styles.head} data-spec="border">
+      <h2 id={`${id}-title`} className={styles.title} data-spec="font">
         {title ?? section.label}
         {count !== undefined && (
           <sup className={styles.count}>({pad(count)})</sup>
