@@ -319,10 +319,10 @@ html.lenis.lenis-smooth iframe {
  * data-reveal="wipe" … 下から上へ拭うように現れる（大きな見出し）
  * data-reveal="clip" … 幕が上から下へ開くように現れる（画像・画面録画）
  * 順番に出したいときは style で --reveal-delay を渡す。
- * JS が無い・動きを減らす設定・動き「きびきび」のときは最初から表示
+ * JS が無い・動きを減らす設定のときは最初から表示（スピード 1〜3 で演出の長さだけ変わる）
  */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-js]:not([data-motion="snappy"]) [data-reveal] {
+  html[data-js] [data-reveal] {
     transition:
       opacity var(--dur-reveal) var(--ease-expo)
         calc(var(--reveal-delay, 0s) * var(--reveal-scale)),
@@ -332,34 +332,41 @@ html.lenis.lenis-smooth iframe {
         calc(var(--reveal-delay, 0s) * var(--reveal-scale));
   }
 
-  html[data-js]:not([data-motion="snappy"])
-    [data-reveal="up"]:not(.is-revealed) {
+  html[data-js] [data-reveal="up"]:not(.is-revealed) {
     opacity: 0;
     transform: translateY(var(--reveal-y));
   }
 
-  html[data-js]:not([data-motion="snappy"])
-    [data-reveal="wipe"]:not(.is-revealed) {
+  html[data-js] [data-reveal="wipe"]:not(.is-revealed) {
     clip-path: inset(100% 0 -20% 0);
     transform: translateY(0.25em);
   }
 
-  html[data-js]:not([data-motion="snappy"]) [data-reveal="wipe"].is-revealed {
+  html[data-js] [data-reveal="wipe"].is-revealed {
     clip-path: inset(-20% -5% -20% -5%);
   }
 
-  html[data-js]:not([data-motion="snappy"])
-    [data-reveal="clip"]:not(.is-revealed) {
+  html[data-js] [data-reveal="clip"]:not(.is-revealed) {
     clip-path: inset(0 0 100% 0);
   }
 
-  html[data-js]:not([data-motion="snappy"]) [data-reveal="clip"].is-revealed {
+  html[data-js] [data-reveal="clip"].is-revealed {
     /* 影がはみ出せるよう、表示後は外側に余裕を持たせる */
     clip-path: inset(-80px);
   }
 }
 
-/* 動き「もっとゆったり」 */
+/* スピード 2：慣性スクロール・ゆったりした演出 */
+html[data-motion="relaxed"] {
+  --dur-color: 0.8s;
+  --dur-move: 1.1s;
+  --dur-reveal: 2s;
+  --dur-theme: 1.5s;
+  --reveal-y: 48px;
+  --reveal-scale: 1;
+}
+
+/* スピード 3：もっとゆったり */
 html[data-motion="slow"] {
   --dur-color: 1s;
   --dur-move: 1.4s;
@@ -367,11 +374,4 @@ html[data-motion="slow"] {
   --dur-theme: 2s;
   --reveal-y: 64px;
   --reveal-scale: 1.4;
-}
-
-/* 動き「きびきび」：慣性・表示の演出なし、短い動き */
-html[data-motion="snappy"] {
-  --dur-color: 0.2s;
-  --dur-move: 0.5s;
-  --dur-theme: 0.4s;
 }

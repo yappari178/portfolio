@@ -15,7 +15,7 @@ const easeInOutQuart = (t: number) =>
 
 /**
  * 慣性スクロール（Lenis）と、ページ内リンクのゆっくりした移動。
- * - マウスホイール・トラックパッドだけ慣性を付ける。タッチ端末は OS の自然なスクロールのまま
+ * - スピード 2・3 のときだけ、マウスホイール・トラックパッドに慣性を付ける（1 はブラウザ標準）。タッチ端末は OS の自然なスクロールのまま
  * - prefers-reduced-motion のときは何もしない（ブラウザ標準のスクロール）
  * - モーダル（<dialog>）が開いている間は止め、中のスクロールはブラウザに任せる
  * - ページ内リンクは自前で処理し（ヘッダーの高さぶんの余白は html の scroll-padding-top を Lenis が読む）、キーボードで押したときは移動先にフォーカスも移す
@@ -27,7 +27,7 @@ export function SmoothScroll() {
 
     const start = () => {
       const level = getMotion();
-      if (lenis || prefersReducedMotion() || level === "snappy") return;
+      if (lenis || prefersReducedMotion() || level === "native") return;
       lenis = new Lenis({
         lerp: SCROLL[level].lerp,
         wheelMultiplier: SCROLL[level].wheel,

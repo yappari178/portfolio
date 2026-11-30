@@ -3,7 +3,7 @@
  * 各セクションに data-tone="1〜5" を付け、画面の中央に来たセクションのトーンを <html data-tone> に移す
  * （components/theme/SceneObserver.tsx）。色の変数は @property で登録してあるので、切り替わりはゆっくり補間される。
  *
- * パレットは3案（<html data-palette>）。各トーンの補足文字（mute）・本文グレー（sub）は、
+ * 配色は3パターン（<html data-palette>）：ライト（ink）・デフォルト（lab、属性なし）・ダーク（dark＝ライトの明暗を反転）。各トーンの補足文字（mute）・本文グレー（sub）は、
  * 背景とカード面の両方でコントラスト 4.5:1 以上になるよう計算した値（2026-11-30）。
  */
 
@@ -129,9 +129,8 @@ html[data-tone="5"] {
   --color-placeholder: var(--t1-placeholder);
 }
 
-/* A 墨色の濃淡 */
-html[data-palette="ink"],
-html:not([data-palette]) {
+/* ライト（墨） */
+html[data-palette="ink"] {
   --t1-bg: #fbfbfa;
   --t1-text: #141414;
   --t1-sub: #525252;
@@ -174,52 +173,9 @@ html:not([data-palette]) {
   --t5-placeholder: #242424;
 }
 
-/* B くすみ色 */
-html[data-palette="dusty"] {
-  --t1-bg: #f7f4ef;
-  --t1-text: #1e1c1a;
-  --t1-sub: #504e4b;
-  --t1-mute: #6a6865;
-  --t1-line: #dfdcd8;
-  --t1-card: #fcfbf9;
-  --t1-tint: #ece9e4;
-  --t1-placeholder: #ece9e4;
-  --t2-bg: #e8e1d5;
-  --t2-text: #24211d;
-  --t2-sub: #46433d;
-  --t2-mute: #625d57;
-  --t2-line: #d2ccc1;
-  --t2-card: #f6f3ee;
-  --t2-tint: #ded7cc;
-  --t2-placeholder: #ded7cc;
-  --t3-bg: #cdd3c6;
-  --t3-text: #1d221e;
-  --t3-sub: #363b36;
-  --t3-mute: #4f544e;
-  --t3-line: #bac0b4;
-  --t3-card: #ebede8;
-  --t3-tint: #c4cabe;
-  --t3-placeholder: #c4cabe;
-  --t4-bg: #2e3a40;
-  --t4-text: #e8ecea;
-  --t4-sub: #cbd0d0;
-  --t4-mute: #adb4b4;
-  --t4-line: #4c565b;
-  --t4-card: #38444a;
-  --t4-tint: #3b464c;
-  --t4-placeholder: #3b464c;
-  --t5-bg: #1b1d1f;
-  --t5-text: #edebe6;
-  --t5-sub: #aeadaa;
-  --t5-mute: #939290;
-  --t5-line: #3d3e3f;
-  --t5-card: #26282a;
-  --t5-tint: #2a2b2d;
-  --t5-placeholder: #2a2b2d;
-}
-
-/* C 青みのグレー（lab） */
-html[data-palette="lab"] {
+/* デフォルト（青灰） */
+html[data-palette="lab"],
+html:not([data-palette]) {
   --t1-bg: #eceef0;
   --t1-text: #323c4b;
   --t1-sub: #424b59;
@@ -260,4 +216,48 @@ html[data-palette="lab"] {
   --t5-card: #2d343d;
   --t5-tint: #2f353f;
   --t5-placeholder: #2f353f;
+}
+
+/* ダーク（ライトの反転） */
+html[data-palette="dark"] {
+  --t1-bg: #141414;
+  --t1-text: #f4f4f2;
+  --t1-sub: #a6a6a4;
+  --t1-mute: #8b8b8a;
+  --t1-line: #383838;
+  --t1-card: #202020;
+  --t1-tint: #242424;
+  --t1-placeholder: #242424;
+  --t2-bg: #1f1f1e;
+  --t2-text: #f1f1ee;
+  --t2-sub: #b0b0ae;
+  --t2-mute: #969694;
+  --t2-line: #41413f;
+  --t2-card: #2a2a29;
+  --t2-tint: #2e2e2d;
+  --t2-placeholder: #2e2e2d;
+  --t3-bg: #2b2b29;
+  --t3-text: #eeeeea;
+  --t3-sub: #bdbdba;
+  --t3-mute: #a3a3a0;
+  --t3-line: #4a4a48;
+  --t3-card: #363634;
+  --t3-tint: #393937;
+  --t3-placeholder: #393937;
+  --t4-bg: #e6e6e2;
+  --t4-text: #141414;
+  --t4-sub: #464645;
+  --t4-mute: #60605e;
+  --t4-line: #cfcfcb;
+  --t4-card: #f5f5f3;
+  --t4-tint: #dcdcd8;
+  --t4-placeholder: #dcdcd8;
+  --t5-bg: #fbfbfa;
+  --t5-text: #141414;
+  --t5-sub: #525252;
+  --t5-mute: #6c6c6b;
+  --t5-line: #e2e2e1;
+  --t5-card: #fdfdfd;
+  --t5-tint: #efefef;
+  --t5-placeholder: #efefef;
 }

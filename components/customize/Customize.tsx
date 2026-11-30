@@ -14,7 +14,7 @@ import {
 import styles from "./Customize.module.css";
 
 /**
- * 表示のカスタマイズ（右下のボタン）。配色と動きを見る人が選べる（書体は決め打ち）。
+ * 表示のカスタマイズ（右下のボタン）。カラー（ライト / デフォルト / ダーク）とスピード（1〜3）を見る人が選べる。
  * - 選択肢はネイティブのラジオボタン（矢印キーで選べる・読み上げにも対応）
  * - Esc・パネルの外のクリックで閉じ、ボタンにフォーカスを戻す
  * - 設定はこのブラウザにだけ保存（配色と動きは app/layout.tsx の bootScript が描画前に復元する）
@@ -80,12 +80,12 @@ export function Customize() {
               表示のカスタマイズ
             </h2>
             <p className={styles.lead}>
-              配色と動きを、お好みで。設定はこのブラウザにだけ保存されます。
+              カラーとスピードを、お好みで。設定はこのブラウザにだけ保存されます。
             </p>
           </div>
 
           <fieldset className={styles.group}>
-            <legend className={styles.legend}>配色</legend>
+            <legend className={styles.legend}>カラー</legend>
             <div className={styles.palettes}>
               {PALETTES.map((p) => (
                 <label key={p.id} className={styles.option}>
@@ -108,7 +108,7 @@ export function Customize() {
           </fieldset>
 
           <fieldset className={styles.group} disabled={reduced}>
-            <legend className={styles.legend}>動き</legend>
+            <legend className={styles.legend}>スピード</legend>
             <div className={styles.segs}>
               {MOTIONS.map((m) => (
                 <label key={m.id} className={styles.option}>
@@ -119,13 +119,14 @@ export function Customize() {
                     checked={settings.motion === m.id}
                     onChange={() => update({ motion: m.id })}
                   />
-                  <span className={styles.optionName}>{m.name}</span>
+                  <span className={styles.speedNum}>{m.name}</span>
+                  <span className={styles.optionNote}>{m.note}</span>
                 </label>
               ))}
             </div>
             {reduced && (
               <p className={styles.note}>
-                端末で「視差効果を減らす」がオンのため、動きは控えめにしています。
+                端末で「視差効果を減らす」がオンのため、スクロールと表示の動きは付けていません。
               </p>
             )}
           </fieldset>

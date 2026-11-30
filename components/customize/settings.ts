@@ -1,15 +1,16 @@
 /**
  * 表示のカスタマイズの設定と、ページへの反映。
- * 配色・動きを <html data-palette / data-motion> で切り替える（書体は 2026-11-30 に決め打ちにした）。
+ * 配色（ライト / デフォルト / ダーク）とスピード（1 / 2 / 3）を <html data-palette / data-motion> で切り替える。
+ * 既定はデフォルト（青灰）とスピード 1（どちらも属性なし）。書体は 2026-11-30 に決め打ちにした。
  * 保存はこのブラウザの localStorage だけ（サーバーには送らない）
  */
 import { MOTION_EVENT, type MotionLevel } from "@/lib/motion";
 
 export const STORAGE_KEY = "customize";
 
-export type PaletteId = "ink" | "dusty" | "lab";
+export type PaletteId = "ink" | "lab" | "dark";
 
-/** 配色の案（色の値は styles/themes.css。swatch はパネルの見本用に、トーン 1〜5 の背景色を写したもの） */
+/** 配色（色の値は styles/themes.css。swatch はパネルの見本用に、トーン 1〜5 の背景色を写したもの） */
 export const PALETTES: {
   id: PaletteId;
   name: string;
@@ -17,25 +18,26 @@ export const PALETTES: {
 }[] = [
   {
     id: "ink",
-    name: "墨",
+    name: "ライト",
     swatch: ["#fbfbfa", "#eeeeea", "#dcdcd6", "#2b2b29", "#141414"],
   },
   {
-    id: "dusty",
-    name: "くすみ",
-    swatch: ["#f7f4ef", "#e8e1d5", "#cdd3c6", "#2e3a40", "#1b1d1f"],
+    id: "lab",
+    name: "デフォルト",
+    swatch: ["#eceef0", "#d7dadf", "#929aa6", "#49576b", "#222933"],
   },
   {
-    id: "lab",
-    name: "青灰",
-    swatch: ["#eceef0", "#d7dadf", "#929aa6", "#49576b", "#222933"],
+    id: "dark",
+    name: "ダーク",
+    swatch: ["#141414", "#1f1f1e", "#2b2b29", "#e6e6e2", "#fbfbfa"],
   },
 ];
 
-export const MOTIONS: { id: MotionLevel; name: string }[] = [
-  { id: "snappy", name: "きびきび" },
-  { id: "relaxed", name: "ゆったり" },
-  { id: "slow", name: "もっとゆったり" },
+/** スピード：1 はブラウザ標準のスクロール（慣性なし）、2・3 は慣性スクロール（3 がいちばんゆっくり） */
+export const MOTIONS: { id: MotionLevel; name: string; note: string }[] = [
+  { id: "native", name: "1", note: "標準" },
+  { id: "relaxed", name: "2", note: "ゆったり" },
+  { id: "slow", name: "3", note: "もっとゆったり" },
 ];
 
 export type Settings = {
@@ -44,8 +46,8 @@ export type Settings = {
 };
 
 export const DEFAULTS: Settings = {
-  palette: "ink",
-  motion: "relaxed",
+  palette: "lab",
+  motion: "native",
 };
 
 export function loadSettings(): Settings {
@@ -72,14 +74,14 @@ export function saveSettings(s: Settings) {
   }
 }
 
-/** 設定をページに反映する */
+/** 設定をページに反映する（既定の値のときは属性を外す） */
 export function applySettings(s: Settings) {
   const root = document.documentElement;
   if (s.palette === DEFAULTS.palette) delete root.dataset.palette;
   else root.dataset.palette = s.palette;
 
   const prevMotion = root.dataset.motion;
-  if (s.motion === "relaxed") delete root.dataset.motion;
+  if (s.motion === DEFAULTS.motion) delete root.dataset.motion;
   else root.dataset.motion = s.motion;
   if (prevMotion !== root.dataset.motion) {
     window.dispatchEvent(new Event(MOTION_EVENT));

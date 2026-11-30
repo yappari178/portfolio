@@ -69,8 +69,19 @@
   transition: filter var(--dur-theme) var(--ease-in-out);
 }
 
-/* 暗いトーンでは白黒を反転して、線を白く浮かせる（青い番号は色相を戻して青のまま） */
-:global(html:is([data-tone="4"], [data-tone="5"])) .stepImage img {
+/* 暗いトーン（ライト・デフォルトの 4・5、ダークの 1〜3）では白黒を反転して線を白く浮かせる（青い番号は色相を戻して青のまま） */
+:global(html:not([data-palette="dark"]):is([data-tone="4"], [data-tone="5"]))
+  .stepImage
+  img,
+:global(
+    html[data-palette="dark"]:is(
+        :not([data-tone]),
+        [data-tone="2"],
+        [data-tone="3"]
+      )
+  )
+  .stepImage
+  img {
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg);
 }

@@ -114,15 +114,15 @@
     1
   ); /* 表示の演出。素早く動き出し、長く減速する */
   /*
-   * 動きの長さ（2026-11-30：「デザインもできる人」らしいゆとりのある動きに変更）
+   * 動きの長さ（スピード 1＝既定の値。2・3 の値は app/globals.css の html[data-motion]）
    * 色の変化・線や位置の動き・表示の演出・セクションの配色の切り替え、の4つだけを使う
    */
-  --dur-color: 0.8s;
-  --dur-move: 1.1s;
-  --dur-reveal: 2s;
-  --dur-theme: 1.5s;
-  --reveal-y: 48px; /* 表示の演出で下から動く距離 */
-  --reveal-scale: 1; /* 順番に出すときの間隔の倍率 */
+  --dur-color: 0.5s;
+  --dur-move: 0.8s;
+  --dur-reveal: 1.4s;
+  --dur-theme: 1.2s;
+  --reveal-y: 36px; /* 表示の演出で下から動く距離 */
+  --reveal-scale: 0.9; /* 順番に出すときの間隔の倍率 */
 }
 
 @media (max-width: 767px) {

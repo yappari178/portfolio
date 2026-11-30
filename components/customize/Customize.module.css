@@ -251,3 +251,16 @@
   cursor: default;
   opacity: 0.4;
 }
+
+/* スピードの数字（1 / 2 / 3）と、その下の短い説明 */
+.speedNum {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.optionNote {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--c-mute);
+}
