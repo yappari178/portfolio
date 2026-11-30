@@ -54,7 +54,7 @@ export const profile = {
       // {career} は careerSince から今日までの年月（例「14年8ヶ月」）に置き換わる
       { label: "Experience", lines: ["実務 {career}"], note: "Web制作会社" },
       { label: "Main stack", lines: ["HTML / CSS / JS", "WordPress"] },
-      { label: "Location", lines: ["東京（リモート可）"] },
+      { label: "Location", lines: ["東京／神奈川"] },
       { label: "Available", lines: ["2027.04〜"], note: "応相談" },
     ],
   },
