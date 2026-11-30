@@ -189,7 +189,6 @@ p {
   .indent-3 {
     margin-left: calc((100% + var(--grid-gap)) / 12 * 3);
   }
-
 }
 
 /* キーボード操作で最初に Tab を押したときだけ現れる */
