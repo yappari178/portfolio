@@ -5,7 +5,7 @@ import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { INSPECT_STORAGE_KEY } from "@/lib/inspect";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import { inter, jetbrainsMono, notoSansJp } from "./fonts";
+import { cardo, inter, jetbrainsMono, shippori, zenKaku } from "./fonts";
 import "../styles/tokens.css";
 import "../styles/themes.css";
 import "./globals.css";
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ja"
-      className={`${inter.variable} ${notoSansJp.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${zenKaku.variable} ${shippori.variable} ${cardo.variable} ${jetbrainsMono.variable}`}
       // bootScript が data-js / data-intro を付けるため、<html> の属性差分の警告は抑える
       suppressHydrationWarning
     >
@@ -66,11 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SmoothScroll />
         <RevealObserver />
-        {/*
-         * 表示のカスタマイズ（配色・動き）。書体は決め打ちにするため、
-         * 書体の項目は確認用 URL・開発環境だけに出す（本番の Vercel では出さない）
-         */}
-        <Customize showFonts={process.env.VERCEL_ENV !== "production"} />
+        {/* 表示のカスタマイズ（配色・動き） */}
+        <Customize />
       </body>
     </html>
   );

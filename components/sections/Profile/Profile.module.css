@@ -83,7 +83,7 @@
 .factValue {
   margin-top: clamp(8px, 5.77px + 0.571vw, 14px);
   font-size: clamp(13.5px, 12.2px + 0.333vw, 17px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.005em;
 }
@@ -131,11 +131,11 @@
 }
 
 /*
- * 確認用：自己紹介の文章を縦書きにする案（表示のカスタマイズの「縦書き」、PC のみ）。
- * 1行（＝縦の列）の長さは 18 文字ほどで折り返し、画面の高さに収める
+ * PC：自己紹介の文章は縦書き（2026-11-30 決定）。
+ * 1行（＝縦の列）の長さは 18 文字ほどで折り返し、画面の高さに収める。スマホは横書きのまま
  */
 @media (min-width: 1024px) {
-  :global(html[data-vertical]) .statement {
+  .statement {
     justify-self: end;
     inline-size: max-content;
     max-inline-size: 18em;

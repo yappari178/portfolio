@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * 和文フォント（Noto Sans JP）を「サイトで実際に使っている文字だけ」に絞って書き出す。
+ * 和文フォントを「サイトで実際に使っている文字だけ」に絞って書き出す。
+ * いまは Zen Kaku Gothic New（本文 400）と しっぽり明朝（大きい文字 400）の2ファイル。和文はすべて 400 で組む（2026-11-30 決定）
  *
  *   npm run fonts:subset   … 文字を集めてフォントを作り直す（Python の fonttools / brotli が必要）
  *   npm run fonts:check    … 作ってあるフォントに無い文字が増えていないかを確認するだけ（Node のみ。ビルド前に自動実行）
  *
- * なぜ：next/font/google の Noto Sans JP は unicode-range で約120分割 × ウェイト数の @font-face になり、
+ * なぜ：next/font/google の和文フォント（当初は Noto Sans JP）は unicode-range で約120分割 × ウェイト数の @font-face になり、
  * 描画を止める CSS が 67KB、フォントのリクエストが 39本（約900KB）になっていた。Lighthouse（モバイル）で Performance 58 → 実文字サブセットで改善。
  *
  * 文字の集め方：content/・components/・app/ の .ts / .tsx から非 ASCII の文字を拾う（コメントは除く）。
@@ -17,13 +18,24 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const SRC_FONT = join(ROOT, "tools/fonts/src/NotoSansJP-VF.ttf");
+const SRC_DIR = join(ROOT, "tools/fonts/src");
 const OUT_DIR = join(ROOT, "app/fonts");
-const OUT_FONT = join(OUT_DIR, "NotoSansJP-subset.woff2");
-const CHARS_FILE = join(OUT_DIR, "NotoSansJP-subset.chars.txt");
+const CHARS_FILE = join(OUT_DIR, "ja-subset.chars.txt");
 const SCAN_DIRS = ["content", "components", "app"];
-/** 使うウェイトの範囲（可変フォントのまま、この範囲に絞る） */
-const WEIGHT = "400:500";
+/**
+ * 絞るフォント。元ファイルは https://github.com/google/fonts の ofl/ から tools/fonts/src/ に置く（Git 管理外）
+ * 文字はすべて同じ（あとで文言を変えても、どの書体でも抜けないように）
+ */
+const FONTS = [
+  {
+    src: "ZenKakuGothicNew-Regular.ttf",
+    out: "ZenKakuGothicNew-Regular-subset.woff2",
+  },
+  {
+    src: "ShipporiMincho-Regular.ttf",
+    out: "ShipporiMincho-Regular-subset.woff2",
+  },
+];
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -90,34 +102,35 @@ if (process.argv.includes("--check")) {
   process.exit(0);
 }
 
-if (!existsSync(SRC_FONT)) {
-  console.error(
-    `元のフォントがありません: ${SRC_FONT}\n` +
-      "  https://github.com/google/fonts/tree/main/ofl/notosansjp の NotoSansJP[wght].ttf を置いてください",
-  );
-  process.exit(1);
+for (const f of FONTS) {
+  if (!existsSync(join(SRC_DIR, f.src))) {
+    console.error(
+      `元のフォントがありません: tools/fonts/src/${f.src}\n` +
+        "  https://github.com/google/fonts/tree/main/ofl から置いてください",
+    );
+    process.exit(1);
+  }
 }
 
-const tmp = join(ROOT, "tools/fonts/src/.instanced.ttf");
 const run = (args) =>
   execFileSync("python3", ["-m", "fontTools", ...args], { stdio: "inherit" });
 
 writeFileSync(CHARS_FILE, chars);
-// 1) ウェイト軸を 400〜500 に絞る  2) 使う文字だけ残して woff2 に
-run(["varLib.instancer", SRC_FONT, `wght=${WEIGHT}`, "-o", tmp, "-q"]);
-run([
-  "subset",
-  tmp,
-  `--text-file=${CHARS_FILE}`,
-  // 約物（、。「」など）を詰める palt を残す（既定では削られる）
-  "--layout-features+=palt",
-  "--no-hinting",
-  "--desubroutinize",
-  "--flavor=woff2",
-  `--output-file=${OUT_FONT}`,
-]);
-
-const kb = (readFileSync(OUT_FONT).length / 1024).toFixed(1);
-console.log(
-  `[fonts:subset] ${[...chars].length} 字 → ${OUT_FONT.replace(ROOT, "")} (${kb} KB)`,
-);
+for (const f of FONTS) {
+  const out = join(OUT_DIR, f.out);
+  run([
+    "subset",
+    join(SRC_DIR, f.src),
+    `--text-file=${CHARS_FILE}`,
+    // 約物を詰める palt / 縦書き用の vert・vpal・vrt2 を残す（palt と vpal は既定では削られる）
+    "--layout-features+=palt,vpal,vert,vrt2",
+    "--no-hinting",
+    "--desubroutinize",
+    "--flavor=woff2",
+    `--output-file=${out}`,
+  ]);
+  const kb = (readFileSync(out).length / 1024).toFixed(1);
+  console.log(
+    `[fonts:subset] ${[...chars].length} 字 → app/fonts/${f.out} (${kb} KB)`,
+  );
+}

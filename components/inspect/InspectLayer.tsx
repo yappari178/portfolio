@@ -187,7 +187,8 @@ function Inspect() {
           </dd>
           <dd>Margin {metrics.margin}px</dd>
           <dd>Base unit 8px</dd>
-          <dd>Font Inter · Noto Sans JP</dd>
+          <dd>Font Cardo · Shippori Mincho</dd>
+          <dd>Text Inter · Zen Kaku Gothic New</dd>
           <dd>Color #141414 / #FBFBFA</dd>
           <dd className={styles.panelNote}>
             数値は表示中の CSS から計算しています

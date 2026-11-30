@@ -37,15 +37,17 @@
   --font-en: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   /* 和文。文中の英数字は Inter で出し、ほかの英字の箇所と字形を揃える */
   --font-ja:
-    var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans",
+    var(--font-inter), var(--font-zen-kaku), "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", sans-serif;
   --font-sans:
-    var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
-  /* 大きな見出し用。いまは本文と同じ書体（書体を見比べるときに見出しだけ変えられるよう分けてある） */
-  --font-display: var(--font-en);
-  --font-ja-display: var(--font-ja);
+    var(--font-inter), var(--font-zen-kaku), "Hiragino Sans", sans-serif;
+  /* 大きい文字（2026-11-30 決定）：英文は Cardo、和文は しっぽり明朝。和文中の英字も Cardo で揃える */
+  --font-display: var(--font-cardo), Georgia, serif;
+  --font-ja-display:
+    var(--font-cardo), var(--font-shippori), "Hiragino Mincho ProN", serif;
   --fw-display: 400; /* 大きな見出しの太さ */
-  --fw-ja-heading: 500; /* 和文の小見出し（強みの見出しなど）の太さ */
+  --ls-display: -0.02em; /* 大きな見出しの字間（Cardo。詰めすぎるとセリフがぶつかる） */
+  --fw-ja-heading: 400; /* 和文の小見出し（強みの見出しなど）の太さ。明朝なので普通の太さ */
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
