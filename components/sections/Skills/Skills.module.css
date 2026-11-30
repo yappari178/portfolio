@@ -63,7 +63,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: clamp(14px, 12.14px + 0.476vw, 19px);
+  font-size: clamp(14px, 13.26px + 0.19vw, 16px);
   line-height: 2.1;
 }
 

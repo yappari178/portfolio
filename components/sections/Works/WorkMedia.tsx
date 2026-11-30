@@ -5,7 +5,6 @@ import styles from "./Works.module.css";
 
 type Props = {
   title: string;
-  address: string;
   aspect: string;
   design: ReactNode;
   /** 無ければ Design / Code の切り替えを出さない */
@@ -13,22 +12,16 @@ type Props = {
 };
 
 /**
- * ブラウザ枠 + Design / Code 切り替え。
+ * 作品の画面 + Design / Code 切り替え。
  * 中身（動画・コード）はサーバーで組み立てたものを受け取り、表示を切り替えるだけ。
  * 両方とも DOM に残すので、切り替えても動画を読み直さない
  */
-export function WorkMedia({ title, address, aspect, design, code }: Props) {
+export function WorkMedia({ title, aspect, design, code }: Props) {
   const [view, setView] = useState<"design" | "code">("design");
 
   return (
     <div className={styles.media}>
-      <div className={styles.browser}>
-        <div className={styles.bar} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span className={styles.address}>{address}</span>
-        </div>
+      <div className={styles.frame}>
         <div
           className={styles.screen}
           style={{ "--aspect": aspect } as CSSProperties}

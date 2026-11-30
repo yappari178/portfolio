@@ -1,4 +1,4 @@
-/* desktop.html の .case / .browser / .seg / .facts / .kpi / .links / .row3、mobile.html の .case / .bw */
+/* desktop.html の .case / .seg / .links / .row3、mobile.html の .case（ブラウザ枠は 2026-11-30 に廃止） */
 
 /* 見出し：スマホは「Works」だけ */
 @media (max-width: 1023px) {
@@ -48,62 +48,16 @@
   }
 }
 
-/* ---------- ブラウザ枠 ---------- */
+/* ---------- 画面 ---------- */
 .media {
   position: relative;
 }
 
-.browser {
+/* 画面は枠を付けず、角を少しだけ丸めた面として見せる（2026-11-30「静かなミニマル」） */
+.frame {
   overflow: hidden;
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
-  border-radius: clamp(6px, 4.51px + 0.381vw, 10px);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 18%);
-}
-
-.bar {
-  display: flex;
-  gap: clamp(5px, 4.26px + 0.19vw, 7px);
-  align-items: center;
-  height: clamp(26px, 21.54px + 1.143vw, 38px);
-  padding: 0 clamp(10px, 8.51px + 0.381vw, 14px);
-  background: color-mix(
-    in srgb,
-    var(--color-card) 50%,
-    var(--color-placeholder)
-  );
-  border-bottom: 1px solid var(--color-line);
-}
-
-.bar i {
-  flex: none;
-  width: clamp(7px, 5.89px + 0.286vw, 10px);
-  aspect-ratio: 1;
-  background: var(--color-line);
-  border-radius: 50%;
-}
-
-.address {
-  flex: 1;
-  min-width: 0;
-  height: 22px;
-  padding-left: 12px;
-  margin-left: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 22px;
-  color: var(--color-text-mute);
-  white-space: nowrap;
   background: var(--color-placeholder);
-  border-radius: 6px;
-}
-
-@media (max-width: 767px) {
-  .address {
-    display: none;
-  }
+  border-radius: 4px;
 }
 
 .screen {
@@ -189,7 +143,7 @@ html:not([data-js]) .seg {
   margin-top: clamp(14px, 10.29px + 0.952vw, 24px);
   font-family: var(--font-display);
   font-size: var(--fs-work-title);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: var(--ls-display, -0.03em);
 }

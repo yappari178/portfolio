@@ -26,10 +26,8 @@ export type Work = {
   lead: string;
   role?: string;
   stack: string[];
-  /** ブラウザ枠の画面。video が無いうちは仮の枠を表示 */
+  /** 作品の画面。video が無いうちは仮の枠を表示 */
   media: {
-    /** ブラウザ枠のアドレスバーに出す文字 */
-    address: string;
     /** 幅 / 高さ（省略時 16 / 11） */
     aspect?: string;
     video?: { src: string; poster?: string };
@@ -96,7 +94,6 @@ export const works: Work[] = [
     role: "フロントエンド実装（全ページ）、CMS構築",
     stack: ["Next.js", "TypeScript", "microCMS", "Vercel"],
     media: {
-      address: "project-one.example.com",
       label: "Screen recording — autoplay, muted",
     },
     code: {
@@ -171,7 +168,6 @@ const io = new IntersectionObserver(([e]) => {
     role: "実装、WordPressテーマ開発",
     stack: ["WordPress", "PHP", "Sass", "GSAP"],
     media: {
-      address: "project-two.example.com",
       label: "Screen recording",
     },
     code: {
@@ -210,7 +206,6 @@ add_action('init', function () {
     lead: "個人開発・技術検証。業務では触れない技術への取り組みを見せる枠です。",
     stack: ["React", "Sanity", "Claude Code"],
     media: {
-      address: "localhost:3000",
       aspect: "15 / 8",
       label: "Demo — Personal project",
     },

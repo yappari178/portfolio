@@ -36,7 +36,8 @@ export function SectionHead({ id, title, count }: Props) {
           ),
         }}
       >
-        {title ?? section.label}
+        {/* 見出しの文字はひとまとまりに（flex の子に分かれると単語の間に gap が入るため） */}
+        <span>{title ?? section.label}</span>
         {count !== undefined && (
           <sup className={styles.count}>({pad(count)})</sup>
         )}

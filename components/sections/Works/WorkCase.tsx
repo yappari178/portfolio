@@ -46,7 +46,6 @@ export function WorkCase({ work, index, reverse }: Props) {
       <div className={styles.mediaCol} data-reveal="clip">
         <WorkMedia
           title={work.title}
-          address={media.address}
           aspect={media.aspect ?? "16 / 11"}
           design={design}
           code={

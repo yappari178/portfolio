@@ -54,12 +54,12 @@
   --fs-role: clamp(15px, 13.14px + 0.476vw, 20px); /* Hero の肩書き */
   --fs-strength: clamp(16px, 14.51px + 0.381vw, 20px);
   --fs-statement: clamp(
-    22px,
-    13.83px + 2.095vw,
-    44px
-  ); /* 2026-11-30 余白を大胆に：大小の差を広げた */
-  --fs-work-title: clamp(28px, 21.31px + 1.714vw, 46px);
-  --fs-section: clamp(52px, 20.8px + 8vw, 136px);
+    20px,
+    16.29px + 0.952vw,
+    30px
+  ); /* 2026-11-30「静かなミニマル」：見出しは控えめに */
+  --fs-work-title: clamp(22px, 19.03px + 0.762vw, 30px);
+  --fs-section: clamp(30px, 23.31px + 1.714vw, 48px);
 
   /* ---------- Letter spacing / Line height ---------- */
   --ls-heading: -0.035em;
@@ -85,11 +85,11 @@
   --space-7: 56px;
   --space-8: 64px;
   --space-section: clamp(
-    130px,
-    74.29px + 14.286vw,
-    280px
+    120px,
+    75.43px + 11.429vw,
+    240px
   ); /* セクション同士の間 */
-  --space-head: clamp(56px, 30.74px + 6.476vw, 124px); /* 見出しと中身の間 */
+  --space-head: clamp(40px, 25.14px + 3.81vw, 80px); /* 見出しと中身の間 */
   --space-block: clamp(
     80px,
     49.71px + 7.762vw,

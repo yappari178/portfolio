@@ -108,7 +108,6 @@ export function CaseStudy({ data, variant }: Props) {
         <div className={styles.media}>
           <WorkMedia
             title={work.title}
-            address={work.media.address}
             aspect={work.media.aspect ?? "16 / 11"}
             design={
               work.media.video ? (

@@ -81,7 +81,7 @@
   align-items: baseline;
   margin-top: clamp(14px, 10.29px + 0.952vw, 24px);
   font-family: var(--font-sans);
-  font-size: clamp(14px, 12.51px + 0.381vw, 18px);
+  font-size: clamp(14px, 13.63px + 0.095vw, 15px);
   font-weight: 500;
   line-height: 1.4;
 }

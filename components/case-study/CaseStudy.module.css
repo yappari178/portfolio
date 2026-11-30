@@ -87,8 +87,8 @@
 .title {
   margin-top: clamp(12px, 9.77px + 0.571vw, 18px);
   font-family: var(--font-display);
-  font-size: clamp(32px, 23.09px + 2.286vw, 56px);
-  font-weight: 500;
+  font-size: clamp(28px, 21.31px + 1.714vw, 46px);
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: var(--ls-display, -0.04em);
 }
@@ -297,8 +297,8 @@
   display: block;
   margin-top: 14px;
   font-family: var(--font-display);
-  font-size: clamp(28px, 23.54px + 1.143vw, 40px);
-  font-weight: 500;
+  font-size: clamp(24px, 20.29px + 0.952vw, 34px);
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: var(--ls-display, -0.035em);
 }
