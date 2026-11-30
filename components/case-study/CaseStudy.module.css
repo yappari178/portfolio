@@ -108,27 +108,12 @@
   letter-spacing: var(--ls-ja);
 }
 
-/* Role / Team / Period / Stack：スマホは 2列、768px 以上は 4列 */
+/* Role / Team / Period / Stack：スマホは 2列、768px 以上は 4列。線で仕切らず余白で並べる */
 .meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(28px, 23.54px + 1.143vw, 40px);
-  border-top: 1px solid var(--color-text);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.meta > div {
-  padding: 16px 12px 18px;
-  border-left: 1px solid var(--color-line);
-}
-
-.meta > div:nth-child(odd) {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.meta > div:nth-child(n + 3) {
-  border-top: 1px solid var(--color-line);
+  gap: 24px var(--grid-gap);
+  margin-top: clamp(32px, 26.06px + 1.524vw, 48px);
 }
 
 .meta dt {
@@ -156,21 +141,6 @@
 @media (min-width: 768px) {
   .meta {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .meta > div,
-  .meta > div:nth-child(odd) {
-    padding: 18px 16px 20px;
-    border-left: 1px solid var(--color-line);
-  }
-
-  .meta > div:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .meta > div:nth-child(n + 3) {
-    border-top: 0;
   }
 }
 
@@ -283,8 +253,8 @@
 .kpi {
   padding: clamp(18px, 16.51px + 0.381vw, 22px)
     clamp(16px, 14.51px + 0.381vw, 20px);
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
+  background: var(--color-tint);
+  border-radius: 4px;
 }
 
 .kpiValue {
@@ -320,9 +290,7 @@
   gap: 20px;
   align-items: flex-end;
   justify-content: space-between;
-  padding-top: 26px;
-  margin-top: clamp(64px, 54.09px + 2.476vw, 90px);
-  border-top: 1px solid var(--color-text);
+  margin-top: clamp(80px, 67.62px + 3.175vw, 120px);
 }
 
 .nextTitle {

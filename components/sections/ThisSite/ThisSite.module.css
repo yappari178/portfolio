@@ -71,8 +71,8 @@
   justify-content: center;
   height: clamp(96px, 69.26px + 6.857vw, 170px);
   padding: clamp(8px, 5.77px + 0.571vw, 14px);
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
+  background: var(--color-tint);
+  border-radius: 4px;
 }
 
 .stepImage img {
@@ -140,6 +140,11 @@
   }
 }
 
+/* 表示の演出用にコードを包む要素。グリッドの中で中身の幅に広がらないように */
+.codeWrap {
+  min-width: 0;
+}
+
 .code {
   overflow: hidden;
   border-radius: 8px;
@@ -162,8 +167,8 @@
 .score {
   padding: clamp(12px, 8.29px + 0.952vw, 22px) 4px;
   text-align: center;
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
+  background: var(--color-tint);
+  border-radius: 4px;
 }
 
 .scoreValue {

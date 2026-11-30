@@ -47,11 +47,6 @@
   padding-block: clamp(14px, 13.63px + 0.095vw, 15px);
   font-size: clamp(13px, 12.63px + 0.095vw, 14px);
   line-height: 1.6;
-  border-top: 1px solid var(--color-line);
-}
-
-.event:last-child {
-  border-bottom: 1px solid var(--color-line);
 }
 
 .year {
@@ -106,11 +101,6 @@
   display: grid;
   gap: 24px var(--grid-gap);
   margin-top: clamp(40px, 28.11px + 3.048vw, 72px);
-}
-
-.trait {
-  padding-top: 20px;
-  border-top: 1px solid var(--color-line);
 }
 
 .traitText {

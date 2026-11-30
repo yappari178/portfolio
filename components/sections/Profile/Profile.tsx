@@ -60,7 +60,7 @@ export async function Profile() {
         ))}
       </ol>
 
-      <dl className={styles.facts} data-spec="border" data-reveal="up">
+      <dl className={styles.facts} data-spec="space" data-reveal="up">
         {intro.facts.map((f) => (
           <div key={f.label} className={styles.fact}>
             <dt className={styles.factLabel}>{f.label}</dt>

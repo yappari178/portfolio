@@ -1,0 +1,265 @@
+/*
+ * 表示のカスタマイズ。ページの配色が変わっても見え方が変わらないよう、いつも墨色の面にする。
+ * 文字はサイトの書体を使うので、書体を選ぶとパネルの文字もその場で変わる
+ */
+
+.root {
+  --c-bg: #141414;
+  --c-text: #f4f4f2;
+  --c-mute: #a3a3a0; /* #141414 の上で 7.9:1 */
+  --c-line: rgb(255 255 255 / 14%);
+  --c-hover: rgb(255 255 255 / 6%);
+
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 300; /* ヘッダー（100）より上 */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  max-width: calc(100vw - 32px);
+  font-family: var(--font-sans);
+  font-feature-settings: normal;
+  color: var(--c-text);
+  letter-spacing: 0;
+}
+
+/* ---------- ボタン ---------- */
+.toggle {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px 0 8px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-text);
+  letter-spacing: 0.04em;
+  background: var(--c-bg);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+  transition: transform var(--dur-move) var(--ease-expo);
+}
+
+.toggle:hover {
+  transform: translateY(-2px);
+}
+
+.toggleIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-bg);
+  letter-spacing: -0.02em;
+  background: var(--c-text);
+  border-radius: 50%;
+}
+
+/* スマホは丸いボタンだけ */
+@media (max-width: 767px) {
+  .toggle {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .toggleLabel {
+    display: none;
+  }
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+/* ---------- パネル ---------- */
+.panel {
+  width: 360px;
+  max-width: 100%;
+  max-height: calc(100svh - 96px);
+  padding: 22px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-bg);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 30%);
+  animation: panel-in var(--dur-move) var(--ease-expo);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-en);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-feature-settings: "case";
+  line-height: 1;
+  color: var(--c-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}
+
+.title {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--ls-ja);
+}
+
+.lead {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--c-mute);
+  letter-spacing: var(--ls-ja);
+}
+
+.group {
+  min-width: 0;
+  padding: 0;
+  margin-top: 22px;
+  border: 0;
+}
+
+.group:disabled {
+  opacity: 0.5;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-mute);
+  letter-spacing: 0.1em;
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--c-mute);
+}
+
+/* ---------- 選択肢（ラジオボタンを隠し、ラベル全体を押せる面にする） ---------- */
+.option {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  transition:
+    background-color var(--dur-color),
+    box-shadow var(--dur-color);
+}
+
+.option:hover {
+  background: var(--c-hover);
+}
+
+.option:has(.radio:checked) {
+  box-shadow: inset 0 0 0 1.5px var(--c-text);
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+.group:disabled .option {
+  cursor: default;
+}
+
+.radio {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.optionName {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.optionNote {
+  font-family: var(--font-en);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--c-mute);
+}
+
+.palettes,
+.segs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.segs .option {
+  place-items: center;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+.segs .optionName {
+  font-size: 12px;
+}
+
+.palettes .option {
+  gap: 8px;
+}
+
+.swatch {
+  display: flex;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 4px;
+  /* いちばん暗い色がパネルの地と同じなので、うっすら縁取って見分けられるように */
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.swatch i {
+  flex: 1;
+}
+
+.fonts {
+  display: grid;
+  gap: 6px;
+}
+
+.reset {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--c-mute);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reset:disabled {
+  cursor: default;
+  opacity: 0.4;
+}

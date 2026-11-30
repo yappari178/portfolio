@@ -202,7 +202,6 @@ html:not([data-js]) .seg {
 
 .facts {
   margin-top: clamp(16px, 12.29px + 0.952vw, 26px);
-  border-bottom: 1px solid var(--color-line);
 }
 
 .fact {
@@ -213,7 +212,6 @@ html:not([data-js]) .seg {
   font-family: var(--font-sans);
   font-size: clamp(12px, 11.63px + 0.095vw, 13px);
   line-height: 1.6;
-  border-top: 1px solid var(--color-line);
 }
 
 .fact dt {
@@ -311,13 +309,11 @@ html:not([data-js]) .seg {
   grid-template-columns: 1fr auto;
   gap: 10px 20px;
   align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--color-line);
+  /* 行同士は線で仕切らず、余白とホバー時の面で見せる。面がはみ出すぶん左右に余白を持たせる */
+  padding: 18px 16px;
+  margin-inline: -16px;
+  border-radius: 6px;
   transition: background-color var(--dur-color);
-}
-
-.row:first-child {
-  border-top: 1px solid var(--color-line);
 }
 
 .rowYear {

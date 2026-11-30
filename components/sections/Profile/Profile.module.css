@@ -28,11 +28,6 @@
   margin-top: clamp(30px, 7.71px + 5.714vw, 90px);
 }
 
-.strength {
-  padding-top: clamp(16px, 13.77px + 0.571vw, 22px);
-  border-top: 1px solid var(--color-line);
-}
-
 .num {
   display: block;
   font-family: var(--font-mono);
@@ -60,26 +55,12 @@
   letter-spacing: var(--ls-ja);
 }
 
-/* ---------- 基本情報 ---------- */
+/* ---------- 基本情報（線で仕切らず、余白で並べる） ---------- */
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: clamp(36px, 15.94px + 5.143vw, 90px);
-  border-top: 1px solid var(--color-text);
-}
-
-.fact {
-  padding-block: 14px;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.fact:nth-child(odd) {
-  padding-right: 10px;
-}
-
-.fact:nth-child(even) {
-  padding-left: 12px;
-  border-left: 1px solid var(--color-line);
+  gap: clamp(24px, 19.54px + 1.143vw, 36px) var(--grid-gap);
+  margin-top: clamp(48px, 23.43px + 6.286vw, 112px);
 }
 
 /* 5つ目（Available）は横いっぱい */
@@ -135,24 +116,7 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .fact,
-  .fact:nth-child(odd),
-  .fact:nth-child(even) {
-    padding: 22px 20px 24px;
-    border-bottom: 0;
-    border-left: 1px solid var(--color-line);
-  }
-
-  .fact:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
   .fact:last-child:nth-child(odd) {
     grid-column: auto;
-  }
-
-  .facts {
-    border-bottom: 1px solid var(--color-line);
   }
 }

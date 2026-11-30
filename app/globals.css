@@ -309,21 +309,23 @@ html.lenis.lenis-smooth iframe {
  * data-reveal="wipe" … 下から上へ拭うように現れる（大きな見出し）
  * data-reveal="clip" … 幕が上から下へ開くように現れる（画像・画面録画）
  * 順番に出したいときは style で --reveal-delay を渡す。
- * JS が無い・動きを減らす設定・確認用パネルの「いまの速さ」のときは最初から表示
+ * JS が無い・動きを減らす設定・動き「きびきび」のときは最初から表示
  */
 @media (prefers-reduced-motion: no-preference) {
   html[data-js]:not([data-motion="snappy"]) [data-reveal] {
     transition:
-      opacity var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0s),
-      transform var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0s),
+      opacity var(--dur-reveal) var(--ease-expo)
+        calc(var(--reveal-delay, 0s) * var(--reveal-scale)),
+      transform var(--dur-reveal) var(--ease-expo)
+        calc(var(--reveal-delay, 0s) * var(--reveal-scale)),
       clip-path calc(var(--dur-reveal) * 1.15) var(--ease-expo)
-        var(--reveal-delay, 0s);
+        calc(var(--reveal-delay, 0s) * var(--reveal-scale));
   }
 
   html[data-js]:not([data-motion="snappy"])
     [data-reveal="up"]:not(.is-revealed) {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(var(--reveal-y));
   }
 
   html[data-js]:not([data-motion="snappy"])
@@ -347,7 +349,17 @@ html.lenis.lenis-smooth iframe {
   }
 }
 
-/* 確認用パネルの「いまの速さ」：動きの長さを以前の値に戻す */
+/* 動き「もっとゆったり」 */
+html[data-motion="slow"] {
+  --dur-color: 1s;
+  --dur-move: 1.4s;
+  --dur-reveal: 2.6s;
+  --dur-theme: 2s;
+  --reveal-y: 64px;
+  --reveal-scale: 1.4;
+}
+
+/* 動き「きびきび」：慣性・表示の演出なし、短い動き */
 html[data-motion="snappy"] {
   --dur-color: 0.2s;
   --dur-move: 0.5s;

@@ -2,10 +2,14 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { isSnappy, MOTION_EVENT, prefersReducedMotion } from "@/lib/motion";
+import {
+  getMotion,
+  MOTION_EVENT,
+  prefersReducedMotion,
+  SCROLL,
+} from "@/lib/motion";
 
-/** アンカーリンクで移動するときの長さ（秒）と緩急（ゆっくり動き出し、長く減速して止まる） */
-const ANCHOR_DURATION = 1.6;
+/** アンカーリンクで移動するときの緩急（ゆっくり動き出し、長く減速して止まる） */
 const easeInOutQuart = (t: number) =>
   t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
 
@@ -22,10 +26,11 @@ export function SmoothScroll() {
     let lenis: Lenis | null = null;
 
     const start = () => {
-      if (lenis || prefersReducedMotion() || isSnappy()) return;
+      const level = getMotion();
+      if (lenis || prefersReducedMotion() || level === "snappy") return;
       lenis = new Lenis({
-        lerp: 0.085, // 小さいほど慣性が強い（既定 0.1）
-        wheelMultiplier: 0.9,
+        lerp: SCROLL[level].lerp,
+        wheelMultiplier: SCROLL[level].wheel,
         autoRaf: true,
         // モーダルの中はブラウザ標準のスクロール
         prevent: (node) => !!node.closest("dialog"),
@@ -50,8 +55,12 @@ export function SmoothScroll() {
       attributeFilter: ["open"],
     });
 
-    // 確認用パネルで動きを切り替えたとき
-    const onMotion = () => (isSnappy() ? stop() : start());
+    // 表示のカスタマイズで動きを切り替えたとき
+    const onMotion = () => {
+      // 段階が変わったら作り直す（慣性の強さが変わるため）
+      stop();
+      start();
+    };
     window.addEventListener(MOTION_EVENT, onMotion);
 
     // ページ内リンク
@@ -74,7 +83,7 @@ export function SmoothScroll() {
       const byKeyboard = e.detail === 0;
       history.pushState(null, "", url.hash);
       lenis.scrollTo(target, {
-        duration: ANCHOR_DURATION,
+        duration: SCROLL[getMotion() === "slow" ? "slow" : "relaxed"].anchor,
         easing: easeInOutQuart,
         force: true, // メニューを閉じた直後でも動かす
         onComplete: () => {

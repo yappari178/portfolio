@@ -18,15 +18,16 @@
   --color-text-sub: var(--t1-sub);
   --color-text-mute: var(--t1-mute);
   --color-line: var(--t1-line);
-  --color-card: var(
-    --t1-card
-  ); /* チップ・ブラウザ枠・スコアなど、背景より一段明るい面 */
+  /* チップ・ブラウザ枠など、背景より一段明るい面 */
+  --color-card: var(--t1-card);
+  /* 線で囲む代わりに塗る面（カード・スコアなど）。背景に文字色を少し混ぜた色 */
+  --color-tint: var(--t1-tint);
   --color-placeholder: var(--t1-placeholder);
   --color-surface: var(--color-placeholder);
   --color-white: #ffffff;
   --color-inspect: #d9214a; /* Inspect mode の注釈だけ（白文字とのコントラスト 4.9:1） */
 
-  /* 反転セクション（Contact / Footer） */
+  /* 反転色（スマホのメニューなど、ページの配色に関係なく暗くする場所） */
   --color-inverse-bg: #141414;
   --color-inverse-text: #f4f4f2;
   --color-inverse-mute: #8f8f8c;
@@ -97,10 +98,12 @@
    * 動きの長さ（2026-11-30：「デザインもできる人」らしいゆとりのある動きに変更）
    * 色の変化・線や位置の動き・表示の演出・セクションの配色の切り替え、の4つだけを使う
    */
-  --dur-color: 0.6s;
-  --dur-move: 0.9s;
-  --dur-reveal: 1.6s;
-  --dur-theme: 1.2s;
+  --dur-color: 0.8s;
+  --dur-move: 1.1s;
+  --dur-reveal: 2s;
+  --dur-theme: 1.5s;
+  --reveal-y: 48px; /* 表示の演出で下から動く距離 */
+  --reveal-scale: 1; /* 順番に出すときの間隔の倍率 */
 }
 
 @media (max-width: 767px) {

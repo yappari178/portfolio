@@ -23,7 +23,7 @@ export function SectionHead({ id, title, count }: Props) {
   const section = getSection(id);
 
   return (
-    <div className={styles.head} data-spec="border">
+    <div className={styles.head}>
       <h2
         id={`${id}-title`}
         className={styles.title}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { FontSwitcher } from "@/components/dev/FontSwitcher/FontSwitcher";
+import { Customize } from "@/components/customize/Customize";
+import { STORAGE_KEY as CUSTOMIZE_STORAGE_KEY } from "@/components/customize/settings";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { INSPECT_STORAGE_KEY } from "@/lib/inspect";
@@ -37,9 +38,9 @@ export const viewport: Viewport = {
  * 描画前に実行する小さなスクリプト。
  * - JS が使えることを <html data-js> で知らせる（サインの初期非表示・フェードイン用）
  * - 万一サインの再生が始まらなくても、一定時間後には必ず全体を表示する保険
- * - Inspect mode（Grid スイッチ）の状態を復元する（表示後に切り替わるちらつきを防ぐ）
+ * - Inspect mode（Grid スイッチ）と、表示のカスタマイズの配色・動きを復元する（表示後に切り替わるちらつきを防ぐ）
  */
-const bootScript = `(function(d){d.dataset.js="";setTimeout(function(){d.dataset.intro="done"},INTRO_FALLBACK_MS);try{if(localStorage.getItem(INSPECT_KEY)==="1")d.dataset.inspect=""}catch(e){}})(document.documentElement)`;
+const bootScript = `(function(d){d.dataset.js="";setTimeout(function(){d.dataset.intro="done"},INTRO_FALLBACK_MS);try{if(localStorage.getItem(INSPECT_KEY)==="1")d.dataset.inspect="";var c=JSON.parse(localStorage.getItem(CUSTOMIZE_KEY)||"{}");if(c.palette==="dusty"||c.palette==="lab")d.dataset.palette=c.palette;if(c.motion==="snappy"||c.motion==="slow")d.dataset.motion=c.motion}catch(e){}})(document.documentElement)`;
 // サインの再生は約 3.5 秒。回線や端末が遅くても再生中に割り込まないよう余裕を取る
 const INTRO_FALLBACK_MS = 9000;
 
@@ -56,7 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{
             __html: bootScript
               .replace("INTRO_FALLBACK_MS", String(INTRO_FALLBACK_MS))
-              .replace("INSPECT_KEY", JSON.stringify(INSPECT_STORAGE_KEY)),
+              .replace("INSPECT_KEY", JSON.stringify(INSPECT_STORAGE_KEY))
+              .replace("CUSTOMIZE_KEY", JSON.stringify(CUSTOMIZE_STORAGE_KEY)),
           }}
         />
       </head>
@@ -64,8 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SmoothScroll />
         <RevealObserver />
-        {/* フォントの見比べ（確認用 URL・開発環境だけ。本番の Vercel では出さない） */}
-        {process.env.VERCEL_ENV !== "production" && <FontSwitcher />}
+        {/* 表示のカスタマイズ（配色・動き・書体） */}
+        <Customize />
       </body>
     </html>
   );
