@@ -287,3 +287,69 @@ html:has(dialog[open]) {
     transition: none;
   }
 }
+
+/* ---------- 慣性スクロール（components/motion/SmoothScroll.tsx の Lenis） ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Lenis が毎フレーム位置を決めるので、ブラウザ側のなめらかスクロールは切る */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/*
+ * ---------- 表示の演出（components/motion/RevealObserver.tsx） ----------
+ * data-reveal="up"   … 下からふわっと現れる（文章・カード）
+ * data-reveal="wipe" … 下から上へ拭うように現れる（大きな見出し）
+ * data-reveal="clip" … 幕が上から下へ開くように現れる（画像・画面録画）
+ * 順番に出したいときは style で --reveal-delay を渡す。
+ * JS が無い・動きを減らす設定・確認用パネルの「いまの速さ」のときは最初から表示
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js]:not([data-motion="snappy"]) [data-reveal] {
+    transition:
+      opacity var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0s),
+      transform var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0s),
+      clip-path calc(var(--dur-reveal) * 1.15) var(--ease-expo)
+        var(--reveal-delay, 0s);
+  }
+
+  html[data-js]:not([data-motion="snappy"])
+    [data-reveal="up"]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  html[data-js]:not([data-motion="snappy"])
+    [data-reveal="wipe"]:not(.is-revealed) {
+    clip-path: inset(100% 0 -20% 0);
+    transform: translateY(0.25em);
+  }
+
+  html[data-js]:not([data-motion="snappy"]) [data-reveal="wipe"].is-revealed {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+
+  html[data-js]:not([data-motion="snappy"])
+    [data-reveal="clip"]:not(.is-revealed) {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  html[data-js]:not([data-motion="snappy"]) [data-reveal="clip"].is-revealed {
+    /* 影がはみ出せるよう、表示後は外側に余裕を持たせる */
+    clip-path: inset(-80px);
+  }
+}
+
+/* 確認用パネルの「いまの速さ」：動きの長さを以前の値に戻す */
+html[data-motion="snappy"] {
+  --dur-color: 0.2s;
+  --dur-move: 0.5s;
+  --dur-theme: 0.4s;
+}

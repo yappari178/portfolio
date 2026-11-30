@@ -99,14 +99,17 @@ export function CaseStudyPanel({ children }: { children: ReactNode }) {
     <PanelContext.Provider value={{ close }}>
       <dialog
         ref={ref}
-        className={styles.panel}
+        className={`${styles.panel} tone-1`}
         aria-labelledby="case-title"
         onCancel={(e) => {
           // Esc：すぐ閉じずにアニメーションしてから閉じる
           e.preventDefault();
           close();
         }}
-        onClose={() => {
+        onClose={(e) => {
+          // close イベントは少し遅れて届く。届いた時点でもう開き直していれば（開発時の
+          // React の二重実行で「閉じる→開く」が続いた場合など）、古い知らせなので無視する
+          if (e.currentTarget.open) return;
           // Esc の連打などでブラウザが強制的に閉じた場合も URL を戻す
           if (!closing.current) {
             closing.current = true;

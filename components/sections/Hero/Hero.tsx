@@ -20,7 +20,7 @@ export async function Hero() {
   const lighthouseText =
     min === null ? "" : ` · Lighthouse ${min === max ? max : `${min}–${max}`}`;
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} data-tone="1" aria-labelledby="hero-title">
       <div className={styles.center}>
         <h1 id="hero-title" className={styles.title}>
           <span className="visually-hidden">

@@ -3,6 +3,7 @@ import { opticalIndent } from "@/lib/optical";
 import { getSection } from "@/lib/content";
 import type { Section } from "@/content/navigation";
 import styles from "./SectionHead.module.css";
+import { revealDelay } from "@/lib/reveal";
 
 type Props = {
   id: Section["id"];
@@ -27,6 +28,7 @@ export function SectionHead({ id, title, count }: Props) {
         id={`${id}-title`}
         className={styles.title}
         data-spec="font"
+        data-reveal="wipe"
         // 1文字目の余白ぶん左に寄せ、上の罫線の左端と揃える（lib/optical.ts）
         style={{
           textIndent: opticalIndent(
@@ -39,7 +41,12 @@ export function SectionHead({ id, title, count }: Props) {
           <sup className={styles.count}>({pad(count)})</sup>
         )}
       </h2>
-      <p className={styles.num} aria-hidden="true">
+      <p
+        className={styles.num}
+        aria-hidden="true"
+        data-reveal="up"
+        style={revealDelay(0, 0, 0.3)}
+      >
         {section.num} / {pad(section.total)}
       </p>
     </div>

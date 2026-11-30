@@ -11,6 +11,7 @@ export async function Works() {
 
   return (
     <section
+      data-tone="2"
       id="works"
       className="container section"
       aria-labelledby="works-title"

@@ -8,13 +8,21 @@
 
 :root {
   /* ---------- Color ---------- */
-  --color-bg: #fbfbfa;
-  --color-text: #141414;
-  --color-text-sub: #555555; /* 本文の補足（ワイヤーの #555） */
-  --color-text-mute: #737373; /* ラベル・番号。ワイヤーの #8A8A8A はコントラスト不足（3.3:1）のため変更 */
-  --color-line: #e3e3e1;
-  --color-surface: #f3f3f1;
-  --color-placeholder: #efefed;
+  /*
+   * 色はセクションごとのトーン（styles/themes.css の --t1〜--t5）から受け取る。
+   * スクロールでトーンが変わると、ここの値がゆっくり切り替わる
+   * 補足文字（mute）は各トーンの背景・カード面でコントラスト 4.5:1 以上になるよう計算済み
+   */
+  --color-bg: var(--t1-bg);
+  --color-text: var(--t1-text);
+  --color-text-sub: var(--t1-sub);
+  --color-text-mute: var(--t1-mute);
+  --color-line: var(--t1-line);
+  --color-card: var(
+    --t1-card
+  ); /* チップ・ブラウザ枠・スコアなど、背景より一段明るい面 */
+  --color-placeholder: var(--t1-placeholder);
+  --color-surface: var(--color-placeholder);
   --color-white: #ffffff;
   --color-inspect: #d9214a; /* Inspect mode の注釈だけ（白文字とのコントラスト 4.9:1） */
 
@@ -79,9 +87,20 @@
   --focus-ring: 2px solid var(--color-text);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  /* 動きの長さ。色の変化は短く、線や位置の動きは少し長く（サイト全体でこの2つだけ使う） */
-  --dur-color: 0.2s;
-  --dur-move: 0.5s;
+  --ease-expo: cubic-bezier(
+    0.16,
+    1,
+    0.3,
+    1
+  ); /* 表示の演出。素早く動き出し、長く減速する */
+  /*
+   * 動きの長さ（2026-11-30：「デザインもできる人」らしいゆとりのある動きに変更）
+   * 色の変化・線や位置の動き・表示の演出・セクションの配色の切り替え、の4つだけを使う
+   */
+  --dur-color: 0.6s;
+  --dur-move: 0.9s;
+  --dur-reveal: 1.6s;
+  --dur-theme: 1.2s;
 }
 
 @media (max-width: 767px) {

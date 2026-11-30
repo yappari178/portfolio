@@ -51,7 +51,7 @@
 
 .browser {
   overflow: hidden;
-  background: var(--color-white);
+  background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: clamp(6px, 4.51px + 0.381vw, 10px);
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 18%);
@@ -63,7 +63,11 @@
   align-items: center;
   height: clamp(26px, 21.54px + 1.143vw, 38px);
   padding: 0 clamp(10px, 8.51px + 0.381vw, 14px);
-  background: #fafaf9;
+  background: color-mix(
+    in srgb,
+    var(--color-card) 50%,
+    var(--color-placeholder)
+  );
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -71,7 +75,7 @@
   flex: none;
   width: clamp(7px, 5.89px + 0.286vw, 10px);
   aspect-ratio: 1;
-  background: #e2e2df;
+  background: var(--color-line);
   border-radius: 50%;
 }
 
@@ -88,7 +92,7 @@
   line-height: 22px;
   color: var(--color-text-mute);
   white-space: nowrap;
-  background: #f0f0ee;
+  background: var(--color-placeholder);
   border-radius: 6px;
 }
 
@@ -160,7 +164,7 @@ html:not([data-js]) .seg {
 }
 
 .segButton[aria-pressed="true"] {
-  color: var(--color-text);
+  color: #141414; /* 切り替えは常に黒地なので、ページのトーンに関係なく固定 */
   background: var(--color-white);
 }
 
@@ -246,7 +250,7 @@ html:not([data-js]) .seg {
 /* 「00 → 00」の矢印。数字より細く・薄くして、数字を主役にする */
 .kpiArrow {
   margin: 0 0.14em;
-  color: #bbb;
+  color: color-mix(in srgb, var(--color-text-mute) 60%, transparent);
 
   --arrow-stroke: 0.9;
 }
@@ -366,7 +370,7 @@ html:not([data-js]) .seg {
   line-height: 1;
   color: var(--color-text-mute);
   letter-spacing: 0.1em;
-  border: 1px dashed #c4c4c0;
+  border: 1px dashed color-mix(in srgb, var(--color-text-mute) 60%, transparent);
   border-radius: var(--radius-chip);
 }
 
@@ -388,7 +392,7 @@ html:not([data-js]) .seg {
 
 @media (hover: hover) {
   .row:hover {
-    background: #f4f4f2;
+    background: color-mix(in srgb, var(--color-text) 4%, transparent);
   }
 }
 

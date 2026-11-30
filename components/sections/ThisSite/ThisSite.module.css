@@ -55,7 +55,7 @@
     position: absolute;
     top: 76px;
     right: calc(var(--grid-gap) / -2);
-    color: #bbb;
+    color: var(--color-text-mute);
     content: "→";
     transform: translateX(50%);
   }
@@ -71,7 +71,7 @@
   justify-content: center;
   height: clamp(96px, 69.26px + 6.857vw, 170px);
   padding: clamp(8px, 5.77px + 0.571vw, 14px);
-  background: var(--color-white);
+  background: var(--color-card);
   border: 1px solid var(--color-line);
 }
 
@@ -79,6 +79,15 @@
   display: block;
   width: 100%;
   height: auto;
+  /* 画像は白地の PNG。明るいトーンでは白をカードの色になじませる */
+  mix-blend-mode: multiply;
+  transition: filter var(--dur-theme) var(--ease-in-out);
+}
+
+/* 暗いトーンでは白黒を反転して、線を白く浮かせる（青い番号は色相を戻して青のまま） */
+:global(html:is([data-tone="4"], [data-tone="5"])) .stepImage img {
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .stepTitle {
@@ -122,7 +131,7 @@
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   }
 
-  .code {
+  .codeWrap {
     grid-column: 1 / 8;
   }
 
@@ -153,7 +162,7 @@
 .score {
   padding: clamp(12px, 8.29px + 0.952vw, 22px) 4px;
   text-align: center;
-  background: var(--color-white);
+  background: var(--color-card);
   border: 1px solid var(--color-line);
 }
 

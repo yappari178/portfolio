@@ -2,6 +2,7 @@ import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
 import { getSkills } from "@/lib/content";
 import type { SkillLevel } from "@/content/skills";
 import styles from "./Skills.module.css";
+import { revealDelay } from "@/lib/reveal";
 
 /** 4カテゴリ × レベル 3段階 */
 export async function Skills() {
@@ -10,13 +11,14 @@ export async function Skills() {
 
   return (
     <section
+      data-tone="3"
       id="skills"
       className={`container section`}
       aria-labelledby="skills-title"
     >
       <SectionHead id="skills" />
 
-      <ul className={styles.legend} aria-label="レベルの見方">
+      <ul className={styles.legend} aria-label="レベルの見方" data-reveal="up">
         {order.map((lv) => (
           <li key={lv} className={styles.legendItem}>
             <span className={styles.dot} data-level={lv} aria-hidden="true" />
@@ -26,8 +28,13 @@ export async function Skills() {
       </ul>
 
       <div className={styles.categories}>
-        {categories.map((cat) => (
-          <div key={cat.title} className={styles.category}>
+        {categories.map((cat, i) => (
+          <div
+            key={cat.title}
+            className={styles.category}
+            data-reveal="up"
+            style={revealDelay(i, 0.1)}
+          >
             <h3 className={styles.title}>{cat.title}</h3>
             <ul className={styles.items}>
               {cat.items.map((item) => (

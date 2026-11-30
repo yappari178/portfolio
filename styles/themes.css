@@ -1,0 +1,236 @@
+/*
+ * セクションごとの配色（トーン）。
+ * 各セクションに data-tone="1〜5" を付け、画面の中央に来たセクションのトーンを <html data-tone> に移す
+ * （components/theme/SceneObserver.tsx）。色の変数は @property で登録してあるので、切り替わりはゆっくり補間される。
+ *
+ * パレットは3案（<html data-palette>）。各トーンの補足文字（mute）・本文グレー（sub）は、
+ * 背景とカード面の両方でコントラスト 4.5:1 以上になるよう計算した値（2026-11-30）。
+ */
+
+@property --color-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbfbfa;
+}
+
+@property --color-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #141414;
+}
+
+@property --color-text-sub {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #525252;
+}
+
+@property --color-text-mute {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #737373;
+}
+
+@property --color-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e3e3e1;
+}
+
+@property --color-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+
+@property --color-placeholder {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #efefed;
+}
+
+html {
+  transition:
+    --color-bg var(--dur-theme) var(--ease-in-out),
+    --color-text var(--dur-theme) var(--ease-in-out),
+    --color-text-sub var(--dur-theme) var(--ease-in-out),
+    --color-text-mute var(--dur-theme) var(--ease-in-out),
+    --color-line var(--dur-theme) var(--ease-in-out),
+    --color-card var(--dur-theme) var(--ease-in-out),
+    --color-placeholder var(--dur-theme) var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
+
+html[data-tone="2"] {
+  --color-bg: var(--t2-bg);
+  --color-text: var(--t2-text);
+  --color-text-sub: var(--t2-sub);
+  --color-text-mute: var(--t2-mute);
+  --color-line: var(--t2-line);
+  --color-card: var(--t2-card);
+  --color-placeholder: var(--t2-placeholder);
+}
+
+html[data-tone="3"] {
+  --color-bg: var(--t3-bg);
+  --color-text: var(--t3-text);
+  --color-text-sub: var(--t3-sub);
+  --color-text-mute: var(--t3-mute);
+  --color-line: var(--t3-line);
+  --color-card: var(--t3-card);
+  --color-placeholder: var(--t3-placeholder);
+}
+
+html[data-tone="4"] {
+  --color-bg: var(--t4-bg);
+  --color-text: var(--t4-text);
+  --color-text-sub: var(--t4-sub);
+  --color-text-mute: var(--t4-mute);
+  --color-line: var(--t4-line);
+  --color-card: var(--t4-card);
+  --color-placeholder: var(--t4-placeholder);
+}
+
+html[data-tone="5"] {
+  --color-bg: var(--t5-bg);
+  --color-text: var(--t5-text);
+  --color-text-sub: var(--t5-sub);
+  --color-text-mute: var(--t5-mute);
+  --color-line: var(--t5-line);
+  --color-card: var(--t5-card);
+  --color-placeholder: var(--t5-placeholder);
+}
+
+/* ページのトーンに関係なく、いつも明るいトーンで見せたい場所（Case study パネルなど） */
+.tone-1 {
+  --color-bg: var(--t1-bg);
+  --color-text: var(--t1-text);
+  --color-text-sub: var(--t1-sub);
+  --color-text-mute: var(--t1-mute);
+  --color-line: var(--t1-line);
+  --color-card: var(--t1-card);
+  --color-placeholder: var(--t1-placeholder);
+}
+
+/* A 墨色の濃淡 */
+html[data-palette="ink"],
+html:not([data-palette]) {
+  --t1-bg: #fbfbfa;
+  --t1-text: #141414;
+  --t1-sub: #525252;
+  --t1-mute: #737372;
+  --t1-line: #e2e2e1;
+  --t1-card: #fdfdfd;
+  --t1-placeholder: #efefef;
+  --t2-bg: #eeeeea;
+  --t2-text: #141414;
+  --t2-sub: #4b4b4a;
+  --t2-mute: #6a6a69;
+  --t2-line: #d6d6d2;
+  --t2-card: #f8f8f7;
+  --t2-placeholder: #e3e3df;
+  --t3-bg: #dcdcd6;
+  --t3-text: #141414;
+  --t3-sub: #40403f;
+  --t3-mute: #5f5f5d;
+  --t3-line: #c6c6c1;
+  --t3-card: #f1f1ef;
+  --t3-placeholder: #d2d2cc;
+  --t4-bg: #2b2b29;
+  --t4-text: #f1f1ee;
+  --t4-sub: #bebebb;
+  --t4-mute: #a0a09d;
+  --t4-line: #4b4b49;
+  --t4-card: #363634;
+  --t4-placeholder: #393937;
+  --t5-bg: #141414;
+  --t5-text: #f4f4f2;
+  --t5-sub: #a6a6a4;
+  --t5-mute: #8c8c8b;
+  --t5-line: #383838;
+  --t5-card: #202020;
+  --t5-placeholder: #242424;
+}
+
+/* B くすみ色 */
+html[data-palette="dusty"] {
+  --t1-bg: #f7f4ef;
+  --t1-text: #1e1c1a;
+  --t1-sub: #504e4b;
+  --t1-mute: #706e6b;
+  --t1-line: #dfdcd8;
+  --t1-card: #fcfbf9;
+  --t1-placeholder: #ece9e4;
+  --t2-bg: #e8e1d5;
+  --t2-text: #24211d;
+  --t2-sub: #46433d;
+  --t2-mute: #67625c;
+  --t2-line: #d2ccc1;
+  --t2-card: #f6f3ee;
+  --t2-placeholder: #ded7cc;
+  --t3-bg: #cdd3c6;
+  --t3-text: #1d221e;
+  --t3-sub: #363b36;
+  --t3-mute: #545a53;
+  --t3-line: #bac0b4;
+  --t3-card: #ebede8;
+  --t3-placeholder: #c4cabe;
+  --t4-bg: #2e3a40;
+  --t4-text: #e8ecea;
+  --t4-sub: #cbd0d0;
+  --t4-mute: #acb2b3;
+  --t4-line: #4c565b;
+  --t4-card: #38444a;
+  --t4-placeholder: #3b464c;
+  --t5-bg: #1b1d1f;
+  --t5-text: #edebe6;
+  --t5-sub: #aeadaa;
+  --t5-mute: #939290;
+  --t5-line: #3d3e3f;
+  --t5-card: #26282a;
+  --t5-placeholder: #2a2b2d;
+}
+
+/* C 青みのグレー（lab） */
+html[data-palette="lab"] {
+  --t1-bg: #eceef0;
+  --t1-text: #323c4b;
+  --t1-sub: #424b59;
+  --t1-mute: #636b77;
+  --t1-line: #d8dade;
+  --t1-card: #f7f8f9;
+  --t1-placeholder: #e3e5e8;
+  --t2-bg: #d7dadf;
+  --t2-text: #323c4b;
+  --t2-sub: #353f4e;
+  --t2-mute: #565f6c;
+  --t2-line: #c5c9cf;
+  --t2-card: #eff0f2;
+  --t2-placeholder: #cfd2d8;
+  --t3-bg: #929aa6;
+  --t3-text: #1a2029;
+  --t3-sub: #1a2029;
+  --t3-mute: #2b313b;
+  --t3-line: #858d98;
+  --t3-card: #d3d7db;
+  --t3-placeholder: #8c94a0;
+  --t4-bg: #49576b;
+  --t4-text: #eceef0;
+  --t4-sub: #eceef0;
+  --t4-mute: #dadde1;
+  --t4-line: #636f80;
+  --t4-card: #525f72;
+  --t4-placeholder: #546274;
+  --t5-bg: #222933;
+  --t5-text: #d7dadf;
+  --t5-sub: #b6bac0;
+  --t5-mute: #999ea5;
+  --t5-line: #3f454f;
+  --t5-card: #2d343d;
+  --t5-placeholder: #2f353f;
+}

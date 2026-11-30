@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { getProfile } from "@/lib/content";
 import styles from "./Profile.module.css";
+import { revealDelay } from "@/lib/reveal";
 
 /** 自己紹介 → 強み 3つ → 基本情報の一列 */
 export async function Profile() {
@@ -8,16 +9,26 @@ export async function Profile() {
 
   return (
     <section
+      data-tone="1"
       id="profile"
       className={`container ${styles.profile}`}
       data-spec="space"
       aria-labelledby="profile-title"
     >
       <div className={`grid ${styles.lead}`}>
-        <h2 id="profile-title" className={`label ${styles.label}`}>
+        <h2
+          id="profile-title"
+          className={`label ${styles.label}`}
+          data-reveal="up"
+        >
           (Profile)
         </h2>
-        <p className={`ja-phrase ${styles.statement}`} data-spec="font">
+        <p
+          className={`ja-phrase ${styles.statement}`}
+          data-spec="font"
+          data-reveal="up"
+          style={revealDelay(0, 0, 0.12)}
+        >
           {intro.statement.map((line, i) => (
             <Fragment key={i}>
               {i > 0 && <br className="br-pc" />}
@@ -29,7 +40,12 @@ export async function Profile() {
 
       <ol className={styles.strengths} data-spec="space">
         {intro.strengths.map((s, i) => (
-          <li key={s.title} className={styles.strength}>
+          <li
+            key={s.title}
+            className={styles.strength}
+            data-reveal="up"
+            style={revealDelay(i, 0.12)}
+          >
             <span className={styles.num} aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -44,7 +60,7 @@ export async function Profile() {
         ))}
       </ol>
 
-      <dl className={styles.facts} data-spec="border">
+      <dl className={styles.facts} data-spec="border" data-reveal="up">
         {intro.facts.map((f) => (
           <div key={f.label} className={styles.fact}>
             <dt className={styles.factLabel}>{f.label}</dt>

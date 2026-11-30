@@ -15,7 +15,7 @@
   background: linear-gradient(
     to top right,
     transparent calc(50% - 0.5px),
-    #dcdcd8 50%,
+    color-mix(in srgb, var(--color-text) 12%, var(--color-placeholder)) 50%,
     transparent calc(50% + 0.5px)
   );
 }
@@ -24,7 +24,7 @@
   background: linear-gradient(
     to top left,
     transparent calc(50% - 0.5px),
-    #dcdcd8 50%,
+    color-mix(in srgb, var(--color-text) 12%, var(--color-placeholder)) 50%,
     transparent calc(50% + 0.5px)
   );
 }

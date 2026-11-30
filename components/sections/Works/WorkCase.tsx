@@ -8,6 +8,7 @@ import type { Work } from "@/content/works";
 import { LazyVideo } from "./LazyVideo";
 import { WorkMedia } from "./WorkMedia";
 import styles from "./Works.module.css";
+import { revealDelay } from "@/lib/reveal";
 
 type Props = {
   work: Work;
@@ -42,7 +43,7 @@ export function WorkCase({ work, index, reverse }: Props) {
       aria-labelledby={titleId}
       data-spec={index === 1 ? "space" : undefined}
     >
-      <div className={styles.mediaCol}>
+      <div className={styles.mediaCol} data-reveal="clip">
         <WorkMedia
           title={work.title}
           address={media.address}
@@ -61,7 +62,11 @@ export function WorkCase({ work, index, reverse }: Props) {
         />
       </div>
 
-      <div className={styles.info}>
+      <div
+        className={styles.info}
+        data-reveal="up"
+        style={revealDelay(0, 0, 0.25)}
+      >
         <p className={styles.idx}>
           Case {pad(index)} — {work.category} — {work.year}
         </p>

@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { FontSwitcher } from "@/components/dev/FontSwitcher/FontSwitcher";
+import { RevealObserver } from "@/components/motion/RevealObserver";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { INSPECT_STORAGE_KEY } from "@/lib/inspect";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { inter, jetbrainsMono, notoSansJp } from "./fonts";
 import "../styles/tokens.css";
+import "../styles/themes.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -59,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
+        <SmoothScroll />
+        <RevealObserver />
         {/* フォントの見比べ（確認用 URL・開発環境だけ。本番の Vercel では出さない） */}
         {process.env.VERCEL_ENV !== "production" && <FontSwitcher />}
       </body>

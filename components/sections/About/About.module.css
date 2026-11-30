@@ -75,9 +75,9 @@
   background: var(--color-surface);
 }
 
-/* 面（#F3F3F1）の上では #737373 だと 4.26:1 で足りないので少し濃く（4.8:1） */
+/* 面（surface）の上では補足文字の色だとコントラストが足りないので、一段濃い色に */
 .looking .smallLabel {
-  color: #6b6b6b;
+  color: var(--color-text-sub);
 }
 
 .smallLabel {
@@ -97,7 +97,7 @@
   font-size: clamp(13px, 12.44px + 0.143vw, 14.5px);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
-  color: #333;
+  color: var(--color-text);
   letter-spacing: var(--ls-ja);
 }
 

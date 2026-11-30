@@ -14,7 +14,38 @@ import {
   type Family,
   type FontChoice,
 } from "./fonts";
+import { MOTION_EVENT } from "@/lib/motion";
 import styles from "./FontSwitcher.module.css";
+
+/** 配色の案（styles/themes.css の data-palette） */
+const PALETTES = [
+  { id: "ink", name: "A 墨色", note: "白〜黒の濃淡。いまの雰囲気の延長" },
+  {
+    id: "dusty",
+    name: "B くすみ色",
+    note: "砂・灰緑・青灰・墨。セクションごとに色味",
+  },
+  { id: "lab", name: "C 青みのグレー", note: "lab と同じ配色" },
+] as const;
+type PaletteId = (typeof PALETTES)[number]["id"];
+
+/** 動きの案（<html data-motion>） */
+const MOTIONS = [
+  { id: "relaxed", name: "ゆったり", note: "慣性スクロール・ゆっくりした表示" },
+  { id: "snappy", name: "いまの速さ", note: "比較用。慣性なし・演出なし" },
+] as const;
+type MotionId = (typeof MOTIONS)[number]["id"];
+
+function applyPalette(id: PaletteId) {
+  document.documentElement.dataset.palette = id;
+}
+
+function applyMotion(id: MotionId) {
+  const root = document.documentElement;
+  if (id === "snappy") root.dataset.motion = "snappy";
+  else delete root.dataset.motion;
+  window.dispatchEvent(new Event(MOTION_EVENT));
+}
 
 const STORAGE_KEY = "font-preview";
 
@@ -92,11 +123,23 @@ const same = (a: FontChoice, b: FontChoice) =>
 export function FontSwitcher() {
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState<FontChoice>(CURRENT);
+  const [palette, setPalette] = useState<PaletteId>("ink");
+  const [motion, setMotion] = useState<MotionId>("relaxed");
   const panelId = useId();
 
   // 前回の選択を復元
   useEffect(() => {
     try {
+      const savedPalette = localStorage.getItem(`${STORAGE_KEY}:palette`);
+      if (savedPalette && PALETTES.some((p) => p.id === savedPalette)) {
+        setPalette(savedPalette as PaletteId);
+        applyPalette(savedPalette as PaletteId);
+      }
+      const savedMotion = localStorage.getItem(`${STORAGE_KEY}:motion`);
+      if (savedMotion === "snappy") {
+        setMotion("snappy");
+        applyMotion("snappy");
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const c = { ...CURRENT, ...(JSON.parse(saved) as Partial<FontChoice>) };
@@ -116,6 +159,22 @@ export function FontSwitcher() {
     } catch {
       // 保存できなくても切り替え自体は動かす
     }
+  };
+
+  const choosePalette = (id: PaletteId) => {
+    setPalette(id);
+    applyPalette(id);
+    try {
+      localStorage.setItem(`${STORAGE_KEY}:palette`, id);
+    } catch {}
+  };
+
+  const chooseMotion = (id: MotionId) => {
+    setMotion(id);
+    applyMotion(id);
+    try {
+      localStorage.setItem(`${STORAGE_KEY}:motion`, id);
+    } catch {}
   };
 
   useEffect(() => {
@@ -159,15 +218,50 @@ export function FontSwitcher() {
         <section
           id={panelId}
           className={styles.panel}
-          aria-label="フォントの見比べ"
+          aria-label="見た目の見比べ"
         >
           <div className={styles.head}>
-            <p className={styles.title}>フォントの見比べ</p>
+            <p className={styles.title}>見た目の見比べ</p>
             <p className={styles.sub}>
               確認用の表示です。本番のサイトには出ません。
             </p>
           </div>
 
+          <p className={styles.group}>配色</p>
+          <ul className={styles.segs}>
+            {PALETTES.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.preset}
+                  aria-pressed={palette === p.id}
+                  onClick={() => choosePalette(p.id)}
+                >
+                  <span className={styles.presetName}>{p.name}</span>
+                  <span className={styles.presetNote}>{p.note}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <p className={styles.group}>動き</p>
+          <ul className={styles.segs}>
+            {MOTIONS.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.preset}
+                  aria-pressed={motion === p.id}
+                  onClick={() => chooseMotion(p.id)}
+                >
+                  <span className={styles.presetName}>{p.name}</span>
+                  <span className={styles.presetNote}>{p.note}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <p className={styles.group}>フォント</p>
           <ul className={styles.presets}>
             {PRESETS.map((p) => (
               <li key={p.id}>

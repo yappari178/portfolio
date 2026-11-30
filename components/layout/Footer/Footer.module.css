@@ -2,12 +2,12 @@
 
 .footer {
   padding-bottom: clamp(30px, 24.8px + 1.333vw, 44px);
-  color: var(--color-inverse-mute);
-  background: var(--color-inverse-bg);
+  /* 背景はページ全体のトーン（Contact と同じ暗い色）に任せる */
+  color: var(--color-text-mute);
 }
 
 .footer :focus-visible {
-  outline-color: var(--color-inverse-text);
+  outline-color: var(--color-text);
 }
 
 .inner {
@@ -19,7 +19,7 @@
   gap: 18px;
   align-items: center;
   padding-top: clamp(30px, 27.77px + 0.571vw, 36px);
-  border-top: 1px solid #2c2c2c;
+  border-top: 1px solid var(--color-line);
 }
 
 .meta {
@@ -49,7 +49,7 @@
 }
 
 .links a:hover {
-  color: var(--color-inverse-text);
+  color: var(--color-text);
 }
 
 .signature {
@@ -57,7 +57,7 @@
   justify-self: center;
   width: clamp(130px, 122.57px + 1.905vw, 150px);
   height: auto;
-  color: var(--color-inverse-text);
+  color: var(--color-text);
 }
 
 @media (min-width: 768px) {
