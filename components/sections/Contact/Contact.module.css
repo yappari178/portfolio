@@ -27,7 +27,7 @@
   font-size: clamp(46px, 24.46px + 5.524vw, 104px);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--ls-display, -0.045em);
 }
 
 .message {

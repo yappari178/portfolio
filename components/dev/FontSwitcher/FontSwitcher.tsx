@@ -10,6 +10,7 @@ import {
   JA_OPTIONS,
   MONO_OPTIONS,
   PRESETS,
+  SERIF,
   type Family,
   type FontChoice,
 } from "./fonts";
@@ -41,12 +42,18 @@ function apply(choice: FontChoice) {
   const en = choice.en
     ? `${q(choice.en)}, "Helvetica Neue", Arial, sans-serif`
     : null;
-  // 和文の中の英数字は欧文の書体で出す（いまのサイトと同じ考え方）
-  const enInJa = choice.en ? q(choice.en) : "var(--font-inter)";
+  // 和文の中の英数字は欧文の書体で出す（いまのサイトと同じ考え方）。
+  // ただし欧文がセリフ体のときは、ゴシックの和文と混ざって不自然なので和文フォント自身の英字を使う
+  const enSerif = !!choice.en && SERIF.includes(choice.en);
+  const enInJa = choice.en
+    ? enSerif
+      ? null
+      : q(choice.en)
+    : "var(--font-inter)";
   const jaBody = choice.ja ? q(choice.ja) : "var(--font-noto-sans-jp)";
   const ja =
     choice.en || choice.ja
-      ? `${enInJa}, ${jaBody}, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif`
+      ? `${enInJa ? `${enInJa}, ` : ""}${jaBody}, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif`
       : null;
   const set = (name: string, value: string | null) =>
     value ? root.setProperty(name, value) : root.removeProperty(name);
@@ -61,8 +68,13 @@ function apply(choice: FontChoice) {
   set(
     "--font-ja-display",
     choice.jaDisplay
-      ? `${choice.display ? q(choice.display) : enInJa}, ${q(choice.jaDisplay)}, serif`
+      ? `${choice.display ? q(choice.display) : (enInJa ?? q(choice.jaDisplay))}, ${q(choice.jaDisplay)}, serif`
       : null,
+  );
+  // 見出しの字間は Inter に合わせて詰めてあるので、セリフ体のときは少し戻す
+  set(
+    "--ls-display",
+    choice.display && SERIF.includes(choice.display) ? "-0.012em" : null,
   );
   set(
     "--font-mono",

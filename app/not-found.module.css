@@ -12,7 +12,7 @@
   font-size: var(--fs-section);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: var(--ls-heading);
+  letter-spacing: var(--ls-display, var(--ls-heading));
 }
 
 .text {

@@ -90,7 +90,7 @@
   font-size: clamp(32px, 23.09px + 2.286vw, 56px);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--ls-display, -0.04em);
 }
 
 .title:focus {
@@ -332,7 +332,7 @@
   font-size: clamp(28px, 23.54px + 1.143vw, 40px);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--ls-display, -0.035em);
 }
 
 .nextArrow {

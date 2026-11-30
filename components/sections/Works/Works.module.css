@@ -183,7 +183,7 @@ html:not([data-js]) .seg {
   font-size: var(--fs-work-title);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--ls-display, -0.03em);
 }
 
 .lead {

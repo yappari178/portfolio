@@ -13,6 +13,11 @@ export const FAMILIES = {
   "IBM Plex Mono": "IBM+Plex+Mono:wght@400;500",
   "Instrument Sans": "Instrument+Sans:wght@400;500;600",
   "Instrument Serif": "Instrument+Serif",
+  "Source Serif 4": "Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600",
+  Newsreader: "Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600",
+  Spectral: "Spectral:wght@400;500;600",
+  Petrona: "Petrona:wght@400;500;600",
+  Literata: "Literata:opsz,wght@7..72,400;7..72,500;7..72,600",
   "Zen Kaku Gothic New": "Zen+Kaku+Gothic+New:wght@400;500;700",
   "Zen Old Mincho": "Zen+Old+Mincho:wght@400;500;600",
   "Shippori Mincho": "Shippori+Mincho:wght@400;500;600",
@@ -29,6 +34,11 @@ export const EN_OPTIONS: { label: string; value: Family | null }[] = [
   { label: "Geist", value: "Geist" },
   { label: "IBM Plex Sans", value: "IBM Plex Sans" },
   { label: "Instrument Sans", value: "Instrument Sans" },
+  { label: "Source Serif 4（セリフ）", value: "Source Serif 4" },
+  { label: "Newsreader（セリフ）", value: "Newsreader" },
+  { label: "Spectral（セリフ）", value: "Spectral" },
+  { label: "Petrona（セリフ）", value: "Petrona" },
+  { label: "Literata（セリフ）", value: "Literata" },
 ];
 
 export const JA_OPTIONS: { label: string; value: Family | null }[] = [
@@ -43,7 +53,22 @@ export const JA_OPTIONS: { label: string; value: Family | null }[] = [
 /** 大きな見出し（欧文）。null は本文の欧文と同じ */
 export const DISPLAY_OPTIONS: { label: string; value: Family | null }[] = [
   { label: "本文の欧文と同じ", value: null },
-  { label: "Instrument Serif（セリフ）", value: "Instrument Serif" },
+  { label: "Source Serif 4（素直・読みやすい）", value: "Source Serif 4" },
+  { label: "Newsreader（洗練・編集的）", value: "Newsreader" },
+  { label: "Spectral（細身で上品・やや広め）", value: "Spectral" },
+  { label: "Petrona（現代的・飾り少なめ）", value: "Petrona" },
+  { label: "Literata（しっかり・広め）", value: "Literata" },
+  { label: "Instrument Serif（細長・飾り多め）", value: "Instrument Serif" },
+];
+
+/** セリフ体（見出しに使うときは字間を少し戻す） */
+export const SERIF: Family[] = [
+  "Source Serif 4",
+  "Newsreader",
+  "Spectral",
+  "Petrona",
+  "Literata",
+  "Instrument Serif",
 ];
 
 /** 大きな和文（ステートメントなど）。null は本文の和文と同じ */
@@ -88,54 +113,40 @@ export const PRESETS: {
     note: "Inter / Noto Sans JP / JetBrains Mono",
     choice: CURRENT,
   },
+  // 和文は Zen角ゴシックに決定（2026-11-30）。英文の大きな見出しだけセリフを見比べる
+  ...(
+    [
+      ["Source Serif 4", "素直で読みやすい。飾りが最も少ない"],
+      ["Newsreader", "洗練された編集的な雰囲気。大きいサイズ用の字形がある"],
+      ["Spectral", "細身で上品。字幅はやや広め"],
+      ["Petrona", "現代的で飾りが少ない。やわらかさもある"],
+      ["Literata", "しっかりして字幅が広い。落ち着いた印象"],
+    ] as const
+  ).map(([serif, note]) => ({
+    id: `zen-${serif}`,
+    name: `Zen角ゴ ＋ ${serif}`,
+    note,
+    choice: {
+      ...CURRENT,
+      ja: "Zen Kaku Gothic New",
+      display: serif,
+    } as FontChoice,
+  })),
+  {
+    id: "zen-only",
+    name: "Zen角ゴ（見出しは Inter のまま）",
+    note: "比較用。和文だけ Zen角ゴシック",
+    choice: { ...CURRENT, ja: "Zen Kaku Gothic New" },
+  },
   {
     id: "geist",
     name: "Geist × Zen角ゴシック",
-    note: "端正で今っぽい。和文は細身で軽く、品がある",
+    note: "前回の候補。欧文もゴシックで端正に",
     choice: {
       ...CURRENT,
       en: "Geist",
       ja: "Zen Kaku Gothic New",
       mono: "Geist Mono",
     },
-  },
-  {
-    id: "plex",
-    name: "IBM Plex ファミリー",
-    note: "欧文・和文・等幅が同じ設計で統一感。理知的",
-    choice: {
-      ...CURRENT,
-      en: "IBM Plex Sans",
-      ja: "IBM Plex Sans JP",
-      mono: "IBM Plex Mono",
-    },
-  },
-  {
-    id: "instrument",
-    name: "Instrument × Zen角ゴシック",
-    note: "やわらかく上品。少しだけ人の手の温度",
-    choice: { ...CURRENT, en: "Instrument Sans", ja: "Zen Kaku Gothic New" },
-  },
-  {
-    id: "editorial",
-    name: "見出しだけ明朝・セリフ",
-    note: "本文は今のまま、大きな文字だけ明朝とセリフ。編集的で品がある",
-    choice: {
-      ...CURRENT,
-      display: "Instrument Serif",
-      jaDisplay: "Shippori Mincho",
-    },
-  },
-  {
-    id: "lineseed",
-    name: "Inter × LINE Seed JP",
-    note: "和文が明るく読みやすい。親しみやすさ寄り",
-    choice: { ...CURRENT, ja: "LINE Seed JP" },
-  },
-  {
-    id: "ud",
-    name: "Inter × BIZ UDPゴシック",
-    note: "読みやすさ最優先（UD フォント）。品は控えめ",
-    choice: { ...CURRENT, ja: "BIZ UDPGothic" },
   },
 ];
