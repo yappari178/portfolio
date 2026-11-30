@@ -15,7 +15,7 @@
 
 .statement {
   grid-column: 1 / -1;
-  font-family: var(--font-ja);
+  font-family: var(--font-ja-display);
   font-size: var(--fs-statement);
   line-height: var(--lh-statement);
   letter-spacing: var(--ls-ja);

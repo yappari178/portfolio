@@ -1,0 +1,202 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+import {
+  CURRENT,
+  DISPLAY_OPTIONS,
+  EN_OPTIONS,
+  FAMILIES,
+  JA_DISPLAY_OPTIONS,
+  JA_OPTIONS,
+  MONO_OPTIONS,
+  PRESETS,
+  type Family,
+  type FontChoice,
+} from "./fonts";
+import styles from "./FontSwitcher.module.css";
+
+const STORAGE_KEY = "font-preview";
+
+/** Google Fonts の CSS をまだ読み込んでいなければ <link> を足す */
+function load(family: Family | null) {
+  if (!family) return;
+  const id = `font-preview-${family.replace(/\s+/g, "-")}`;
+  if (document.getElementById(id)) return;
+  const link = document.createElement("link");
+  link.id = id;
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?family=${FAMILIES[family]}&display=swap`;
+  document.head.appendChild(link);
+}
+
+const q = (f: Family) => `"${f}"`;
+
+/**
+ * 選んだ書体をサイト全体の CSS 変数（styles/tokens.css）に上書きする。
+ * 未選択（null）の項目は上書きせず、いまの指定（next/font）のまま
+ */
+function apply(choice: FontChoice) {
+  Object.values(choice).forEach(load);
+  const root = document.documentElement.style;
+  const en = choice.en
+    ? `${q(choice.en)}, "Helvetica Neue", Arial, sans-serif`
+    : null;
+  // 和文の中の英数字は欧文の書体で出す（いまのサイトと同じ考え方）
+  const enInJa = choice.en ? q(choice.en) : "var(--font-inter)";
+  const jaBody = choice.ja ? q(choice.ja) : "var(--font-noto-sans-jp)";
+  const ja =
+    choice.en || choice.ja
+      ? `${enInJa}, ${jaBody}, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif`
+      : null;
+  const set = (name: string, value: string | null) =>
+    value ? root.setProperty(name, value) : root.removeProperty(name);
+
+  set("--font-en", en);
+  set("--font-ja", ja);
+  set("--font-sans", ja);
+  set(
+    "--font-display",
+    choice.display ? `${q(choice.display)}, Georgia, serif` : null,
+  );
+  set(
+    "--font-ja-display",
+    choice.jaDisplay
+      ? `${choice.display ? q(choice.display) : enInJa}, ${q(choice.jaDisplay)}, serif`
+      : null,
+  );
+  set(
+    "--font-mono",
+    choice.mono ? `${q(choice.mono)}, ui-monospace, monospace` : null,
+  );
+}
+
+const same = (a: FontChoice, b: FontChoice) =>
+  (Object.keys(a) as (keyof FontChoice)[]).every((k) => a[k] === b[k]);
+
+/**
+ * フォントの見比べパネル（右下のボタン）。確認用 URL と開発環境だけに出す（app/layout.tsx）。
+ * 選んだ組み合わせはこのブラウザに保存され、ページを移っても・再読み込みしても続く
+ */
+export function FontSwitcher() {
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState<FontChoice>(CURRENT);
+  const panelId = useId();
+
+  // 前回の選択を復元
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const c = { ...CURRENT, ...(JSON.parse(saved) as Partial<FontChoice>) };
+        setChoice(c);
+        apply(c);
+      }
+    } catch {
+      // 保存できない環境では毎回いまのフォントから
+    }
+  }, []);
+
+  const update = (next: FontChoice) => {
+    setChoice(next);
+    apply(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // 保存できなくても切り替え自体は動かす
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const active = PRESETS.find((p) => same(p.choice, choice));
+
+  const select = (
+    label: string,
+    key: keyof FontChoice,
+    options: { label: string; value: Family | null }[],
+  ) => (
+    <label className={styles.field}>
+      <span className={styles.fieldLabel}>{label}</span>
+      <select
+        className={styles.select}
+        value={choice[key] ?? ""}
+        onChange={(e) =>
+          update({
+            ...choice,
+            [key]: (e.target.value || null) as Family | null,
+          })
+        }
+      >
+        {options.map((o) => (
+          <option key={o.label} value={o.value ?? ""}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <div className={styles.root}>
+      {open && (
+        <section
+          id={panelId}
+          className={styles.panel}
+          aria-label="フォントの見比べ"
+        >
+          <div className={styles.head}>
+            <p className={styles.title}>フォントの見比べ</p>
+            <p className={styles.sub}>
+              確認用の表示です。本番のサイトには出ません。
+            </p>
+          </div>
+
+          <ul className={styles.presets}>
+            {PRESETS.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.preset}
+                  aria-pressed={active?.id === p.id}
+                  onClick={() => update(p.choice)}
+                >
+                  <span className={styles.presetName}>{p.name}</span>
+                  <span className={styles.presetNote}>{p.note}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <details className={styles.custom}>
+            <summary className={styles.summary}>個別に選ぶ</summary>
+            <div className={styles.fields}>
+              {select("欧文", "en", EN_OPTIONS)}
+              {select("和文", "ja", JA_OPTIONS)}
+              {select("大きな見出し（欧文）", "display", DISPLAY_OPTIONS)}
+              {select("大きな和文", "jaDisplay", JA_DISPLAY_OPTIONS)}
+              {select("等幅（番号・コード）", "mono", MONO_OPTIONS)}
+            </div>
+          </details>
+        </section>
+      )}
+
+      <button
+        type="button"
+        className={styles.toggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(!open)}
+      >
+        <span className={styles.toggleAa} aria-hidden="true">
+          Aa
+        </span>
+        {open ? "閉じる" : (active?.name ?? "カスタム")}
+      </button>
+    </div>
+  );
+}

@@ -32,6 +32,9 @@
     "Hiragino Kaku Gothic ProN", sans-serif;
   --font-sans:
     var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+  /* 大きな見出し用。いまは本文と同じ書体（書体を見比べるときに見出しだけ変えられるよう分けてある） */
+  --font-display: var(--font-en);
+  --font-ja-display: var(--font-ja);
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 

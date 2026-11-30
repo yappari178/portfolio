@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { FontSwitcher } from "@/components/dev/FontSwitcher/FontSwitcher";
 import { INSPECT_STORAGE_KEY } from "@/lib/inspect";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { inter, jetbrainsMono, notoSansJp } from "./fonts";
@@ -56,7 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* フォントの見比べ（確認用 URL・開発環境だけ。本番の Vercel では出さない） */}
+        {process.env.VERCEL_ENV !== "production" && <FontSwitcher />}
+      </body>
     </html>
   );
 }

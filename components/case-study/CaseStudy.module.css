@@ -86,7 +86,7 @@
 
 .title {
   margin-top: clamp(12px, 9.77px + 0.571vw, 18px);
-  font-family: var(--font-en);
+  font-family: var(--font-display);
   font-size: clamp(32px, 23.09px + 2.286vw, 56px);
   font-weight: 500;
   line-height: 1.05;
@@ -328,7 +328,7 @@
 .nextTitle {
   display: block;
   margin-top: 14px;
-  font-family: var(--font-en);
+  font-family: var(--font-display);
   font-size: clamp(28px, 23.54px + 1.143vw, 40px);
   font-weight: 500;
   line-height: 1.05;

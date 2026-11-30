@@ -8,7 +8,7 @@
 }
 
 .statement {
-  font-family: var(--font-ja);
+  font-family: var(--font-ja-display);
   font-size: clamp(19px, 14.91px + 1.048vw, 30px);
   line-height: 1.6;
   letter-spacing: var(--ls-ja);

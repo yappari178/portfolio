@@ -28,7 +28,8 @@ const WEIGHT = "400:500";
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
     const p = join(dir, d.name);
-    if (d.isDirectory()) return walk(p);
+    // dev/ は確認用（本番に出ない）なので、その文字はフォントに入れない
+    if (d.isDirectory()) return d.name === "dev" ? [] : walk(p);
     return [".ts", ".tsx"].includes(extname(d.name)) ? [p] : [];
   });
 }

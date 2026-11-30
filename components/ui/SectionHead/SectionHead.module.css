@@ -12,7 +12,7 @@
   display: flex;
   gap: clamp(8px, 4.29px + 0.952vw, 18px);
   align-items: baseline;
-  font-family: var(--font-en);
+  font-family: var(--font-display);
   font-size: var(--fs-section);
   font-weight: 500;
   line-height: 1;

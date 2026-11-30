@@ -31,7 +31,7 @@
 }
 
 .heading {
-  font-family: var(--font-ja);
+  font-family: var(--font-ja-display);
   font-size: clamp(20px, 16.66px + 0.857vw, 29px);
   line-height: 1.65;
   letter-spacing: var(--ls-ja);

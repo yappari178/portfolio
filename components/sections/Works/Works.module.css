@@ -179,7 +179,7 @@ html:not([data-js]) .seg {
 
 .title {
   margin-top: clamp(10px, 7.03px + 0.762vw, 18px);
-  font-family: var(--font-en);
+  font-family: var(--font-display);
   font-size: var(--fs-work-title);
   font-weight: 500;
   line-height: 1.15;
