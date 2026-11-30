@@ -1,5 +1,4 @@
 import { Arrow } from "@/components/ui/Arrow/Arrow";
-import { Chips } from "@/components/ui/Chips/Chips";
 import type { OtherWork } from "@/content/works";
 import { HoverThumb } from "./HoverThumb";
 import styles from "./Works.module.css";
@@ -8,7 +7,7 @@ import { revealDelay } from "@/lib/reveal";
 /** その他の実績リスト（年・種類・技術・担当・公開リンク or NDA） */
 export function OtherWorks({ items }: { items: OtherWork[] }) {
   return (
-    <div className={styles.other}>
+    <div className={`${styles.other} indent-3`}>
       <div className={styles.otherHead} data-reveal="up">
         <h3 className="label">(Other works)</h3>
         <p className={`label ${styles.otherNote}`}>
@@ -46,9 +45,6 @@ export function OtherWorks({ items }: { items: OtherWork[] }) {
                 ) : (
                   w.title
                 )}
-              </span>
-              <span className={styles.rowStack}>
-                <Chips items={w.stack} label="使用技術" />
               </span>
               <span className={styles.rowRole}>{w.role}</span>
               <span className={styles.rowEnd}>

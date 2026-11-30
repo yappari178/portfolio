@@ -4,6 +4,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  margin-bottom: var(--space-head);
 }
 
 .title {
@@ -14,16 +15,13 @@
   font-size: var(--fs-section);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: var(--ls-display, var(--ls-heading));
+  letter-spacing: var(--ls-display, -0.045em);
 }
 
 .count {
-  position: relative;
-  top: clamp(
-    -30px,
-    16.63px - 3.238vw,
-    4px
-  ); /* SP は少し下げ（4px）、PC は肩に上げる（-30px） */
+  /* 見出しの肩（大文字の上端あたり）に置く */
+  align-self: flex-start;
+  margin-top: calc(var(--fs-section) * 0.1);
   font-family: var(--font-mono);
   font-size: clamp(11px, 9.89px + 0.286vw, 14px);
   font-weight: 500;

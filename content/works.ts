@@ -26,11 +26,6 @@ export type Work = {
   lead: string;
   role?: string;
   stack: string[];
-  /** 期間・体制 */
-  period?: string;
-  /** Challenge / Approach / Point などの追加の行 */
-  notes: { label: string; body: string }[];
-  kpis: Kpi[];
   /** ブラウザ枠の画面。video が無いうちは仮の枠を表示 */
   media: {
     /** ブラウザ枠のアドレスバーに出す文字 */
@@ -100,15 +95,6 @@ export const works: Work[] = [
     lead: "案件の概要と、実装で工夫した点が1〜2行で入ります。",
     role: "フロントエンド実装（全ページ）、CMS構築",
     stack: ["Next.js", "TypeScript", "microCMS", "Vercel"],
-    period: "3ヶ月 / エンジニア2名体制",
-    notes: [
-      { label: "Challenge", body: "画像が多く、スマホでの表示が重い" },
-      { label: "Approach", body: "画像の最適化と遅延読み込み、演出の軽量化" },
-    ],
-    kpis: [
-      { before: "00", after: "00", label: "Lighthouse Performance" },
-      { after: "0.0s", label: "LCP（改善後）" },
-    ],
     media: {
       address: "project-one.example.com",
       label: "Screen recording — autoplay, muted",
@@ -184,13 +170,6 @@ const io = new IntersectionObserver(([e]) => {
     lead: "案件の概要と、実装で工夫した点が1〜2行で入ります。",
     role: "実装、WordPressテーマ開発",
     stack: ["WordPress", "PHP", "Sass", "GSAP"],
-    notes: [
-      {
-        label: "Point",
-        body: "ブロックエディタのカスタマイズで、更新作業を効率化",
-      },
-    ],
-    kpis: [],
     media: {
       address: "project-two.example.com",
       label: "Screen recording",
@@ -230,8 +209,6 @@ add_action('init', function () {
     title: "Project Title Three",
     lead: "個人開発・技術検証。業務では触れない技術への取り組みを見せる枠です。",
     stack: ["React", "Sanity", "Claude Code"],
-    notes: [],
-    kpis: [],
     media: {
       address: "localhost:3000",
       aspect: "15 / 8",

@@ -3,13 +3,13 @@
 /* ---------- 導入 ---------- */
 .intro {
   display: grid;
-  gap: 12px var(--grid-gap);
-  margin-top: clamp(22px, 9.37px + 3.238vw, 56px);
+  gap: clamp(20px, 15.54px + 1.143vw, 32px) var(--grid-gap);
+  align-items: end;
 }
 
 .statement {
   font-family: var(--font-ja-display);
-  font-size: clamp(19px, 14.91px + 1.048vw, 30px);
+  font-size: var(--fs-statement);
   line-height: 1.6;
   letter-spacing: var(--ls-ja);
 }
@@ -29,36 +29,21 @@
   }
 
   .statement {
-    grid-column: 1 / 7;
+    grid-column: 1 / 8;
   }
 
   .body {
-    grid-column: 7 / 13;
+    grid-column: 9 / 13;
   }
 }
 
 /* ---------- 4工程 ---------- */
+/* 4 工程は 2×2 で大きく見せる */
 .steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(10px, 4.8px + 1.333vw, 24px);
-  margin-top: clamp(20px, 6.63px + 3.429vw, 56px);
-}
-
-@media (min-width: 1024px) {
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  /* 工程の間の矢印（最後以外） */
-  .step:not(:last-child)::after {
-    position: absolute;
-    top: 76px;
-    right: calc(var(--grid-gap) / -2);
-    color: var(--color-text-mute);
-    content: "→";
-    transform: translateX(50%);
-  }
+  gap: clamp(32px, 16.4px + 4vw, 74px) clamp(12px, 0.86px + 2.857vw, 42px);
+  margin-top: var(--space-block);
 }
 
 .step {
@@ -69,8 +54,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(96px, 69.26px + 6.857vw, 170px);
-  padding: clamp(8px, 5.77px + 0.571vw, 14px);
+  height: clamp(110px, 62.46px + 12.19vw, 238px);
+  padding: clamp(12px, 3.09px + 2.286vw, 36px);
   background: var(--color-tint);
   border-radius: 4px;
 }
@@ -94,9 +79,9 @@
   display: flex;
   gap: 8px;
   align-items: baseline;
-  margin-top: clamp(10px, 7.77px + 0.571vw, 16px);
+  margin-top: clamp(14px, 10.29px + 0.952vw, 24px);
   font-family: var(--font-sans);
-  font-size: clamp(13px, 12.26px + 0.19vw, 15px);
+  font-size: clamp(14px, 12.51px + 0.381vw, 18px);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -121,9 +106,9 @@
 /* ---------- コード + スコア ---------- */
 .detail {
   display: grid;
-  gap: 32px var(--grid-gap);
+  gap: clamp(48px, 36.11px + 3.048vw, 80px) var(--grid-gap);
   align-items: start;
-  margin-top: clamp(32px, 23.09px + 2.286vw, 56px);
+  margin-top: var(--space-block);
 }
 
 @media (min-width: 1024px) {
@@ -136,7 +121,7 @@
   }
 
   .side {
-    grid-column: 8 / 13;
+    grid-column: 9 / 13;
   }
 }
 

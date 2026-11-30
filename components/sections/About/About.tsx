@@ -82,7 +82,7 @@ export async function About() {
         </div>
       </div>
 
-      <ul className={styles.personal}>
+      <ul className={`${styles.personal} indent-3`}>
         {about.personal.map((p, i) => (
           <li
             key={p.label}

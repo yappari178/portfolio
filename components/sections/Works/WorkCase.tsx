@@ -80,6 +80,7 @@ export function WorkCase({ work, index, reverse }: Props) {
         </h3>
         <p className={`${styles.lead} ja-phrase`}>{work.lead}</p>
 
+        {/* トップは担当と技術だけ。課題・工夫・数値は Case study で読む */}
         <dl className={styles.facts}>
           {work.role && (
             <div className={styles.fact}>
@@ -93,39 +94,7 @@ export function WorkCase({ work, index, reverse }: Props) {
               <Chips items={work.stack} />
             </dd>
           </div>
-          {work.period && (
-            <div className={styles.fact}>
-              <dt>Period</dt>
-              <dd>{work.period}</dd>
-            </div>
-          )}
-          {work.notes.map((note) => (
-            <div key={note.label} className={styles.fact}>
-              <dt>{note.label}</dt>
-              <dd>{note.body}</dd>
-            </div>
-          ))}
         </dl>
-
-        {work.kpis.length > 0 && (
-          <ul className={styles.kpis}>
-            {work.kpis.map((kpi) => (
-              <li key={kpi.label}>
-                <b className={styles.kpiValue}>
-                  {kpi.before && (
-                    <>
-                      {kpi.before}
-                      <Arrow dir="right" className={styles.kpiArrow} />
-                      <span className="visually-hidden">から</span>
-                    </>
-                  )}
-                  {kpi.after}
-                </b>
-                <span className={styles.kpiLabel}>{kpi.label}</span>
-              </li>
-            ))}
-          </ul>
-        )}
 
         <ul className={styles.links}>
           {work.links.map((link) => (

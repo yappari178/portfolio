@@ -38,7 +38,7 @@ export async function Profile() {
         </p>
       </div>
 
-      <ol className={styles.strengths} data-spec="space">
+      <ol className={`${styles.strengths} indent-3`} data-spec="space">
         {intro.strengths.map((s, i) => (
           <li
             key={s.title}
@@ -60,7 +60,11 @@ export async function Profile() {
         ))}
       </ol>
 
-      <dl className={styles.facts} data-spec="space" data-reveal="up">
+      <dl
+        className={`${styles.facts} indent-3`}
+        data-spec="space"
+        data-reveal="up"
+      >
         {intro.facts.map((f) => (
           <div key={f.label} className={styles.fact}>
             <dt className={styles.factLabel}>{f.label}</dt>

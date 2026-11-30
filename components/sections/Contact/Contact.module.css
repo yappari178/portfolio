@@ -1,8 +1,8 @@
 /* desktop.html の .contact / .cbtns / .cbtn、mobile.html の .contact / .cb */
 
 .contact {
-  padding-top: clamp(90px, 64px + 6.667vw, 160px);
-  padding-bottom: clamp(60px, 37.71px + 5.714vw, 120px);
+  padding-top: var(--space-section);
+  padding-bottom: calc(var(--space-section) / 2);
   /* 背景はページ全体のトーン（暗い色）に任せる */
 }
 
@@ -21,16 +21,17 @@
 }
 
 .heading {
-  margin-top: clamp(24px, 19.54px + 1.143vw, 36px);
+  margin-top: var(--space-head);
   font-family: var(--font-display);
-  font-size: clamp(46px, 24.46px + 5.524vw, 104px);
+  font-size: clamp(56px, 22.57px + 8.571vw, 146px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: var(--ls-display, -0.045em);
 }
 
 .message {
-  margin-top: clamp(18px, 13.54px + 1.143vw, 30px);
+  max-width: var(--measure);
+  margin-top: clamp(24px, 15.09px + 2.286vw, 48px);
   font-family: var(--font-ja);
   font-size: clamp(13px, 11.89px + 0.286vw, 16px);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
@@ -42,7 +43,7 @@
 .cards {
   display: grid;
   gap: 14px var(--grid-gap);
-  margin-top: clamp(26px, 11.89px + 3.619vw, 64px);
+  margin-top: var(--space-block);
 }
 
 /*

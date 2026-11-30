@@ -177,8 +177,19 @@ p {
 
 /* セクションの共通の上下余白。見出しの罫線の上は狭く、下（次のセクションまで）は広く */
 .section {
-  padding-top: clamp(30px, 26.29px + 0.952vw, 40px);
-  padding-bottom: var(--space-section);
+  padding-block: calc(var(--space-section) / 2);
+}
+
+/*
+ * 左右非対称のレイアウト：PC では左の 3 列を空けて、中身を 4 列目から始める
+ * （Profile のステートメントなど、グリッドで 4 / 13 に置いたものと左端がそろう）。
+ * 1列ぶん＝（コンテナの幅 ＋ ガター）÷ 12
+ */
+@media (min-width: 1024px) {
+  .indent-3 {
+    margin-left: calc((100% + var(--grid-gap)) / 12 * 3);
+  }
+
 }
 
 /* キーボード操作で最初に Tab を押したときだけ現れる */

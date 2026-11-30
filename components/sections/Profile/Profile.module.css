@@ -1,12 +1,13 @@
 /* desktop.html の .intro / .strengths / .facts5、mobile.html の .intro / .st / .f2 */
 
 .profile {
-  padding-block: var(--space-section);
+  padding-top: var(--space-section);
+  padding-bottom: calc(var(--space-section) / 2);
 }
 
 /* ---------- 自己紹介 ---------- */
 .lead {
-  row-gap: 20px;
+  row-gap: clamp(24px, 18.06px + 1.524vw, 40px);
 }
 
 .label {
@@ -25,7 +26,7 @@
 .strengths {
   display: grid;
   gap: clamp(30px, 22.57px + 1.905vw, 50px) var(--grid-gap);
-  margin-top: clamp(30px, 7.71px + 5.714vw, 90px);
+  margin-top: var(--space-block);
 }
 
 .num {
@@ -48,7 +49,7 @@
 .strengthBody {
   margin-top: clamp(6px, 3.77px + 0.571vw, 12px);
   font-family: var(--font-ja);
-  font-size: clamp(12.5px, 11.94px + 0.143vw, 14px);
+  font-size: clamp(13px, 12.26px + 0.19vw, 15px);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
@@ -59,8 +60,8 @@
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 19.54px + 1.143vw, 36px) var(--grid-gap);
-  margin-top: clamp(48px, 23.43px + 6.286vw, 112px);
+  gap: clamp(28px, 22.06px + 1.524vw, 44px) var(--grid-gap);
+  margin-top: var(--space-block);
 }
 
 /* 5つ目（Available）は横いっぱい */
@@ -98,11 +99,11 @@
 @media (min-width: 768px) {
   .label {
     grid-column: 1 / 3;
-    padding-top: 14px;
+    padding-top: 0.9em;
   }
 
   .statement {
-    grid-column: 3 / 12;
+    grid-column: 3 / 13;
   }
 
   .strengths {
@@ -110,8 +111,16 @@
   }
 }
 
-/* ---------- PC ---------- */
+/* ---------- PC：ラベルは左、中身は 4 列目から（左に空間を残す） ---------- */
 @media (min-width: 1024px) {
+  .label {
+    grid-column: 1 / 4;
+  }
+
+  .statement {
+    grid-column: 4 / 13;
+  }
+
   .facts {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }

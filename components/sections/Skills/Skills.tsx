@@ -18,7 +18,11 @@ export async function Skills() {
     >
       <SectionHead id="skills" />
 
-      <ul className={styles.legend} aria-label="レベルの見方" data-reveal="up">
+      <ul
+        className={`${styles.legend} indent-3`}
+        aria-label="レベルの見方"
+        data-reveal="up"
+      >
         {order.map((lv) => (
           <li key={lv} className={styles.legendItem}>
             <span className={styles.dot} data-level={lv} aria-hidden="true" />
@@ -27,7 +31,7 @@ export async function Skills() {
         ))}
       </ul>
 
-      <div className={styles.categories}>
+      <div className={`${styles.categories} indent-3`}>
         {categories.map((cat, i) => (
           <div
             key={cat.title}
