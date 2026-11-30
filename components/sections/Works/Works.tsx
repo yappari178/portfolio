@@ -1,4 +1,5 @@
 import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
+import { opticalIndent } from "@/lib/optical";
 import { getOtherWorks, getWorks } from "@/lib/content";
 import { OtherWorks } from "./OtherWorks";
 import { WorkCase } from "./WorkCase";
@@ -19,7 +20,13 @@ export async function Works() {
         // スマホは「Works」だけ（ワイヤーフレーム mobile.html）
         title={
           <>
-            <span className={styles.selected}>Selected </span>Works
+            <span
+              className={styles.selected}
+              style={{ marginLeft: opticalIndent("S") }}
+            >
+              Selected{" "}
+            </span>
+            Works
           </>
         }
         count={works.length}

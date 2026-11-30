@@ -47,14 +47,17 @@
   font-size: var(--fs-strength);
   font-weight: 500;
   line-height: 1.5;
+  letter-spacing: var(--ls-ja);
 }
 
 .strengthBody {
   margin-top: clamp(6px, 3.77px + 0.571vw, 12px);
   font-family: var(--font-ja);
   font-size: clamp(12.5px, 11.94px + 0.143vw, 14px);
+  font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
+  letter-spacing: var(--ls-ja);
 }
 
 /* ---------- 基本情報 ---------- */
@@ -88,6 +91,7 @@
   font-family: var(--font-en);
   font-size: clamp(9px, 8.44px + 0.143vw, 10.5px);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-text-mute);
   text-transform: uppercase;

@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Image from "next/image";
 import { Chips } from "@/components/ui/Chips/Chips";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
@@ -91,11 +92,11 @@ export async function ThisSite() {
 
           <a
             href={profile.links.source}
-            className={styles.source}
+            className={`${styles.source} line-link`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            View source on GitHub <span aria-hidden="true">↗</span>
+            View source on GitHub <Arrow dir="up-right" />
             <span className="visually-hidden">（新しいタブで開きます）</span>
           </a>
         </div>

@@ -1,0 +1,45 @@
+/*
+ * 文字の一部として並べる矢印。
+ * 高さ 0.72em ＝ Inter の大文字の高さ（0.727em）。inline の SVG は下端がベースラインに乗るので、
+ * ベースラインから大文字の上端までにぴったり収まる
+ */
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  overflow: visible;
+  vertical-align: baseline;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(
+    --arrow-stroke,
+    1.25
+  ); /* 12 の枠で 1.25 ≒ 文字サイズの 7.5%（Inter 400 の縦線） */
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  transition: transform var(--dur-move) var(--ease-out);
+}
+
+/* リンク・ボタンにホバーしたら、矢印の向きに少しだけ動く（行き先を示す） */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(:is(a, button):hover) .arrow[data-dir="right"] {
+    transform: translateX(0.18em);
+  }
+
+  :global(:is(a, button):hover) .arrow[data-dir="left"] {
+    transform: translateX(-0.18em);
+  }
+
+  :global(:is(a, button):hover) .arrow[data-dir="up"] {
+    transform: translateY(-0.15em);
+  }
+
+  :global(:is(a, button):hover) .arrow[data-dir="down"] {
+    transform: translateY(0.15em);
+  }
+
+  :global(:is(a, button):hover) .arrow[data-dir="up-right"] {
+    transform: translate(0.12em, -0.12em);
+  }
+}

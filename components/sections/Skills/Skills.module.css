@@ -9,6 +9,7 @@
   font-size: clamp(10px, 9.26px + 0.19vw, 12px);
   line-height: 1;
   color: var(--color-text-mute);
+  letter-spacing: var(--ls-ja);
 }
 
 .legendItem {
@@ -53,6 +54,7 @@
   font-family: var(--font-en);
   font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-text-mute);
   text-transform: uppercase;

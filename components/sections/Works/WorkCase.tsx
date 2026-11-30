@@ -1,4 +1,6 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Link from "next/link";
+import { opticalIndent } from "@/lib/optical";
 import { Chips } from "@/components/ui/Chips/Chips";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { Placeholder } from "@/components/ui/Placeholder/Placeholder";
@@ -67,6 +69,7 @@ export function WorkCase({ work, index, reverse }: Props) {
           id={titleId}
           className={styles.title}
           data-spec={index === 1 ? "font" : undefined}
+          style={{ textIndent: opticalIndent(work.title) }}
         >
           {work.title}
         </h3>
@@ -107,7 +110,7 @@ export function WorkCase({ work, index, reverse }: Props) {
                   {kpi.before && (
                     <>
                       {kpi.before}
-                      <i aria-hidden="true"> → </i>
+                      <Arrow dir="right" className={styles.kpiArrow} />
                       <span className="visually-hidden">から</span>
                     </>
                   )}
@@ -124,11 +127,11 @@ export function WorkCase({ work, index, reverse }: Props) {
             <li key={link.label}>
               <a
                 href={link.href}
-                className={styles.link}
+                className={`${styles.link} line-link`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {link.label} <span aria-hidden="true">↗</span>
+                {link.label} <Arrow dir="up-right" />
                 <span className="visually-hidden">
                   （新しいタブで開きます）
                 </span>
@@ -140,10 +143,10 @@ export function WorkCase({ work, index, reverse }: Props) {
               {/* トップページからはパネルで開く（app/(home)/@modal）。スクロール位置は保つ */}
               <Link
                 href={`/works/${work.slug}`}
-                className={styles.link}
+                className={`${styles.link} line-link`}
                 scroll={false}
               >
-                Case study <span aria-hidden="true">→</span>
+                Case study <Arrow dir="right" />
                 <span className="visually-hidden">（{work.title}）</span>
               </Link>
             </li>

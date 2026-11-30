@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { signatureData } from "@/components/Signature/signature-data";
 import { getProfile } from "@/lib/content";
 import styles from "./Footer.module.css";
@@ -33,12 +34,17 @@ export async function Footer() {
           </svg>
 
           <p className={`${styles.meta} ${styles.links}`}>
-            <a href={links.source} target="_blank" rel="noopener noreferrer">
-              Source on GitHub <span aria-hidden="true">↗</span>
+            <a
+              href={links.source}
+              className="hover-line"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source on GitHub <Arrow dir="up-right" />
               <span className="visually-hidden">（新しいタブで開きます）</span>
             </a>
-            <a href="#main">
-              Back to top <span aria-hidden="true">↑</span>
+            <a href="#main" className="hover-line">
+              Back to top <Arrow dir="up" />
             </a>
           </p>
         </div>

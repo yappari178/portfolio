@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Props = {
@@ -58,7 +59,7 @@ export function EmailCard({
       >
         {children}
         <span className={arrowClassName} aria-hidden="true">
-          {copied ? "Copied" : "↗"}
+          {copied ? "Copied" : <Arrow dir="up-right" />}
         </span>
       </a>
       {/* 読み上げ用のお知らせ */}

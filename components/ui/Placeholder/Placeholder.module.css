@@ -37,6 +37,7 @@
   font-family: var(--font-en);
   font-size: 10px;
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-text-mute);
   text-transform: uppercase;

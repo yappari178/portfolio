@@ -53,6 +53,7 @@
   font-size: clamp(11.5px, 10.94px + 0.143vw, 13px);
   line-height: 1;
   color: var(--color-text-sub);
+  letter-spacing: var(--ls-ja);
   background: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
@@ -80,6 +81,7 @@
 }
 
 .cornerLeft {
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
 }
@@ -95,6 +97,7 @@
   gap: 10px;
   align-items: center;
   font-family: var(--font-en);
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
 }

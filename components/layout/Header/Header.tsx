@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Link from "next/link";
 import { getProfile, getSections } from "@/lib/content";
 import { GridSwitch } from "./GridSwitch";
@@ -23,7 +24,7 @@ export async function Header() {
             <ul className={styles.links}>
               {sections.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className={styles.link}>
+                  <a href={`#${s.id}`} className={`${styles.link} hover-line`}>
                     {s.label}
                   </a>
                 </li>
@@ -37,19 +38,17 @@ export async function Header() {
 
           <a
             href={profile.links.github}
-            className={styles.github}
+            className={`${styles.github} hover-line`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub <Arrow dir="up-right" />
             <span className="visually-hidden">（新しいタブで開きます）</span>
           </a>
 
           <a href={profile.links.resume} className={styles.resume} download>
             Résumé<span className={styles.pdf}> (PDF)</span>{" "}
-            <span className={styles.arrow} aria-hidden="true">
-              ↓
-            </span>
+            <Arrow dir="down" className={styles.arrow} />
           </a>
 
           <div className={styles.menu}>

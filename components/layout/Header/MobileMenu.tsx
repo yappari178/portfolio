@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Section } from "@/content/navigation";
@@ -92,7 +93,7 @@ export function MobileMenu({ name, sections, links }: Props) {
 
         <div className={`container ${styles.bottom}`}>
           <a href={links.resume} className={styles.resume} download>
-            Résumé (PDF) <span aria-hidden="true">↓</span>
+            Résumé (PDF) <Arrow dir="down" />
           </a>
           <a
             href={links.github}
@@ -100,7 +101,7 @@ export function MobileMenu({ name, sections, links }: Props) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub <Arrow dir="up-right" />
             <span className="visually-hidden">（新しいタブで開きます）</span>
           </a>
         </div>

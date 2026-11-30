@@ -1,4 +1,6 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { Fragment } from "react";
+import { opticalIndent } from "@/lib/optical";
 import { getProfile, getSection } from "@/lib/content";
 import { EmailCard } from "./EmailCard";
 import styles from "./Contact.module.css";
@@ -22,7 +24,13 @@ export async function Contact() {
           </p>
         </div>
 
-        <h2 id="contact-title" className={styles.heading} data-spec="font">
+        <h2
+          id="contact-title"
+          className={styles.heading}
+          data-spec="font"
+          // 1行目の T の余白ぶん左に寄せる（text-indent なので1行目だけ）
+          style={{ textIndent: opticalIndent(contact.heading[0]) }}
+        >
           {contact.heading.map((line, i) => (
             <Fragment key={i}>
               {i > 0 && <br className="br-pc" />}
@@ -49,7 +57,7 @@ export async function Contact() {
               <span className={styles.cardLabel}>Résumé</span>
               <span className={styles.cardName}>職務経歴書（PDF）</span>
               <span className={styles.arrow} aria-hidden="true">
-                ↓
+                <Arrow dir="down" />
               </span>
             </a>
           </li>
@@ -68,7 +76,7 @@ export async function Contact() {
                 </span>
               </span>
               <span className={styles.arrow} aria-hidden="true">
-                ↗
+                <Arrow dir="up-right" />
               </span>
             </a>
           </li>

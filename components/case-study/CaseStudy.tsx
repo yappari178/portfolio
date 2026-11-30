@@ -1,4 +1,6 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Image from "next/image";
+import { opticalIndent } from "@/lib/optical";
 import Link from "next/link";
 import { LazyVideo } from "@/components/sections/Works/LazyVideo";
 import { WorkMedia } from "@/components/sections/Works/WorkMedia";
@@ -44,23 +46,23 @@ export function CaseStudy({ data, variant }: Props) {
 
         <nav className={styles.nav} aria-label="作品の移動">
           {prev ? (
-            <CaseLink panel={panel} slug={prev.slug}>
-              <span aria-hidden="true">← </span>Prev
+            <CaseLink panel={panel} slug={prev.slug} className="hover-line">
+              <Arrow dir="left" /> Prev
               <span className="visually-hidden">（{prev.title}）</span>
             </CaseLink>
           ) : (
             <span className={styles.disabled} aria-hidden="true">
-              ← Prev
+              <Arrow dir="left" /> Prev
             </span>
           )}
           {next ? (
-            <CaseLink panel={panel} slug={next.slug}>
-              Next<span aria-hidden="true"> →</span>
+            <CaseLink panel={panel} slug={next.slug} className="hover-line">
+              Next <Arrow dir="right" />
               <span className="visually-hidden">（{next.title}）</span>
             </CaseLink>
           ) : (
             <span className={styles.disabled} aria-hidden="true">
-              Next →
+              Next <Arrow dir="right" />
             </span>
           )}
           {panel ? (
@@ -84,6 +86,7 @@ export function CaseStudy({ data, variant }: Props) {
           className={styles.title}
           tabIndex={-1}
           data-case-title
+          style={{ textIndent: opticalIndent(work.title) }}
         >
           {work.title}
         </h1>
@@ -175,10 +178,15 @@ export function CaseStudy({ data, variant }: Props) {
               <span className="label">
                 {next ? "Next case" : "Previous case"}
               </span>
-              <b className={styles.nextTitle}>{after.title}</b>
+              <b
+                className={styles.nextTitle}
+                style={{ textIndent: opticalIndent(after.title) }}
+              >
+                {after.title}
+              </b>
             </span>
             <span className={styles.nextArrow} aria-hidden="true">
-              {next ? "→" : "←"}
+              <Arrow dir={next ? "right" : "left"} />
             </span>
           </CaseLink>
         )}
@@ -265,7 +273,7 @@ function KpiItem({ kpi }: { kpi: Kpi }) {
         {kpi.before && (
           <>
             {kpi.before}
-            <i aria-hidden="true">→</i>
+            <Arrow dir="right" className={styles.kpiArrow} />
             <span className="visually-hidden">から</span>
           </>
         )}

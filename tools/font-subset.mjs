@@ -108,6 +108,8 @@ run([
   "subset",
   tmp,
   `--text-file=${CHARS_FILE}`,
+  // 約物（、。「」など）を詰める palt を残す（既定では削られる）
+  "--layout-features+=palt",
   "--no-hinting",
   "--desubroutinize",
   "--flavor=woff2",

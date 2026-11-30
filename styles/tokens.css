@@ -27,9 +27,10 @@
 
   /* ---------- Font family（next/font の変数を受ける） ---------- */
   --font-en: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  /* 和文。文中の英数字は Inter で出し、ほかの英字の箇所と字形を揃える */
   --font-ja:
-    var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    sans-serif;
+    var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", sans-serif;
   --font-sans:
     var(--font-inter), var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
   --font-mono:
@@ -48,7 +49,7 @@
   /* ---------- Letter spacing / Line height ---------- */
   --ls-heading: -0.035em;
   --ls-label: 0.14em;
-  --ls-ja: 0.02em;
+  --ls-ja: 0.04em; /* 和文。palt で約物を詰めたぶん、わずかに字間を足す */
   --lh-body: 1.9;
   --lh-statement: 1.7;
 
@@ -75,6 +76,10 @@
   --radius-chip: 4px;
   --focus-ring: 2px solid var(--color-text);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* 動きの長さ。色の変化は短く、線や位置の動きは少し長く（サイト全体でこの2つだけ使う） */
+  --dur-color: 0.2s;
+  --dur-move: 0.5s;
 }
 
 @media (max-width: 767px) {

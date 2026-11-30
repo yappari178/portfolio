@@ -34,8 +34,10 @@
   margin-top: clamp(18px, 13.54px + 1.143vw, 30px);
   font-family: var(--font-ja);
   font-size: clamp(13px, 11.89px + 0.286vw, 16px);
+  font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: #bdbdba;
+  letter-spacing: var(--ls-ja);
 }
 
 .cards {
@@ -60,8 +62,8 @@
     clamp(18px, 14.29px + 0.952vw, 28px);
   border: 1px solid var(--color-inverse-line);
   transition:
-    border-color 0.2s,
-    background-color 0.2s;
+    border-color var(--dur-color),
+    background-color var(--dur-color);
 }
 
 .card:hover {
@@ -83,6 +85,7 @@
   font-family: var(--font-en);
   font-size: clamp(9px, 8.26px + 0.19vw, 11px);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-inverse-mute);
   text-transform: uppercase;

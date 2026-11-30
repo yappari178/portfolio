@@ -151,8 +151,8 @@ html:not([data-js]) .seg {
   color: #bbb;
   border-radius: var(--radius-pill);
   transition:
-    color 0.2s,
-    background-color 0.2s;
+    color var(--dur-color),
+    background-color var(--dur-color);
 }
 
 .segButton:hover {
@@ -190,8 +190,10 @@ html:not([data-js]) .seg {
   margin-top: clamp(10px, 7.77px + 0.571vw, 16px);
   font-family: var(--font-ja);
   font-size: clamp(12.5px, 11.94px + 0.143vw, 14px);
+  font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
+  letter-spacing: var(--ls-ja);
 }
 
 .facts {
@@ -214,6 +216,7 @@ html:not([data-js]) .seg {
   font-family: var(--font-en);
   font-size: clamp(10px, 9.63px + 0.095vw, 11px);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1.9;
   color: var(--color-text-mute);
   text-transform: uppercase;
@@ -240,10 +243,12 @@ html:not([data-js]) .seg {
   letter-spacing: -0.03em;
 }
 
-.kpiValue i {
-  font-style: normal;
-  font-weight: 400;
+/* 「00 → 00」の矢印。数字より細く・薄くして、数字を主役にする */
+.kpiArrow {
+  margin: 0 0.14em;
   color: #bbb;
+
+  --arrow-stroke: 0.9;
 }
 
 .kpiLabel {
@@ -253,6 +258,7 @@ html:not([data-js]) .seg {
   font-size: clamp(11px, 10.63px + 0.095vw, 12px);
   line-height: 1.4;
   color: var(--color-text-mute);
+  letter-spacing: var(--ls-ja);
 }
 
 .links {
@@ -269,18 +275,6 @@ html:not([data-js]) .seg {
   font-size: clamp(12px, 11.63px + 0.095vw, 13px);
   font-weight: 500;
   line-height: 1;
-  border-bottom: 1px solid var(--color-text);
-  transition: opacity 0.2s;
-}
-
-a.link:hover {
-  opacity: 0.6;
-}
-
-.link[aria-disabled="true"] {
-  color: var(--color-text-mute);
-  cursor: default;
-  border-color: var(--color-line);
 }
 
 /* ---------- その他の実績リスト ---------- */
@@ -315,7 +309,7 @@ a.link:hover {
   align-items: center;
   padding: 18px 0;
   border-bottom: 1px solid var(--color-line);
-  transition: background-color 0.2s;
+  transition: background-color var(--dur-color);
 }
 
 .row:first-child {
@@ -349,6 +343,7 @@ a.link:hover {
   font-size: clamp(12px, 11.63px + 0.095vw, 13px);
   line-height: 1.5;
   color: var(--color-text-mute);
+  letter-spacing: var(--ls-ja);
 }
 
 .rowEnd {
@@ -422,8 +417,8 @@ a.link:hover {
   box-shadow: 0 20px 40px rgb(0 0 0 / 8%);
   opacity: 0;
   transition:
-    opacity 0.2s,
-    visibility 0.2s;
+    opacity var(--dur-color),
+    visibility var(--dur-color);
 }
 
 .thumb[data-visible] {
@@ -433,4 +428,11 @@ a.link:hover {
 
 .thumb img {
   object-fit: cover;
+}
+
+/* 行にホバーしたら右端の矢印も動かす（矢印はリンクの外にあるので個別に指定） */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .row:hover .rowArrow svg {
+    transform: translate(0.12em, -0.12em);
+  }
 }

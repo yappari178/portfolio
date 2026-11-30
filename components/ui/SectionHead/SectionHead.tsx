@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { opticalIndent } from "@/lib/optical";
 import { getSection } from "@/lib/content";
 import type { Section } from "@/content/navigation";
 import styles from "./SectionHead.module.css";
@@ -22,7 +23,17 @@ export function SectionHead({ id, title, count }: Props) {
 
   return (
     <div className={styles.head} data-spec="border">
-      <h2 id={`${id}-title`} className={styles.title} data-spec="font">
+      <h2
+        id={`${id}-title`}
+        className={styles.title}
+        data-spec="font"
+        // 1文字目の余白ぶん左に寄せ、上の罫線の左端と揃える（lib/optical.ts）
+        style={{
+          textIndent: opticalIndent(
+            typeof title === "string" ? title : title ? "" : section.label,
+          ),
+        }}
+      >
         {title ?? section.label}
         {count !== undefined && (
           <sup className={styles.count}>({pad(count)})</sup>

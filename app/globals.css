@@ -28,8 +28,14 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   font-optical-sizing: auto; /* Inter の opsz 軸：大きい文字は Display 字形になる */
+  /* 和文の約物（、。「」など）を詰める。Inter には palt が無いので英字には影響しない */
+  font-feature-settings: "palt";
   line-height: var(--lh-body);
   color: var(--color-text);
+  /* 和文は文節で改行し、行末の1文字だけの行を避ける */
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -149,6 +155,7 @@ p {
   font-family: var(--font-en);
   font-size: var(--fs-label);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-text-mute);
   text-transform: uppercase;
@@ -213,4 +220,70 @@ main:focus {
 /* モーダル（スマホメニュー・Case study パネル）が開いている間は背面のページをスクロールさせない */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* ---------- リンクの下線（サイト全体で2種類だけ） ---------- */
+
+/*
+ * line-link：いつも下線があるリンク（作品の Live site など）。
+ * ホバーで線が右へ抜け、左から引き直される。線は 1px、文字との間は padding-bottom で決める
+ */
+.line-link {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% 1px
+    no-repeat;
+}
+
+/*
+ * hover-line：普段は下線がないリンク（ヘッダーのナビなど）。ホバーで左から線が伸びる。
+ * インライン要素の padding-bottom は行の高さを変えずに線の位置だけ下げる（下の margin は無視される）
+ */
+.hover-line {
+  /* 線のための余白。flex の子になったときに高さが増えて文字がずれないよう、同じ量だけ打ち消す */
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px
+    no-repeat;
+  transition: background-size var(--dur-move) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .line-link:hover {
+    animation: line-redraw 0.8s var(--ease-in-out);
+  }
+
+  .hover-line:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes line-redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+
+  45% {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+
+  55% {
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-link:hover {
+    animation: none;
+  }
+
+  .hover-line {
+    transition: none;
+  }
 }

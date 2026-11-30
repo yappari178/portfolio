@@ -84,6 +84,7 @@
   font-family: var(--font-en);
   font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);
   font-weight: 500;
+  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
   color: var(--color-text-mute);
   text-transform: uppercase;
@@ -94,8 +95,10 @@
   margin-top: clamp(10px, 9.26px + 0.19vw, 12px);
   font-family: var(--font-ja);
   font-size: clamp(13px, 12.44px + 0.143vw, 14.5px);
+  font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: #333;
+  letter-spacing: var(--ls-ja);
 }
 
 /* ---------- 人柄 ---------- */
@@ -114,8 +117,10 @@
   margin-top: 14px;
   font-family: var(--font-ja);
   font-size: clamp(13px, 12.63px + 0.095vw, 14px);
+  font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
+  letter-spacing: var(--ls-ja);
 }
 
 @media (min-width: 768px) {

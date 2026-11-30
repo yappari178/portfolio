@@ -41,7 +41,9 @@
 }
 
 .links a {
-  transition: color 0.2s;
+  transition:
+    color var(--dur-color),
+    background-size var(--dur-move) var(--ease-out);
 }
 
 .links a:hover {

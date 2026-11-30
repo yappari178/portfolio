@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/ui/Arrow/Arrow";
 import { Chips } from "@/components/ui/Chips/Chips";
 import type { OtherWork } from "@/content/works";
 import { HoverThumb } from "./HoverThumb";
@@ -50,7 +51,7 @@ export function OtherWorks({ items }: { items: OtherWork[] }) {
               <span className={styles.rowEnd}>
                 {w.url ? (
                   <span className={styles.rowArrow} aria-hidden="true">
-                    ↗
+                    <Arrow dir="up-right" />
                   </span>
                 ) : (
                   <span className={styles.nda}>
