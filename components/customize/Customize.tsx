@@ -71,7 +71,9 @@ export function Customize({
   const isDefault =
     settings.palette === DEFAULTS.palette &&
     settings.motion === DEFAULTS.motion &&
-    (!showFonts || settings.font === DEFAULTS.font);
+    (!showFonts ||
+      (settings.font === DEFAULTS.font &&
+        settings.vertical === DEFAULTS.vertical));
 
   return (
     <div ref={rootRef} className={`${styles.root} intro-fade`}>
@@ -156,6 +158,14 @@ export function Customize({
                   </label>
                 ))}
               </div>
+              <label className={styles.check}>
+                <input
+                  type="checkbox"
+                  checked={settings.vertical}
+                  onChange={(e) => update({ vertical: e.target.checked })}
+                />
+                自己紹介の文章を縦書きにする（PC）
+              </label>
             </fieldset>
           )}
 

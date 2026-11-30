@@ -11,12 +11,27 @@ export const FAMILIES = {
   "Schibsted Grotesk": "Schibsted+Grotesk:wght@400;500;600;700",
   "Instrument Sans": "Instrument+Sans:wght@400;500;600;700",
   "Zen Kaku Gothic New": "Zen+Kaku+Gothic+New:wght@400;500;700",
+  Cardo: "Cardo:wght@400;700",
+  "Cormorant Garamond": "Cormorant+Garamond:wght@400;500",
+  "EB Garamond": "EB+Garamond:wght@400;500",
+  "Shippori Mincho": "Shippori+Mincho:wght@400;500",
+  "Kaisei Opti": "Kaisei+Opti:wght@400;500",
+  "Zen Old Mincho": "Zen+Old+Mincho:wght@400;500",
+  "Hina Mincho": "Hina+Mincho",
 } as const;
 
 export type Family = keyof typeof FAMILIES;
 
-/** セリフ体（見出しに使うときは字間を少し戻す）。いまの候補には無い */
-export const SERIF: Family[] = [];
+/** セリフ体・明朝体（見出しに使うときは字間を少し戻す） */
+export const SERIF: Family[] = [
+  "Cardo",
+  "Cormorant Garamond",
+  "EB Garamond",
+  "Shippori Mincho",
+  "Kaisei Opti",
+  "Zen Old Mincho",
+  "Hina Mincho",
+];
 
 /** null の項目は標準の書体のまま */
 export type FontChoice = {
@@ -32,6 +47,8 @@ export type FontChoice = {
   mono: Family | null;
   /** 大きな見出しの太さ（null は標準の 400） */
   displayWeight?: number | null;
+  /** 和文の小見出し（強みの見出しなど）の太さ（null は標準の 500） */
+  jaHeadingWeight?: number | null;
 };
 
 export const STANDARD: FontChoice = {
@@ -89,4 +106,33 @@ export const FONT_PRESETS: {
     note: "Instrument Sans 600 / Zen Kaku Gothic New",
     choice: { ...ZEN, display: "Instrument Sans", displayWeight: 600 },
   },
+  // ---- shhh.jp の考え方：大きい文字だけ明朝・セリフ、小さい本文はゴシック、太さはすべて 400 ----
+  ...(
+    [
+      ["cardo-shippori", "Cardo × しっぽり明朝", "Cardo", "Shippori Mincho"],
+      [
+        "cormorant-kaisei",
+        "Cormorant × 解星オプティ",
+        "Cormorant Garamond",
+        "Kaisei Opti",
+      ],
+      [
+        "eb-zenold",
+        "EB Garamond × Zen Old Mincho",
+        "EB Garamond",
+        "Zen Old Mincho",
+      ],
+      ["cardo-hina", "Cardo × ひな明朝", "Cardo", "Hina Mincho"],
+    ] as const
+  ).map(([id, name, display, jaDisplay]) => ({
+    id,
+    name,
+    note: `${display} / ${jaDisplay}（本文は Zen Kaku Gothic New）`,
+    choice: {
+      ...ZEN,
+      display,
+      jaDisplay,
+      jaHeadingWeight: 400,
+    } as FontChoice,
+  })),
 ];

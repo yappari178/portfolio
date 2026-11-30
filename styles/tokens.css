@@ -45,6 +45,7 @@
   --font-display: var(--font-en);
   --font-ja-display: var(--font-ja);
   --fw-display: 400; /* 大きな見出しの太さ */
+  --fw-ja-heading: 500; /* 和文の小見出し（強みの見出しなど）の太さ */
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 

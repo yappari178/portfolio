@@ -49,12 +49,15 @@ export type Settings = {
   palette: PaletteId;
   motion: MotionLevel;
   font: string;
+  /** 自己紹介の文章を縦書きにする（確認用、PC のみ） */
+  vertical: boolean;
 };
 
 export const DEFAULTS: Settings = {
   palette: "ink",
   motion: "relaxed",
   font: "standard",
+  vertical: false,
 };
 
 export function loadSettings(): Settings {
@@ -70,6 +73,7 @@ export function loadSettings(): Settings {
       font: FONT_PRESETS.some((f) => f.id === saved.font)
         ? saved.font
         : DEFAULTS.font,
+      vertical: saved.vertical === true,
     };
   } catch {
     return DEFAULTS;
@@ -140,6 +144,10 @@ function applyFont(choice: FontChoice) {
   );
   // 見出しの太さ。太くしたときは字間を少しだけ詰める（セリフ体のときは逆に少し戻す）
   set(
+    "--fw-ja-heading",
+    choice.jaHeadingWeight ? String(choice.jaHeadingWeight) : null,
+  );
+  set(
     "--fw-display",
     choice.displayWeight ? String(choice.displayWeight) : null,
   );
@@ -172,6 +180,9 @@ export function applySettings(s: Settings, showFonts = true) {
   if (prevMotion !== root.dataset.motion) {
     window.dispatchEvent(new Event(MOTION_EVENT));
   }
+
+  if (showFonts && s.vertical) root.dataset.vertical = "";
+  else delete root.dataset.vertical;
 
   const preset =
     (showFonts && FONT_PRESETS.find((f) => f.id === s.font)) || FONT_PRESETS[0];
