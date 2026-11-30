@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   env: {
     LAST_UPDATED: lastUpdated,
+    /** ビルドした日時（実務年数の計算の初期値に使う。components/ui/CareerLength） */
+    BUILD_DATE: new Date().toISOString(),
   },
 };
 

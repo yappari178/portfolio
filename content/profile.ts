@@ -8,6 +8,8 @@ export const profile = {
   role: "Frontend Engineer",
   roleNote: "with a background in design",
   location: "Tokyo, JP",
+  /** 実務を始めた年月（"YYYY-MM"）。基本情報の Experience の年数はここから計算する */
+  careerSince: "2012-03",
 
   links: {
     // 仮の値。本人の GitHub、このサイトのリポジトリ、職務経歴書 PDF（public/ に置く想定）に差し替える
@@ -49,7 +51,8 @@ export const profile = {
     /** 基本情報の一列。lines は改行して並べる、note は小さい補足 */
     facts: [
       { label: "Role", lines: ["Frontend Engineer"] },
-      { label: "Experience", lines: ["実務 00年"], note: "Web制作会社" },
+      // {career} は careerSince から今日までの年月（例「14年8ヶ月」）に置き換わる
+      { label: "Experience", lines: ["実務 {career}"], note: "Web制作会社" },
       { label: "Main stack", lines: ["HTML / CSS / JS", "WordPress"] },
       { label: "Location", lines: ["東京（リモート可）"] },
       { label: "Available", lines: ["2027.04〜"], note: "応相談" },

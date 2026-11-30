@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import { getProfile } from "@/lib/content";
+import { CareerLength } from "@/components/ui/CareerLength/CareerLength";
 import styles from "./Profile.module.css";
 import { revealDelay } from "@/lib/reveal";
 
 /** 自己紹介 → 強み 3つ → 基本情報の一列 */
 export async function Profile() {
-  const { intro } = await getProfile();
+  const { intro, careerSince } = await getProfile();
 
   return (
     <section
@@ -72,7 +73,15 @@ export async function Profile() {
               {f.lines.map((line, i) => (
                 <Fragment key={i}>
                   {i > 0 && <br />}
-                  {line}
+                  {line.includes("{career}") ? (
+                    <>
+                      {line.split("{career}")[0]}
+                      <CareerLength since={careerSince} />
+                      {line.split("{career}")[1]}
+                    </>
+                  ) : (
+                    line
+                  )}
                 </Fragment>
               ))}
               {"note" in f && (
