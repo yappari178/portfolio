@@ -41,6 +41,8 @@
 }
 
 .links a {
+  /* hover-line の打ち消し（margin-bottom: -4px）をやめ、縦に並ぶスマホでもタップしやすい間隔を保つ */
+  margin-bottom: 0;
   transition:
     color var(--dur-color),
     background-size var(--dur-move) var(--ease-out);
