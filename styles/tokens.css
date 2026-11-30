@@ -44,6 +44,7 @@
   /* 大きな見出し用。いまは本文と同じ書体（書体を見比べるときに見出しだけ変えられるよう分けてある） */
   --font-display: var(--font-en);
   --font-ja-display: var(--font-ja);
+  --fw-display: 400; /* 大きな見出しの太さ */
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 

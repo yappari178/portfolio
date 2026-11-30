@@ -88,7 +88,7 @@
   margin-top: clamp(12px, 9.77px + 0.571vw, 18px);
   font-family: var(--font-display);
   font-size: clamp(28px, 21.31px + 1.714vw, 46px);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   line-height: 1.05;
   letter-spacing: var(--ls-display, -0.04em);
 }
@@ -298,7 +298,7 @@
   margin-top: 14px;
   font-family: var(--font-display);
   font-size: clamp(24px, 20.29px + 0.952vw, 34px);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   line-height: 1.05;
   letter-spacing: var(--ls-display, -0.035em);
 }

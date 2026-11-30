@@ -20,7 +20,12 @@ import styles from "./Customize.module.css";
  * - Esc・パネルの外のクリックで閉じ、ボタンにフォーカスを戻す
  * - 設定はこのブラウザにだけ保存（配色と動きは app/layout.tsx の bootScript が描画前に復元する）
  */
-export function Customize() {
+export function Customize({
+  showFonts = false,
+}: {
+  /** 書体の項目を出すか。本番では書体は決め打ちにするので出さない（app/layout.tsx） */
+  showFonts?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [reduced, setReduced] = useState(false);
@@ -35,8 +40,8 @@ export function Customize() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage の値の復元は初回だけ
     setSettings(s);
     setReduced(prefersReducedMotion());
-    applySettings(s);
-  }, []);
+    applySettings(s, showFonts);
+  }, [showFonts]);
 
   useEffect(() => {
     if (!open) return;
@@ -59,14 +64,14 @@ export function Customize() {
   const update = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
-    applySettings(next);
+    applySettings(next, showFonts);
     saveSettings(next);
   };
 
   const isDefault =
     settings.palette === DEFAULTS.palette &&
     settings.motion === DEFAULTS.motion &&
-    settings.font === DEFAULTS.font;
+    (!showFonts || settings.font === DEFAULTS.font);
 
   return (
     <div ref={rootRef} className={`${styles.root} intro-fade`}>
@@ -82,7 +87,8 @@ export function Customize() {
               表示のカスタマイズ
             </h2>
             <p className={styles.lead}>
-              配色・動き・書体を、お好みで。設定はこのブラウザにだけ保存されます。
+              {showFonts ? "配色・動き・書体" : "配色と動き"}
+              を、お好みで。設定はこのブラウザにだけ保存されます。
             </p>
           </div>
 
@@ -132,24 +138,26 @@ export function Customize() {
             )}
           </fieldset>
 
-          <fieldset className={styles.group}>
-            <legend className={styles.legend}>書体</legend>
-            <div className={styles.fonts}>
-              {FONT_PRESETS.map((f) => (
-                <label key={f.id} className={styles.option}>
-                  <input
-                    type="radio"
-                    name="customize-font"
-                    className={styles.radio}
-                    checked={settings.font === f.id}
-                    onChange={() => update({ font: f.id })}
-                  />
-                  <span className={styles.optionName}>{f.name}</span>
-                  <span className={styles.optionNote}>{f.note}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          {showFonts && (
+            <fieldset className={styles.group}>
+              <legend className={styles.legend}>書体</legend>
+              <div className={styles.fonts}>
+                {FONT_PRESETS.map((f) => (
+                  <label key={f.id} className={styles.option}>
+                    <input
+                      type="radio"
+                      name="customize-font"
+                      className={styles.radio}
+                      checked={settings.font === f.id}
+                      onChange={() => update({ font: f.id })}
+                    />
+                    <span className={styles.optionName}>{f.name}</span>
+                    <span className={styles.optionNote}>{f.note}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
 
           <button
             type="button"

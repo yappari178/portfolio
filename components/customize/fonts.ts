@@ -1,36 +1,22 @@
 /**
- * 表示のカスタマイズで選べる書体。
- * 標準の書体は next/font（和文は使う文字だけに絞った自前のファイル）で読み込み済み。
- * それ以外は、選ばれたときだけ Google Fonts から読み込む（すべて SIL Open Font License の無料書体）
+ * 書体の見比べ用。本番では書体は決め打ちにし、表示のカスタマイズには出さない
+ * （app/layout.tsx で VERCEL_ENV が production のときは書体の項目を出さない）。
+ * 標準以外は、選ばれたときだけ Google Fonts から読み込む（すべて SIL Open Font License の無料書体）
  */
 
 /** Google Fonts の css2 に渡す指定（読み込むウェイト） */
 export const FAMILIES = {
-  Geist: "Geist:wght@400;500;600",
-  "Geist Mono": "Geist+Mono:wght@400;500",
-  "IBM Plex Sans": "IBM+Plex+Sans:wght@400;500;600",
-  "IBM Plex Sans JP": "IBM+Plex+Sans+JP:wght@400;500;600",
-  "IBM Plex Mono": "IBM+Plex+Mono:wght@400;500",
+  "Inter Tight": "Inter+Tight:wght@400;500;600;700",
+  Geist: "Geist:wght@400;500;600;700",
+  "Schibsted Grotesk": "Schibsted+Grotesk:wght@400;500;600;700",
+  "Instrument Sans": "Instrument+Sans:wght@400;500;600;700",
   "Zen Kaku Gothic New": "Zen+Kaku+Gothic+New:wght@400;500;700",
-  "Source Serif 4": "Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600",
-  Newsreader: "Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600",
-  Spectral: "Spectral:wght@400;500;600",
-  Petrona: "Petrona:wght@400;500;600",
-  Literata: "Literata:opsz,wght@7..72,400;7..72,500;7..72,600",
-  "Shippori Mincho": "Shippori+Mincho:wght@400;500;600",
-  "BIZ UDPGothic": "BIZ+UDPGothic:wght@400;700",
 } as const;
 
 export type Family = keyof typeof FAMILIES;
 
-/** セリフ体（見出しに使うときは字間を少し戻す） */
-export const SERIF: Family[] = [
-  "Source Serif 4",
-  "Newsreader",
-  "Spectral",
-  "Petrona",
-  "Literata",
-];
+/** セリフ体（見出しに使うときは字間を少し戻す）。いまの候補には無い */
+export const SERIF: Family[] = [];
 
 /** null の項目は標準の書体のまま */
 export type FontChoice = {
@@ -44,6 +30,8 @@ export type FontChoice = {
   jaDisplay: Family | null;
   /** 等幅（番号・コード） */
   mono: Family | null;
+  /** 大きな見出しの太さ（null は標準の 400） */
+  displayWeight?: number | null;
 };
 
 export const STANDARD: FontChoice = {
@@ -52,7 +40,11 @@ export const STANDARD: FontChoice = {
   display: null,
   jaDisplay: null,
   mono: null,
+  displayWeight: null,
 };
+
+/** 和文は Zen角ゴシックで見比べる（2026-11-30 本人の希望） */
+const ZEN = { ...STANDARD, ja: "Zen Kaku Gothic New" } as const;
 
 /** 選べる組み合わせ */
 export const FONT_PRESETS: {
@@ -64,57 +56,37 @@ export const FONT_PRESETS: {
   {
     id: "standard",
     name: "標準",
-    note: "Inter / Noto Sans JP",
+    note: "Inter 400 / Noto Sans JP",
     choice: STANDARD,
   },
   {
-    id: "newsreader",
-    name: "セリフの見出し",
-    note: "Newsreader / Zen Kaku Gothic New",
-    choice: { ...STANDARD, ja: "Zen Kaku Gothic New", display: "Newsreader" },
+    id: "inter-bold",
+    name: "いまの書体を太く",
+    note: "Inter 600 / Zen Kaku Gothic New",
+    choice: { ...ZEN, displayWeight: 600 },
   },
   {
-    id: "spectral",
-    name: "細身のセリフ",
-    note: "Spectral / Zen Kaku Gothic New",
-    choice: { ...STANDARD, ja: "Zen Kaku Gothic New", display: "Spectral" },
+    id: "inter-tight",
+    name: "詰まった太めのゴシック",
+    note: "Inter Tight 600 / Zen Kaku Gothic New",
+    choice: { ...ZEN, display: "Inter Tight", displayWeight: 600 },
   },
   {
     id: "geist",
-    name: "すっきりしたゴシック",
-    note: "Geist / Zen Kaku Gothic New",
-    choice: {
-      ...STANDARD,
-      en: "Geist",
-      ja: "Zen Kaku Gothic New",
-      mono: "Geist Mono",
-    },
+    name: "すっきりした太めのゴシック",
+    note: "Geist 600 / Zen Kaku Gothic New",
+    choice: { ...ZEN, en: "Geist", displayWeight: 600 },
   },
   {
-    id: "plex",
-    name: "統一感のある一式",
-    note: "IBM Plex Sans / IBM Plex Sans JP",
-    choice: {
-      ...STANDARD,
-      en: "IBM Plex Sans",
-      ja: "IBM Plex Sans JP",
-      mono: "IBM Plex Mono",
-    },
+    id: "schibsted",
+    name: "温かみのある太めのゴシック",
+    note: "Schibsted Grotesk 600 / Zen Kaku Gothic New",
+    choice: { ...ZEN, display: "Schibsted Grotesk", displayWeight: 600 },
   },
   {
-    id: "mincho",
-    name: "明朝のステートメント",
-    note: "Source Serif 4 / しっぽり明朝",
-    choice: {
-      ...STANDARD,
-      display: "Source Serif 4",
-      jaDisplay: "Shippori Mincho",
-    },
-  },
-  {
-    id: "ud",
-    name: "読みやすさ優先",
-    note: "Inter / BIZ UDPゴシック",
-    choice: { ...STANDARD, ja: "BIZ UDPGothic" },
+    id: "instrument",
+    name: "少し個性のある太めのゴシック",
+    note: "Instrument Sans 600 / Zen Kaku Gothic New",
+    choice: { ...ZEN, display: "Instrument Sans", displayWeight: 600 },
   },
 ];

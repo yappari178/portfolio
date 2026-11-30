@@ -100,7 +100,9 @@ const q = (f: Family) => `"${f}"`;
 
 /** 書体を CSS 変数に反映する。null の項目は上書きしない（標準のまま） */
 function applyFont(choice: FontChoice) {
-  Object.values(choice).forEach(loadFamily);
+  [choice.en, choice.ja, choice.display, choice.jaDisplay, choice.mono].forEach(
+    loadFamily,
+  );
   const root = document.documentElement.style;
   const set = (name: string, value: string | null) =>
     value ? root.setProperty(name, value) : root.removeProperty(name);
@@ -126,7 +128,9 @@ function applyFont(choice: FontChoice) {
   set("--font-sans", ja);
   set(
     "--font-display",
-    choice.display ? `${q(choice.display)}, Georgia, serif` : null,
+    choice.display
+      ? `${q(choice.display)}, ${SERIF.includes(choice.display) ? "Georgia, serif" : '"Helvetica Neue", Arial, sans-serif'}`
+      : null,
   );
   set(
     "--font-ja-display",
@@ -134,10 +138,18 @@ function applyFont(choice: FontChoice) {
       ? `${choice.display ? q(choice.display) : (enInJa ?? q(choice.jaDisplay))}, ${q(choice.jaDisplay)}, serif`
       : null,
   );
-  // 見出しの字間は Inter に合わせて詰めてあるので、セリフ体のときは少し戻す
+  // 見出しの太さ。太くしたときは字間を少しだけ詰める（セリフ体のときは逆に少し戻す）
+  set(
+    "--fw-display",
+    choice.displayWeight ? String(choice.displayWeight) : null,
+  );
   set(
     "--ls-display",
-    choice.display && SERIF.includes(choice.display) ? "-0.012em" : null,
+    choice.display && SERIF.includes(choice.display)
+      ? "-0.012em"
+      : choice.displayWeight && choice.displayWeight >= 600
+        ? "-0.035em"
+        : null,
   );
   set(
     "--font-mono",
@@ -145,8 +157,11 @@ function applyFont(choice: FontChoice) {
   );
 }
 
-/** 設定をページに反映する */
-export function applySettings(s: Settings) {
+/**
+ * 設定をページに反映する。
+ * showFonts が false（本番）のときは、書体は保存されていても標準のまま
+ */
+export function applySettings(s: Settings, showFonts = true) {
   const root = document.documentElement;
   if (s.palette === DEFAULTS.palette) delete root.dataset.palette;
   else root.dataset.palette = s.palette;
@@ -158,6 +173,7 @@ export function applySettings(s: Settings) {
     window.dispatchEvent(new Event(MOTION_EVENT));
   }
 
-  const preset = FONT_PRESETS.find((f) => f.id === s.font) ?? FONT_PRESETS[0];
+  const preset =
+    (showFonts && FONT_PRESETS.find((f) => f.id === s.font)) || FONT_PRESETS[0];
   applyFont(preset.choice);
 }

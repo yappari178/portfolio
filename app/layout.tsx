@@ -66,8 +66,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SmoothScroll />
         <RevealObserver />
-        {/* 表示のカスタマイズ（配色・動き・書体） */}
-        <Customize />
+        {/*
+         * 表示のカスタマイズ（配色・動き）。書体は決め打ちにするため、
+         * 書体の項目は確認用 URL・開発環境だけに出す（本番の Vercel では出さない）
+         */}
+        <Customize showFonts={process.env.VERCEL_ENV !== "production"} />
       </body>
     </html>
   );
