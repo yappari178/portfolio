@@ -7,7 +7,6 @@ export const profile = {
   name: { en: "Taishi Inaba", ja: "稲葉 泰志" },
   role: "Frontend Engineer",
   roleNote: "with a background in design",
-  status: "現在、新しいポジションを探しています",
   location: "Tokyo, JP",
 
   links: {

@@ -3,7 +3,7 @@ import { getProfile, getThisSite } from "@/lib/content";
 import styles from "./Hero.module.css";
 
 /*
- * 肩書きとステータスは最初から表示する（LCP 対策。サイン自体は SVG なので LCP の対象外で、
+ * 肩書きは最初から表示する（LCP 対策。サイン自体は SVG なので LCP の対象外で、
  * 肩書きを書き終わりまで隠すと LCP が約 6 秒になるため）。
  * 書き終わってからフェードインするのはヘッダーと四隅だけ。
  */
@@ -35,11 +35,6 @@ export async function Hero() {
             <span className={styles.dash}> — </span>
             {profile.roleNote}
           </span>
-        </p>
-
-        <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          {profile.status}
         </p>
       </div>
 

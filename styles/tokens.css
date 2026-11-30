@@ -16,7 +16,6 @@
   --color-surface: #f3f3f1;
   --color-placeholder: #efefed;
   --color-white: #ffffff;
-  --color-available: #3bb273; /* 在籍状況のドットのみ */
   --color-inspect: #d9214a; /* Inspect mode の注釈だけ（白文字とのコントラスト 4.9:1） */
 
   /* 反転セクション（Contact / Footer） */
