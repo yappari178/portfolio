@@ -68,9 +68,9 @@ st.pieces.forEach((pc) => setPiece(pc, k >= 1 ? pc.len : pos - pc.from));`,
   },
   lighthouse: {
     // 本番（Vercel）のトップページを Lighthouse 12・モバイル設定で3回測った中央値
-    measuredAt: "2026.11.27",
+    measuredAt: "2026.12.02",
     scores: [
-      { label: "Performance", value: 93 },
+      { label: "Performance", value: 90 },
       { label: "Accessibility", value: 100 },
       { label: "Best Practices", value: 100 },
       { label: "SEO", value: 100 },
