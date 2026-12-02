@@ -4,6 +4,17 @@ import type { SkillLevel } from "@/content/skills";
 import styles from "./Skills.module.css";
 import { revealDelay } from "@/lib/reveal";
 
+/** レベルを丸の数で示す（●●● / ●●○ / ●○○）。色の濃さだけに頼らず、どの配色でも見分けられるように */
+function Meter({ level }: { level: SkillLevel }) {
+  return (
+    <span className={styles.meter} aria-hidden="true">
+      {[1, 2, 3].map((n) => (
+        <i key={n} data-on={n <= level || undefined} />
+      ))}
+    </span>
+  );
+}
+
 /** 4カテゴリ × レベル 3段階 */
 export async function Skills() {
   const { levels, categories } = await getSkills();
@@ -25,7 +36,7 @@ export async function Skills() {
       >
         {order.map((lv) => (
           <li key={lv} className={styles.legendItem}>
-            <span className={styles.dot} data-level={lv} aria-hidden="true" />
+            <Meter level={lv} />
             {levels[lv]}
           </li>
         ))}
@@ -43,11 +54,7 @@ export async function Skills() {
             <ul className={styles.items}>
               {cat.items.map((item) => (
                 <li key={item.name} className={styles.item}>
-                  <span
-                    className={styles.dot}
-                    data-level={item.level}
-                    aria-hidden="true"
-                  />
+                  <Meter level={item.level} />
                   {item.name}
                   <span className="visually-hidden">
                     （{levels[item.level]}）
