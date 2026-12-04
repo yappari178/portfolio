@@ -1,7 +1,8 @@
 /* desktop.html の .contact / .cbtns / .cbtn、mobile.html の .contact / .cb */
 
 .contact {
-  padding-top: var(--space-section);
+  /* Contact の前は大きな「間」（--space-pause）。上の This Site の下余白（セクションの半分）と合わせてその量にする */
+  padding-top: calc(var(--space-pause) - var(--space-section) / 2);
   padding-bottom: calc(var(--space-section) / 2);
   /* 背景はページ全体のトーン（暗い色）に任せる */
 }
@@ -13,6 +14,7 @@
 
 .top {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
 }
 
@@ -20,10 +22,17 @@
   color: var(--color-text-mute);
 }
 
+/* 「05 / 05」：セクション見出しの番号（SectionHead の .num）と同じ見た目 */
+.num {
+  font-size: clamp(13px, 11.51px + 0.381vw, 17px);
+  color: var(--color-text-mute);
+  letter-spacing: 0.04em;
+}
+
 .heading {
-  margin-top: var(--space-head);
+  margin-top: var(--space-group);
   font-family: var(--font-display);
-  font-size: clamp(36px, 24.11px + 3.048vw, 68px);
+  font-size: var(--fs-display);
   font-weight: var(--fw-display);
   line-height: 1.1;
   letter-spacing: var(--ls-display, -0.035em);
@@ -31,9 +40,9 @@
 
 .message {
   max-width: var(--measure);
-  margin-top: clamp(24px, 15.09px + 2.286vw, 48px);
+  margin-top: var(--space-near);
   font-family: var(--font-ja);
-  font-size: clamp(13px, 11.89px + 0.286vw, 16px);
+  font-size: var(--fs-body);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
@@ -43,7 +52,7 @@
 .cards {
   display: grid;
   gap: 14px var(--grid-gap);
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 /*
@@ -62,7 +71,7 @@
     clamp(18px, 14.29px + 0.952vw, 28px);
   background: var(--color-tint);
   border-radius: 4px;
-  transition: background-color var(--dur-color);
+  transition: background-color var(--dur-hover);
 }
 
 .card:hover {
@@ -81,7 +90,7 @@
 .cardLabel {
   grid-area: label;
   font-family: var(--font-en);
-  font-size: clamp(9px, 8.26px + 0.19vw, 11px);
+  font-size: var(--fs-label);
   font-weight: 500;
   font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
@@ -110,7 +119,7 @@
 }
 
 .card[data-copied] .arrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-en);
   font-size: 13px;
 }
 

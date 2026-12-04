@@ -13,7 +13,7 @@ export async function Works() {
     <section
       data-tone="2"
       id="works"
-      className="container section"
+      className="container section pause-before"
       aria-labelledby="works-title"
     >
       <SectionHead

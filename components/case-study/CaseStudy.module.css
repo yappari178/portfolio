@@ -18,11 +18,14 @@
 }
 
 .mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-feature-settings: "case";
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  font-size: var(--fs-label);
   line-height: 1.6;
   color: var(--color-text-mute);
-  letter-spacing: 0.04em;
 }
 
 .logo {
@@ -67,8 +70,8 @@
   border: 1px solid var(--color-text);
   border-radius: 50%;
   transition:
-    color var(--dur-color),
-    background-color var(--dur-color);
+    color var(--dur-hover),
+    background-color var(--dur-hover);
 }
 
 .close:hover i {
@@ -237,7 +240,7 @@
 }
 
 .cap b {
-  font-family: var(--font-mono);
+  font-family: var(--font-figure);
   font-size: clamp(11px, 10.26px + 0.19vw, 13px);
   font-weight: 500;
   color: var(--color-text);

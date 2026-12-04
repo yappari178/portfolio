@@ -17,7 +17,7 @@
 .statement {
   grid-column: 1 / -1;
   font-family: var(--font-ja-display);
-  font-size: var(--fs-statement);
+  font-size: var(--fs-title);
   line-height: var(--lh-statement);
   letter-spacing: var(--ls-ja);
 }
@@ -26,30 +26,30 @@
 .strengths {
   display: grid;
   gap: clamp(30px, 22.57px + 1.905vw, 50px) var(--grid-gap);
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 .num {
   display: block;
-  font-family: var(--font-mono);
-  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  font-family: var(--font-figure);
+  font-size: clamp(13px, 11.89px + 0.286vw, 16px);
   line-height: 1;
   color: var(--color-text-mute);
 }
 
 .strengthTitle {
-  margin-top: clamp(10px, 7.03px + 0.762vw, 18px);
+  margin-top: var(--space-tight);
   font-family: var(--font-ja-display);
-  font-size: var(--fs-strength);
+  font-size: var(--fs-title);
   font-weight: var(--fw-ja-heading);
   line-height: 1.5;
   letter-spacing: var(--ls-ja);
 }
 
 .strengthBody {
-  margin-top: clamp(6px, 3.77px + 0.571vw, 12px);
+  margin-top: var(--space-tight);
   font-family: var(--font-ja);
-  font-size: clamp(13px, 12.26px + 0.19vw, 15px);
+  font-size: var(--fs-body);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);
@@ -61,7 +61,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 22.06px + 1.524vw, 44px) var(--grid-gap);
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 /* 5つ目（Available）は横いっぱい */
@@ -71,7 +71,7 @@
 
 .factLabel {
   font-family: var(--font-en);
-  font-size: clamp(9px, 8.44px + 0.143vw, 10.5px);
+  font-size: var(--fs-label);
   font-weight: 500;
   font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
@@ -81,8 +81,8 @@
 }
 
 .factValue {
-  margin-top: clamp(8px, 5.77px + 0.571vw, 14px);
-  font-size: clamp(13.5px, 12.2px + 0.333vw, 17px);
+  margin-top: var(--space-tight);
+  font-size: var(--fs-body);
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.005em;
@@ -90,7 +90,7 @@
 
 .factNote {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: var(--color-text-mute);
 }

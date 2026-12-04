@@ -41,7 +41,7 @@
   background: var(--c-bg);
   border-radius: var(--radius-pill);
   box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
-  transition: transform var(--dur-move) var(--ease-expo);
+  transition: transform var(--dur-move) var(--ease-out);
 }
 
 .toggle:hover {
@@ -91,7 +91,7 @@
   background: var(--c-bg);
   border-radius: 14px;
   box-shadow: 0 24px 60px rgb(0 0 0 / 30%);
-  animation: panel-in var(--dur-move) var(--ease-expo);
+  animation: panel-in var(--dur-move) var(--ease-out);
 }
 
 @keyframes panel-in {
@@ -172,8 +172,8 @@
   border-radius: 8px;
   box-shadow: inset 0 0 0 1px var(--c-line);
   transition:
-    background-color var(--dur-color),
-    box-shadow var(--dur-color);
+    background-color var(--dur-hover),
+    box-shadow var(--dur-hover);
 }
 
 .option:hover {

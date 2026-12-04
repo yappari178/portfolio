@@ -8,7 +8,6 @@ import type { Work } from "@/content/works";
 import { LazyVideo } from "./LazyVideo";
 import { WorkMedia } from "./WorkMedia";
 import styles from "./Works.module.css";
-import { revealDelay } from "@/lib/reveal";
 
 type Props = {
   work: Work;
@@ -61,11 +60,7 @@ export function WorkCase({ work, index, reverse }: Props) {
         />
       </div>
 
-      <div
-        className={styles.info}
-        data-reveal="up"
-        style={revealDelay(0, 0, 0.25)}
-      >
+      <div className={styles.info}>
         <p className={styles.idx}>
           Case {pad(index)} — {work.category} — {work.year}
         </p>

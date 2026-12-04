@@ -67,8 +67,8 @@
   border: 1px solid var(--color-text);
   border-radius: var(--radius-pill);
   transition:
-    color var(--dur-color),
-    background-color var(--dur-color);
+    color var(--dur-hover),
+    background-color var(--dur-hover);
 }
 
 .resume:hover {
@@ -91,9 +91,12 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-en);
+  font-size: var(--fs-label);
   font-weight: 500;
+  font-feature-settings: "case";
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
   line-height: 1;
   color: var(--color-text-sub);
 }
@@ -105,7 +108,7 @@
   height: 18px;
   background: var(--color-line);
   border-radius: 9px;
-  transition: background-color var(--dur-color);
+  transition: background-color var(--dur-hover);
 }
 
 .thumb {
@@ -117,7 +120,7 @@
   background: var(--color-white);
   border-radius: 50%;
   box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
-  transition: transform var(--dur-color) var(--ease-out);
+  transition: transform var(--dur-hover) var(--ease-out);
 }
 
 /* オンのときは Inspect mode の注釈と同じ色 */

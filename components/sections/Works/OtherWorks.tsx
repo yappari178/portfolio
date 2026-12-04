@@ -2,14 +2,13 @@ import { Arrow } from "@/components/ui/Arrow/Arrow";
 import type { OtherWork } from "@/content/works";
 import { HoverThumb } from "./HoverThumb";
 import styles from "./Works.module.css";
-import { revealDelay } from "@/lib/reveal";
 
 /** その他の実績リスト（年・種類・技術・担当・公開リンク or NDA） */
 export function OtherWorks({ items }: { items: OtherWork[] }) {
   return (
     <div className={`${styles.other} indent-3`}>
-      <div className={styles.otherHead} data-reveal="up">
-        <h3 className="label">(Other works)</h3>
+      <div className={styles.otherHead}>
+        <h3 className="label">Other works</h3>
         <p className={`label ${styles.otherNote}`}>
           非公開の案件は、面談時に詳細をご説明します
         </p>
@@ -23,8 +22,6 @@ export function OtherWorks({ items }: { items: OtherWork[] }) {
             <li
               key={`${w.year}-${w.title}`}
               className={styles.row}
-              data-reveal="up"
-              style={revealDelay(i, 0.08)}
               data-thumb-index={i}
             >
               <span className={styles.rowYear}>{w.year}</span>

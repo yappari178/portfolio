@@ -117,8 +117,12 @@
   gap: 10px;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-feature-settings: "case";
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  font-size: var(--fs-label);
   line-height: 1;
   color: var(--color-inverse-mute);
 }
@@ -152,8 +156,8 @@
 }
 
 .num {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-figure);
+  font-size: 14px;
   line-height: 1;
   color: var(--color-inverse-mute);
   letter-spacing: 0;

@@ -5,7 +5,6 @@ import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
 import { getProfile, getThisSite } from "@/lib/content";
 import styles from "./ThisSite.module.css";
-import { revealDelay } from "@/lib/reveal";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -16,7 +15,7 @@ export async function ThisSite() {
 
   return (
     <section
-      data-tone="4"
+      data-tone="3"
       id="this-site"
       className="container section"
       aria-labelledby="this-site-title"
@@ -24,7 +23,7 @@ export async function ThisSite() {
       <SectionHead id="this-site" />
 
       <div className={styles.intro}>
-        <p className={styles.statement} data-reveal="up">
+        <p className={styles.statement}>
           {site.statement.map((line, i) => (
             <span key={line}>
               {i > 0 && <br />}
@@ -32,13 +31,7 @@ export async function ThisSite() {
             </span>
           ))}
         </p>
-        <p
-          className={`${styles.body} ja-phrase`}
-          data-reveal="up"
-          style={revealDelay(0, 0, 0.15)}
-        >
-          {site.body}
-        </p>
+        <p className={`${styles.body} ja-phrase`}>{site.body}</p>
       </div>
 
       <ol
@@ -46,12 +39,7 @@ export async function ThisSite() {
         aria-label="サインのアニメーションができるまで"
       >
         {site.steps.map((step, i) => (
-          <li
-            key={step.title}
-            className={styles.step}
-            data-reveal="up"
-            style={revealDelay(i, 0.12)}
-          >
+          <li key={step.title} className={styles.step}>
             <div className={styles.stepImage}>
               <Image
                 src={step.image}
@@ -71,7 +59,7 @@ export async function ThisSite() {
       </ol>
 
       <div className={styles.detail}>
-        <div className={styles.codeWrap} data-reveal="up">
+        <div className={styles.codeWrap}>
           <CodeBlock
             className={styles.code}
             source={site.code.source}
@@ -80,11 +68,7 @@ export async function ThisSite() {
           />
         </div>
 
-        <div
-          className={styles.side}
-          data-reveal="up"
-          style={revealDelay(0, 0, 0.2)}
-        >
+        <div className={styles.side}>
           <h3 className="label">Lighthouse（Mobile）</h3>
           <ul className={styles.scores}>
             {lighthouse.scores.map((s) => (

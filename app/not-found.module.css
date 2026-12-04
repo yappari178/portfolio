@@ -9,7 +9,7 @@
 .title {
   margin-top: 18px;
   font-family: var(--font-display);
-  font-size: var(--fs-section);
+  font-size: var(--fs-heading);
   font-weight: var(--fw-display);
   line-height: 1;
   letter-spacing: var(--ls-display, var(--ls-heading));

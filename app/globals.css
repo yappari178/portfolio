@@ -150,7 +150,10 @@ p {
   column-gap: var(--grid-gap);
 }
 
-/* 「(Profile)」などの小さな大文字ラベル */
+/*
+ * ラベル（サイト全体で 1 種類だけ）：Inter・大文字・字間広め・カッコなし（2026-12-04）。
+ * 和文のラベル（補足の一文など）にも使える。そのときは大文字の指定が効かないだけ
+ */
 .label {
   font-family: var(--font-en);
   font-size: var(--fs-label);
@@ -160,6 +163,15 @@ p {
   color: var(--color-text-mute);
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
+}
+
+/* 年号・番号（Cardo の数字。等幅は使わない） */
+.figure {
+  font-family: var(--font-figure);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 
 /* 和文の見出し・ステートメント：文節で折り返す（対応ブラウザのみ） */
@@ -178,6 +190,11 @@ p {
 /* セクションの共通の上下余白。見出しの罫線の上は狭く、下（次のセクションまで）は広く */
 .section {
   padding-block: calc(var(--space-section) / 2);
+}
+
+/* ページに 2 か所だけの大きな間（Works の前・Contact の前）。上の余白を --space-pause まで広げる */
+.pause-before {
+  padding-top: calc(var(--space-pause) - var(--space-section) / 2);
 }
 
 /*
@@ -258,7 +275,7 @@ html:has(dialog[open]) {
 
 @media (hover: hover) {
   .line-link:hover {
-    animation: line-redraw 0.8s var(--ease-in-out);
+    animation: line-redraw calc(var(--dur-move) * 1.4) var(--ease-in-out);
   }
 
   .hover-line:hover {
@@ -315,35 +332,13 @@ html.lenis.lenis-smooth iframe {
 
 /*
  * ---------- 表示の演出（components/motion/RevealObserver.tsx） ----------
- * data-reveal="up"   … 下からふわっと現れる（文章・カード）
- * data-reveal="wipe" … 下から上へ拭うように現れる（大きな見出し）
- * data-reveal="clip" … 幕が上から下へ開くように現れる（画像・画面録画）
- * 順番に出したいときは style で --reveal-delay を渡す。
- * JS が無い・動きを減らす設定のときは最初から表示（スピード 1〜3 で演出の長さだけ変わる）
+ * 2026-12-04：演出は「作品の画面が現れるとき」だけにした（すべてのまとまりをふわっと出すのはやめる）。
+ * data-reveal="clip" … 幕が上から下へ開くように現れる。一度だけ。
+ * JS が無い・動きを減らす設定のときは最初から表示（スピード 1〜3 で長さだけ変わる）
  */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-js] [data-reveal] {
-    transition:
-      opacity var(--dur-reveal) var(--ease-expo)
-        calc(var(--reveal-delay, 0s) * var(--reveal-scale)),
-      transform var(--dur-reveal) var(--ease-expo)
-        calc(var(--reveal-delay, 0s) * var(--reveal-scale)),
-      clip-path calc(var(--dur-reveal) * 1.15) var(--ease-expo)
-        calc(var(--reveal-delay, 0s) * var(--reveal-scale));
-  }
-
-  html[data-js] [data-reveal="up"]:not(.is-revealed) {
-    opacity: 0;
-    transform: translateY(var(--reveal-y));
-  }
-
-  html[data-js] [data-reveal="wipe"]:not(.is-revealed) {
-    clip-path: inset(100% 0 -20% 0);
-    transform: translateY(0.25em);
-  }
-
-  html[data-js] [data-reveal="wipe"].is-revealed {
-    clip-path: inset(-20% -5% -20% -5%);
+  html[data-js] [data-reveal="clip"] {
+    transition: clip-path var(--dur-reveal) var(--ease-out);
   }
 
   html[data-js] [data-reveal="clip"]:not(.is-revealed) {
@@ -351,27 +346,22 @@ html.lenis.lenis-smooth iframe {
   }
 
   html[data-js] [data-reveal="clip"].is-revealed {
-    /* 影がはみ出せるよう、表示後は外側に余裕を持たせる */
-    clip-path: inset(-80px);
+    clip-path: inset(0);
   }
 }
 
-/* スピード 2：慣性スクロール・ゆったりした演出 */
+/* スピード 2：慣性スクロール・ゆったりした動き */
 html[data-motion="relaxed"] {
-  --dur-color: 0.8s;
-  --dur-move: 1.1s;
-  --dur-reveal: 2s;
+  --dur-hover: 0.3s;
+  --dur-move: 0.9s;
+  --dur-reveal: 1.8s;
   --dur-theme: 1.5s;
-  --reveal-y: 48px;
-  --reveal-scale: 1;
 }
 
 /* スピード 3：もっとゆったり */
 html[data-motion="slow"] {
-  --dur-color: 1s;
-  --dur-move: 1.4s;
-  --dur-reveal: 2.6s;
+  --dur-hover: 0.4s;
+  --dur-move: 1.2s;
+  --dur-reveal: 2.4s;
   --dur-theme: 2s;
-  --reveal-y: 64px;
-  --reveal-scale: 1.4;
 }

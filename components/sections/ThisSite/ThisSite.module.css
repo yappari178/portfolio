@@ -9,14 +9,14 @@
 
 .statement {
   font-family: var(--font-ja-display);
-  font-size: var(--fs-statement);
+  font-size: var(--fs-title);
   line-height: 1.6;
   letter-spacing: var(--ls-ja);
 }
 
 .body {
   font-family: var(--font-ja);
-  font-size: clamp(12.5px, 11.76px + 0.19vw, 14.5px);
+  font-size: var(--fs-body);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 2;
   color: var(--color-text-sub);
@@ -43,7 +43,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(32px, 16.4px + 4vw, 74px) clamp(12px, 0.86px + 2.857vw, 42px);
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 .step {
@@ -69,17 +69,9 @@
   transition: filter var(--dur-theme) var(--ease-in-out);
 }
 
-/* 暗いトーン（ライト・デフォルトの 4・5、ダークの 1〜3）では白黒を反転して線を白く浮かせる（青い番号は色相を戻して青のまま） */
-:global(html:not([data-palette="dark"]):is([data-tone="4"], [data-tone="5"]))
-  .stepImage
-  img,
-:global(
-    html[data-palette="dark"]:is(
-        :not([data-tone]),
-        [data-tone="2"],
-        [data-tone="3"]
-      )
-  )
+/* 暗いトーン（ライト・デフォルトの 3、ダークの 1・2）では白黒を反転して線を白く浮かせる（青い番号は色相を戻して青のまま） */
+:global(html:not([data-palette="dark"])[data-tone="3"]) .stepImage img,
+:global(html[data-palette="dark"]:is(:not([data-tone]), [data-tone="2"]))
   .stepImage
   img {
   mix-blend-mode: screen;
@@ -90,16 +82,16 @@
   display: flex;
   gap: 8px;
   align-items: baseline;
-  margin-top: clamp(14px, 10.29px + 0.952vw, 24px);
+  margin-top: var(--space-near);
   font-family: var(--font-sans);
-  font-size: clamp(14px, 13.63px + 0.095vw, 15px);
+  font-size: var(--fs-body);
   font-weight: 400;
   line-height: 1.4;
 }
 
 .stepNum {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-family: var(--font-figure);
+  font-size: 1.05em;
   font-weight: 400;
   color: var(--color-text-mute);
 }
@@ -107,7 +99,7 @@
 .stepBody {
   margin-top: 6px;
   font-family: var(--font-ja);
-  font-size: clamp(11.5px, 11.13px + 0.095vw, 12.5px);
+  font-size: var(--fs-small);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.8;
   color: var(--color-text-mute);
@@ -119,7 +111,7 @@
   display: grid;
   gap: clamp(48px, 36.11px + 3.048vw, 80px) var(--grid-gap);
   align-items: start;
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 @media (min-width: 1024px) {
@@ -150,7 +142,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 4.29px + 0.952vw, 18px);
-  margin-top: 14px;
+  margin-top: var(--space-tight);
 }
 
 /* PC の右列は狭いので 2×2 */
@@ -178,7 +170,7 @@
 
 .scoreLabel {
   display: block;
-  margin-top: clamp(6px, 4.51px + 0.381vw, 10px);
+  margin-top: var(--space-tight);
   font-family: var(--font-en);
   font-size: clamp(8.5px, 7.94px + 0.143vw, 10px);
   font-weight: 500;
@@ -201,9 +193,9 @@
 .source {
   display: inline-block;
   padding-bottom: 6px;
-  margin-top: clamp(18px, 14.29px + 0.952vw, 28px);
+  margin-top: var(--space-near);
   font-family: var(--font-en);
-  font-size: clamp(12px, 11.63px + 0.095vw, 13px);
+  font-size: var(--fs-small);
   font-weight: 500;
   line-height: 1;
 }

@@ -31,7 +31,7 @@
 .role {
   margin-top: clamp(30px, 24.06px + 1.524vw, 46px);
   font-family: var(--font-en);
-  font-size: var(--fs-role);
+  font-size: var(--fs-body);
   font-weight: 500;
   line-height: 1.4;
   text-align: center;
@@ -50,21 +50,18 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: end;
-  font-family: var(--font-mono);
+  font-family: var(--font-en);
   font-size: var(--fs-label);
+  font-weight: 500;
+  font-feature-settings: "case";
   line-height: 1;
   color: var(--color-text-mute);
-}
-
-.cornerLeft {
-  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
 }
 
 .cornerRight {
   text-align: right;
-  letter-spacing: 0.04em;
 }
 
 .scroll {
@@ -97,7 +94,7 @@
   /* SP は補足を2行目に小さく（ワイヤー mobile.html の .role span） */
   .roleNote {
     display: block;
-    font-size: 12.5px;
+    font-size: var(--fs-small);
   }
 
   .dash {

@@ -22,35 +22,35 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: clamp(12px, 10.51px + 0.381vw, 16px);
+  margin-top: var(--space-tight);
   font-family: var(--font-en);
-  font-size: clamp(11px, 10.26px + 0.19vw, 13px);
+  font-size: var(--fs-small);
   line-height: 1;
   color: var(--color-text-mute);
 }
 
 .heading {
   font-family: var(--font-ja-display);
-  font-size: var(--fs-statement);
+  font-size: var(--fs-title);
   line-height: 1.65;
   letter-spacing: var(--ls-ja);
 }
 
 .timeline {
-  margin-top: clamp(40px, 28.11px + 3.048vw, 72px);
+  margin-top: var(--space-group);
 }
 
 .event {
   display: grid;
   grid-template-columns: clamp(96px, 83.37px + 3.238vw, 130px) 1fr;
   padding-block: clamp(14px, 11.77px + 0.571vw, 20px);
-  font-size: clamp(13px, 12.63px + 0.095vw, 14px);
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
 .year {
-  font-family: var(--font-mono);
-  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  font-family: var(--font-figure);
+  font-size: clamp(14px, 13.26px + 0.19vw, 16px);
   line-height: 1.9;
   color: var(--color-text-mute);
 }
@@ -58,13 +58,13 @@
 .note {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: var(--fs-small);
   color: var(--color-text-mute);
 }
 
 .looking {
   padding: clamp(24px, 15.09px + 2.286vw, 48px);
-  margin-top: clamp(40px, 28.11px + 3.048vw, 72px);
+  margin-top: var(--space-group);
   background: var(--color-tint);
   border-radius: 4px;
 }
@@ -76,7 +76,7 @@
 
 .smallLabel {
   font-family: var(--font-en);
-  font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);
+  font-size: var(--fs-label);
   font-weight: 500;
   font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
@@ -86,9 +86,9 @@
 }
 
 .lookingText {
-  margin-top: clamp(10px, 9.26px + 0.19vw, 12px);
+  margin-top: var(--space-tight);
   font-family: var(--font-ja);
-  font-size: clamp(13px, 12.44px + 0.143vw, 14.5px);
+  font-size: var(--fs-body);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text);
@@ -99,13 +99,13 @@
 .personal {
   display: grid;
   gap: clamp(32px, 26.06px + 1.524vw, 48px) var(--grid-gap);
-  margin-top: var(--space-block);
+  margin-top: var(--space-group);
 }
 
 .traitText {
-  margin-top: 14px;
+  margin-top: var(--space-tight);
   font-family: var(--font-ja);
-  font-size: clamp(13px, 12.63px + 0.095vw, 14px);
+  font-size: var(--fs-body);
   font-feature-settings: normal; /* 長い本文は約物を詰めない（読みやすさ優先） */
   line-height: 1.9;
   color: var(--color-text-sub);

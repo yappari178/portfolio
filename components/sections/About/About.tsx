@@ -4,7 +4,6 @@ import { Placeholder } from "@/components/ui/Placeholder/Placeholder";
 import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
 import { getAbout, getProfile } from "@/lib/content";
 import styles from "./About.module.css";
-import { revealDelay } from "@/lib/reveal";
 
 /** ポートレート、経歴、What I'm looking for、人柄 */
 export async function About() {
@@ -20,7 +19,7 @@ export async function About() {
       <SectionHead id="about" />
 
       <div className={styles.body}>
-        <figure className={styles.portrait} data-reveal="clip">
+        <figure className={styles.portrait}>
           {about.portrait ? (
             <Image
               src={about.portrait.src}
@@ -45,11 +44,7 @@ export async function About() {
         </figure>
 
         <div className={styles.bio}>
-          <h3
-            className={`ja-phrase ${styles.heading}`}
-            data-reveal="up"
-            style={revealDelay(0, 0, 0.15)}
-          >
+          <h3 className={`ja-phrase ${styles.heading}`}>
             {about.heading.map((line, i) => (
               <Fragment key={i}>
                 {i > 0 && <br className="br-pc" />}
@@ -59,13 +54,8 @@ export async function About() {
           </h3>
 
           <ol className={styles.timeline} aria-label="経歴">
-            {about.timeline.map((t, i) => (
-              <li
-                key={t.title}
-                className={styles.event}
-                data-reveal="up"
-                style={revealDelay(i, 0.08, 0.2)}
-              >
+            {about.timeline.map((t) => (
+              <li key={t.title} className={styles.event}>
                 <span className={styles.year}>{t.year}</span>
                 <span>
                   {t.title}
@@ -75,22 +65,17 @@ export async function About() {
             ))}
           </ol>
 
-          <div className={styles.looking} data-reveal="up">
-            <h4 className={styles.smallLabel}>(What I’m looking for)</h4>
+          <div className={styles.looking}>
+            <h4 className={styles.smallLabel}>What I’m looking for</h4>
             <p className={styles.lookingText}>{about.lookingFor}</p>
           </div>
         </div>
       </div>
 
       <ul className={`${styles.personal} indent-3`}>
-        {about.personal.map((p, i) => (
-          <li
-            key={p.label}
-            className={styles.trait}
-            data-reveal="up"
-            style={revealDelay(i, 0.1)}
-          >
-            <h4 className={styles.smallLabel}>({p.label})</h4>
+        {about.personal.map((p) => (
+          <li key={p.label} className={styles.trait}>
+            <h4 className={styles.smallLabel}>{p.label}</h4>
             <p className={styles.traitText}>{p.body}</p>
           </li>
         ))}

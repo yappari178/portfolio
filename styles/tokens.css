@@ -51,19 +51,25 @@
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* ---------- Font size（SP → PC） ---------- */
-  --fs-label: 11px; /* 大文字ラベル。SP は 10px */
-  --fs-mono: 12px;
-  --fs-body: clamp(14px, 13.63px + 0.095vw, 15px);
-  --fs-role: clamp(15px, 13.14px + 0.476vw, 20px); /* Hero の肩書き */
-  --fs-strength: clamp(16px, 14.51px + 0.381vw, 20px);
-  --fs-statement: clamp(
+  /* ---------- Font size（SP → PC）----------
+   * 2026-12-04「静かな精度」：文字サイズは 5 段階だけ。段階の間の差を大きくとり、サイズの対比で見せる。
+   * 新しい場所でもこの 5 つ（と補足の --fs-small）から選び、間の値を作らない
+   */
+  --fs-display: clamp(
+    44px,
+    26.17px + 4.571vw,
+    112px
+  ); /* ページに 1〜2 か所だけ（Contact の見出し） */
+  --fs-heading: clamp(32px, 27.54px + 1.143vw, 44px); /* セクション見出し */
+  --fs-title: clamp(
     20px,
-    16.29px + 0.952vw,
-    30px
-  ); /* 2026-11-30「静かなミニマル」：見出しは控えめに */
-  --fs-work-title: clamp(22px, 19.03px + 0.762vw, 30px);
-  --fs-section: clamp(30px, 23.31px + 1.714vw, 48px);
+    17.77px + 0.571vw,
+    26px
+  ); /* 作品名・ステートメント・強みの見出し */
+  --fs-body: clamp(14.5px, 13.94px + 0.143vw, 16px); /* 本文 */
+  --fs-label: 11px; /* 大文字のラベル。SP は 10px */
+  --fs-small: 12px; /* ラベルの段の和文（補足・キャプション）。SP は 11.5px */
+  --fs-mono: 12px; /* コード抜粋と Grid 表示だけ */
 
   /* ---------- Letter spacing / Line height ---------- */
   --ls-heading: -0.035em;
@@ -79,55 +85,50 @@
   --grid-gap: clamp(16px, 13.03px + 0.762vw, 24px);
   --header-height: 76px;
 
-  /* ---------- Spacing（8 の倍数） ---------- */
+  /* ---------- Spacing ----------
+   * 余白は 4 段階 + 「間」。関係の近いものほど近く、違う話題ほど大きく離す。
+   *   tight   … ラベルとその中身
+   *   near    … 同じまとまりの中の要素どうし
+   *   group   … まとまりどうし・見出しと中身
+   *   section … セクションの間（各セクションの上下に半分ずつ）
+   *   pause   … ページに 2 か所だけの大きな間（Works の前・Contact の前）
+   */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
-  --space-5: 40px;
-  --space-6: 48px;
-  --space-7: 56px;
-  --space-8: 64px;
-  --space-section: clamp(
-    120px,
-    75.43px + 11.429vw,
-    240px
-  ); /* セクション同士の間 */
-  --space-head: clamp(40px, 25.14px + 3.81vw, 80px); /* 見出しと中身の間 */
-  --space-block: clamp(
-    80px,
-    49.71px + 7.762vw,
-    160px
-  ); /* セクション内のまとまり同士の間 */
+  --space-tight: clamp(8px, 6.51px + 0.381vw, 12px);
+  --space-near: clamp(20px, 17.03px + 0.762vw, 28px);
+  --space-group: clamp(56px, 41.14px + 3.81vw, 96px);
+  --space-section: clamp(120px, 75.43px + 11.429vw, 240px);
+  --space-pause: clamp(180px, 113.14px + 17.143vw, 360px);
   --measure: 34em; /* 本文の1行の長さの上限（和文で約30〜35字） */
 
   /* ---------- Misc ---------- */
   --radius-pill: 999px;
   --radius-chip: 4px;
+  --font-figure: var(
+    --font-display
+  ); /* 年号・番号は Cardo の数字（等幅は使わない） */
   --focus-ring: 2px solid var(--color-text);
+  /*
+   * 動き：時間は 3 種、イージングは 2 種だけ（2026-12-04）
+   *   動き（位置・線・幕）は ease-out、色の入れ替わりは ease-in-out
+   *   --dur-hover：ホバー・押したときの反応 / --dur-move：線や位置の移動 / --dur-reveal：作品の画面が現れるとき
+   *   --dur-theme：セクションの配色の切り替え（スピード 2・3 の値は app/globals.css の html[data-motion]）
+   */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-expo: cubic-bezier(
-    0.16,
-    1,
-    0.3,
-    1
-  ); /* 表示の演出。素早く動き出し、長く減速する */
-  /*
-   * 動きの長さ（スピード 1＝既定の値。2・3 の値は app/globals.css の html[data-motion]）
-   * 色の変化・線や位置の動き・表示の演出・セクションの配色の切り替え、の4つだけを使う
-   */
-  --dur-color: 0.5s;
-  --dur-move: 0.8s;
-  --dur-reveal: 1.4s;
+  --dur-hover: 0.2s;
+  --dur-move: 0.6s;
+  --dur-reveal: 1.2s;
   --dur-theme: 1.2s;
-  --reveal-y: 36px; /* 表示の演出で下から動く距離 */
-  --reveal-scale: 0.9; /* 順番に出すときの間隔の倍率 */
 }
 
 @media (max-width: 767px) {
   :root {
     --fs-label: 10px;
+    --fs-small: 11.5px;
     --fs-mono: 11px;
     --header-height: 64px;
   }

@@ -25,9 +25,13 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-feature-settings: "case";
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  font-size: var(--fs-label);
+  line-height: 1.8;
 }
 
 .meta:first-child {
@@ -43,7 +47,7 @@
   /* hover-line の打ち消し（margin-bottom: -4px）をやめ、縦に並ぶスマホでもタップしやすい間隔を保つ */
   margin-bottom: 0;
   transition:
-    color var(--dur-color),
+    color var(--dur-hover),
     background-size var(--dur-move) var(--ease-out);
 }
 

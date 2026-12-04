@@ -5,8 +5,8 @@
 export const sections = [
   { id: "works", label: "Works", num: "01" },
   { id: "skills", label: "Skills", num: "02" },
-  { id: "this-site", label: "This Site", num: "03" },
-  { id: "about", label: "About", num: "04" },
+  { id: "about", label: "About", num: "03" },
+  { id: "this-site", label: "This Site", num: "04" },
   { id: "contact", label: "Contact", num: "05" },
 ] as const;
 

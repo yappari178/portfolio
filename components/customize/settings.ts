@@ -10,7 +10,7 @@ export const STORAGE_KEY = "customize";
 
 export type PaletteId = "ink" | "lab" | "dark";
 
-/** 配色（色の値は styles/themes.css。swatch はパネルの見本用に、トーン 1〜5 の背景色を写したもの） */
+/** 配色（色の値は styles/themes.css。swatch はパネルの見本用に、トーン 1〜3 の背景色を写したもの） */
 export const PALETTES: {
   id: PaletteId;
   name: string;
@@ -19,17 +19,17 @@ export const PALETTES: {
   {
     id: "ink",
     name: "ライト",
-    swatch: ["#fbfbfa", "#eeeeea", "#dcdcd6", "#2b2b29", "#141414"],
+    swatch: ["#fbfbfa", "#eeeeea", "#141414"],
   },
   {
     id: "lab",
     name: "デフォルト",
-    swatch: ["#eceef0", "#d7dadf", "#929aa6", "#49576b", "#222933"],
+    swatch: ["#eceef0", "#d7dadf", "#222933"],
   },
   {
     id: "dark",
     name: "ダーク",
-    swatch: ["#141414", "#1f1f1e", "#2b2b29", "#e6e6e2", "#fbfbfa"],
+    swatch: ["#141414", "#1f1f1e", "#fbfbfa"],
   },
 ];
 

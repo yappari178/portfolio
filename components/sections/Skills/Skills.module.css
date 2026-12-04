@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   gap: 8px clamp(14px, 11.77px + 0.571vw, 24px);
   font-family: var(--font-ja);
-  font-size: clamp(10px, 9.26px + 0.19vw, 12px);
+  font-size: var(--fs-small);
   line-height: 1;
   color: var(--color-text-mute);
   letter-spacing: var(--ls-ja);
@@ -39,12 +39,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 25.14px + 3.81vw, 80px) 20px;
-  margin-top: clamp(40px, 28.11px + 3.048vw, 72px);
+  margin-top: var(--space-group);
 }
 
 .title {
   font-family: var(--font-en);
-  font-size: clamp(9.5px, 8.94px + 0.143vw, 11px);
+  font-size: var(--fs-label);
   font-weight: 500;
   font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
   line-height: 1;
@@ -54,14 +54,14 @@
 }
 
 .items {
-  margin-top: clamp(16px, 11.54px + 1.143vw, 28px);
+  margin-top: var(--space-near);
 }
 
 .item {
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: clamp(14px, 13.26px + 0.19vw, 16px);
+  font-size: var(--fs-body);
   line-height: 2.1;
 }
 

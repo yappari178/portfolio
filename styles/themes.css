@@ -1,8 +1,10 @@
 /*
  * セクションごとの配色（トーン）。
- * 各セクションに data-tone="1〜5" を付け、画面の中央に来たセクションのトーンを <html data-tone> に移す
+ * 各セクションに data-tone="1〜3" を付け、画面の中央に来たセクションのトーンを <html data-tone> に移す
  * （components/theme/SceneObserver.tsx）。色の変数は @property で登録してあるので、切り替わりはゆっくり補間される。
  *
+ * トーンは 3 段階（2026-12-04 に 5 → 3）：1 紙の色 / 2 少し沈んだ面 / 3 墨の色（ダークでは明暗が逆）。
+ * 中間の灰色は文字や記号の濃淡が見分けにくくなるのでやめた。
  * 配色は3パターン（<html data-palette>）：ライト（ink）・デフォルト（lab、属性なし）・ダーク（dark＝ライトの明暗を反転）。各トーンの補足文字（mute）・本文グレー（sub）は、
  * 背景とカード面の両方でコントラスト 4.5:1 以上になるよう計算した値（2026-11-30）。
  */
@@ -95,28 +97,6 @@ html[data-tone="3"] {
   --color-placeholder: var(--t3-placeholder);
 }
 
-html[data-tone="4"] {
-  --color-bg: var(--t4-bg);
-  --color-text: var(--t4-text);
-  --color-text-sub: var(--t4-sub);
-  --color-text-mute: var(--t4-mute);
-  --color-line: var(--t4-line);
-  --color-card: var(--t4-card);
-  --color-tint: var(--t4-tint);
-  --color-placeholder: var(--t4-placeholder);
-}
-
-html[data-tone="5"] {
-  --color-bg: var(--t5-bg);
-  --color-text: var(--t5-text);
-  --color-text-sub: var(--t5-sub);
-  --color-text-mute: var(--t5-mute);
-  --color-line: var(--t5-line);
-  --color-card: var(--t5-card);
-  --color-tint: var(--t5-tint);
-  --color-placeholder: var(--t5-placeholder);
-}
-
 /* ページのトーンに関係なく、いつも明るいトーンで見せたい場所（Case study パネルなど） */
 .tone-1 {
   --color-bg: var(--t1-bg);
@@ -147,30 +127,14 @@ html[data-palette="ink"] {
   --t2-card: #f8f8f7;
   --t2-tint: #e3e3df;
   --t2-placeholder: #e3e3df;
-  --t3-bg: #dcdcd6;
-  --t3-text: #141414;
-  --t3-sub: #40403f;
-  --t3-mute: #5a5a58;
-  --t3-line: #c6c6c1;
-  --t3-card: #f1f1ef;
-  --t3-tint: #d2d2cc;
-  --t3-placeholder: #d2d2cc;
-  --t4-bg: #2b2b29;
-  --t4-text: #f1f1ee;
-  --t4-sub: #bebebb;
-  --t4-mute: #a3a3a0;
-  --t4-line: #4b4b49;
-  --t4-card: #363634;
-  --t4-tint: #393937;
-  --t4-placeholder: #393937;
-  --t5-bg: #141414;
-  --t5-text: #f4f4f2;
-  --t5-sub: #a6a6a4;
-  --t5-mute: #8b8b8a;
-  --t5-line: #383838;
-  --t5-card: #202020;
-  --t5-tint: #242424;
-  --t5-placeholder: #242424;
+  --t3-bg: #141414;
+  --t3-text: #f4f4f2;
+  --t3-sub: #a6a6a4;
+  --t3-mute: #8b8b8a;
+  --t3-line: #383838;
+  --t3-card: #202020;
+  --t3-tint: #242424;
+  --t3-placeholder: #242424;
 }
 
 /* デフォルト（青灰） */
@@ -192,30 +156,14 @@ html:not([data-palette]) {
   --t2-card: #eff0f2;
   --t2-tint: #cfd2d8;
   --t2-placeholder: #cfd2d8;
-  --t3-bg: #929aa6;
-  --t3-text: #1a2029;
-  --t3-sub: #1a2029;
-  --t3-mute: #262c36;
-  --t3-line: #858d98;
-  --t3-card: #d3d7db;
-  --t3-tint: #8c94a0;
-  --t3-placeholder: #8c94a0;
-  --t4-bg: #49576b;
-  --t4-text: #eceef0;
-  --t4-sub: #eceef0;
-  --t4-mute: #d9dde1;
-  --t4-line: #636f80;
-  --t4-card: #525f72;
-  --t4-tint: #546274;
-  --t4-placeholder: #546274;
-  --t5-bg: #222933;
-  --t5-text: #d7dadf;
-  --t5-sub: #b6bac0;
-  --t5-mute: #999ea5;
-  --t5-line: #3f454f;
-  --t5-card: #2d343d;
-  --t5-tint: #2f353f;
-  --t5-placeholder: #2f353f;
+  --t3-bg: #222933;
+  --t3-text: #d7dadf;
+  --t3-sub: #b6bac0;
+  --t3-mute: #999ea5;
+  --t3-line: #3f454f;
+  --t3-card: #2d343d;
+  --t3-tint: #2f353f;
+  --t3-placeholder: #2f353f;
 }
 
 /* ダーク（ライトの反転） */
@@ -236,28 +184,12 @@ html[data-palette="dark"] {
   --t2-card: #2a2a29;
   --t2-tint: #2e2e2d;
   --t2-placeholder: #2e2e2d;
-  --t3-bg: #2b2b29;
-  --t3-text: #eeeeea;
-  --t3-sub: #bdbdba;
-  --t3-mute: #a3a3a0;
-  --t3-line: #4a4a48;
-  --t3-card: #363634;
-  --t3-tint: #393937;
-  --t3-placeholder: #393937;
-  --t4-bg: #e6e6e2;
-  --t4-text: #141414;
-  --t4-sub: #464645;
-  --t4-mute: #60605e;
-  --t4-line: #cfcfcb;
-  --t4-card: #f5f5f3;
-  --t4-tint: #dcdcd8;
-  --t4-placeholder: #dcdcd8;
-  --t5-bg: #fbfbfa;
-  --t5-text: #141414;
-  --t5-sub: #525252;
-  --t5-mute: #6c6c6b;
-  --t5-line: #e2e2e1;
-  --t5-card: #fdfdfd;
-  --t5-tint: #efefef;
-  --t5-placeholder: #efefef;
+  --t3-bg: #fbfbfa;
+  --t3-text: #141414;
+  --t3-sub: #525252;
+  --t3-mute: #6c6c6b;
+  --t3-line: #e2e2e1;
+  --t3-card: #fdfdfd;
+  --t3-tint: #efefef;
+  --t3-placeholder: #efefef;
 }

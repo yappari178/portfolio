@@ -9,7 +9,7 @@ export async function Footer() {
   const year = process.env.LAST_UPDATED?.slice(0, 4);
 
   return (
-    <footer data-tone="5" className={styles.footer}>
+    <footer data-tone="3" className={styles.footer}>
       <div className="container">
         <div className={styles.inner}>
           <p className={styles.meta}>

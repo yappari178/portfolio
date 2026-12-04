@@ -4,7 +4,6 @@ import { opticalIndent } from "@/lib/optical";
 import { getProfile, getSection } from "@/lib/content";
 import { EmailCard } from "./EmailCard";
 import styles from "./Contact.module.css";
-import { revealDelay } from "@/lib/reveal";
 
 /** 反転（黒背景）セクション。Email / 職務経歴書 / GitHub の3つだけで、フォームは置かない */
 export async function Contact() {
@@ -13,15 +12,15 @@ export async function Contact() {
 
   return (
     <section
-      data-tone="5"
+      data-tone="3"
       id="contact"
       className={styles.contact}
       aria-labelledby="contact-title"
     >
       <div className="container">
-        <div className={styles.top} data-reveal="up">
-          <p className={`label ${styles.label}`}>(Contact)</p>
-          <p className={`label ${styles.label}`} aria-hidden="true">
+        <div className={styles.top}>
+          <p className={`label ${styles.label}`}>Contact</p>
+          <p className={`figure ${styles.num}`} aria-hidden="true">
             {section.num} / {String(section.total).padStart(2, "0")}
           </p>
         </div>
@@ -30,7 +29,6 @@ export async function Contact() {
           id="contact-title"
           className={styles.heading}
           data-spec="font"
-          data-reveal="wipe"
           // 1行目の T の余白ぶん左に寄せる（text-indent なので1行目だけ）
           style={{ textIndent: opticalIndent(contact.heading[0]) }}
         >
@@ -42,16 +40,10 @@ export async function Contact() {
             </Fragment>
           ))}
         </h2>
-        <p
-          className={styles.message}
-          data-reveal="up"
-          style={revealDelay(0, 0, 0.2)}
-        >
-          {contact.message}
-        </p>
+        <p className={styles.message}>{contact.message}</p>
 
         <ul className={styles.cards}>
-          <li data-reveal="up" style={revealDelay(0, 0.1, 0.3)}>
+          <li>
             <EmailCard
               email={links.email}
               className={`${styles.card} ${styles.main}`}
@@ -61,7 +53,7 @@ export async function Contact() {
               <span className={styles.cardName}>{links.email}</span>
             </EmailCard>
           </li>
-          <li data-reveal="up" style={revealDelay(1, 0.1, 0.3)}>
+          <li>
             <a href={links.resume} className={styles.card} download>
               <span className={styles.cardLabel}>Résumé</span>
               <span className={styles.cardName}>職務経歴書（PDF）</span>
@@ -70,7 +62,7 @@ export async function Contact() {
               </span>
             </a>
           </li>
-          <li data-reveal="up" style={revealDelay(2, 0.1, 0.3)}>
+          <li>
             <a
               href={links.github}
               className={styles.card}

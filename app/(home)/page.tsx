@@ -21,8 +21,8 @@ export default function Home() {
         <Profile />
         <Works />
         <Skills />
-        <ThisSite />
         <About />
+        <ThisSite />
         <Contact />
       </main>
       <Footer />
