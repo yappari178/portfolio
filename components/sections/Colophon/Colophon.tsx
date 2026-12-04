@@ -4,23 +4,23 @@ import { StackList } from "@/components/ui/StackList/StackList";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
 import { getProfile, getThisSite } from "@/lib/content";
-import styles from "./ThisSite.module.css";
+import styles from "./Colophon.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** 03 This Site：サインのアニメーションの作り方、コード、Lighthouse、ソース */
-export async function ThisSite() {
+/** 04 Colophon（奥付・旧 This Site）：このサイト自体の解説。サインのアニメーションの作り方、コード、Lighthouse、ソース */
+export async function Colophon() {
   const [site, profile] = await Promise.all([getThisSite(), getProfile()]);
   const { lighthouse } = site;
 
   return (
     <section
       data-tone="3"
-      id="this-site"
+      id="colophon"
       className="container section"
-      aria-labelledby="this-site-title"
+      aria-labelledby="colophon-title"
     >
-      <SectionHead id="this-site" />
+      <SectionHead id="colophon" />
 
       <div className={styles.intro}>
         <p className={styles.statement}>

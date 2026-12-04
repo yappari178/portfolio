@@ -15,12 +15,14 @@ type Props = {
   index: number;
   /** 2件目は左右反転（画面が右、情報が左） */
   reverse: boolean;
+  /** 1件目：画面を画面幅いっぱいに広げ、情報をその下に横長に置く */
+  feature?: boolean;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** 代表作 1件（ブラウザ枠 + 情報） */
-export function WorkCase({ work, index, reverse }: Props) {
+/** 代表作 1件（画面 + 情報）。1件目は画面幅いっぱい、2・3件目は左右を入れ替えた非対称 */
+export function WorkCase({ work, index, reverse, feature }: Props) {
   const titleId = `work-${work.slug}`;
   const { media, code } = work;
 
@@ -39,6 +41,7 @@ export function WorkCase({ work, index, reverse }: Props) {
     <article
       className={styles.case}
       data-reverse={reverse || undefined}
+      data-feature={feature || undefined}
       aria-labelledby={titleId}
       data-spec={index === 1 ? "space" : undefined}
     >

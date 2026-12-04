@@ -5,8 +5,8 @@ import { About } from "@/components/sections/About/About";
 import { Contact } from "@/components/sections/Contact/Contact";
 import { Hero } from "@/components/sections/Hero/Hero";
 import { Profile } from "@/components/sections/Profile/Profile";
-import { Skills } from "@/components/sections/Skills/Skills";
-import { ThisSite } from "@/components/sections/ThisSite/ThisSite";
+import { Expertise } from "@/components/sections/Expertise/Expertise";
+import { Colophon } from "@/components/sections/Colophon/Colophon";
 import { Works } from "@/components/sections/Works/Works";
 
 export default function Home() {
@@ -20,9 +20,9 @@ export default function Home() {
         <Hero />
         <Profile />
         <Works />
-        <Skills />
+        <Expertise />
         <About />
-        <ThisSite />
+        <Colophon />
         <Contact />
       </main>
       <Footer />

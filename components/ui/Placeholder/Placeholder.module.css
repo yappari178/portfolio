@@ -7,7 +7,8 @@
 .text {
   position: absolute;
   bottom: 12px;
-  left: 14px;
+  /* 画面幅いっぱいの面では、ラベルをページの余白の位置まで内側に寄せる（Works の 1 件目） */
+  left: var(--ph-inset, 14px);
   z-index: 1;
   font-family: var(--font-en);
   font-size: 10px;

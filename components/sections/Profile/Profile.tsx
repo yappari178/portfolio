@@ -3,7 +3,10 @@ import { getProfile } from "@/lib/content";
 import { CareerLength } from "@/components/ui/CareerLength/CareerLength";
 import styles from "./Profile.module.css";
 
-/** 自己紹介 → 強み 3つ → 基本情報の一列 */
+/**
+ * 自己紹介（PC は縦書き・右寄せ）と基本情報。
+ * PC は「左上にラベル、右に縦書きの文章、左下に基本情報」の非対称な構図（2026-12-04。強みは Expertise へ移した）
+ */
 export async function Profile() {
   const { intro, careerSince } = await getProfile();
 
@@ -27,51 +30,34 @@ export async function Profile() {
             </Fragment>
           ))}
         </p>
+
+        <dl className={styles.facts} data-spec="space">
+          {intro.facts.map((f) => (
+            <div key={f.label} className={styles.fact}>
+              <dt className={styles.factLabel}>{f.label}</dt>
+              <dd className={styles.factValue}>
+                {f.lines.map((line, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line.includes("{career}") ? (
+                      <>
+                        {line.split("{career}")[0]}
+                        <CareerLength since={careerSince} />
+                        {line.split("{career}")[1]}
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </Fragment>
+                ))}
+                {"note" in f && (
+                  <small className={styles.factNote}>{f.note}</small>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      <ol className={`${styles.strengths} indent-3`} data-spec="space">
-        {intro.strengths.map((s, i) => (
-          <li key={s.title} className={styles.strength}>
-            <span className={styles.num} aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3
-              className={styles.strengthTitle}
-              data-spec={i === 0 ? "font" : undefined}
-            >
-              {s.title}
-            </h3>
-            <p className={styles.strengthBody}>{s.body}</p>
-          </li>
-        ))}
-      </ol>
-
-      <dl className={`${styles.facts} indent-3`} data-spec="space">
-        {intro.facts.map((f) => (
-          <div key={f.label} className={styles.fact}>
-            <dt className={styles.factLabel}>{f.label}</dt>
-            <dd className={styles.factValue}>
-              {f.lines.map((line, i) => (
-                <Fragment key={i}>
-                  {i > 0 && <br />}
-                  {line.includes("{career}") ? (
-                    <>
-                      {line.split("{career}")[0]}
-                      <CareerLength since={careerSince} />
-                      {line.split("{career}")[1]}
-                    </>
-                  ) : (
-                    line
-                  )}
-                </Fragment>
-              ))}
-              {"note" in f && (
-                <small className={styles.factNote}>{f.note}</small>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

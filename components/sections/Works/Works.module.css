@@ -8,8 +8,9 @@
 }
 
 /* ---------- 代表作 ---------- */
+/* 代表作どうしはセクションの間と同じだけ離す（1 件ずつを独立した見せ場にする） */
 .case + .case {
-  margin-top: var(--space-group);
+  margin-top: var(--space-section);
 }
 
 .info {
@@ -45,6 +46,74 @@
   .case[data-reverse] .info {
     grid-row: 1;
     grid-column: 1 / 4;
+  }
+}
+
+/*
+ * ---------- 1 件目（feature） ----------
+ * 画面はページの左右の余白を越えて画面幅いっぱいに。情報はその下に、
+ * 左（1〜6 列）に番号と作品名、右（8〜12 列）に概要・担当・技術・リンク
+ */
+.case[data-feature] .mediaCol {
+  --ph-inset: max(
+    var(--page-margin),
+    calc((100vw - var(--page-max)) / 2 + var(--page-margin))
+  );
+
+  margin-inline: calc(50% - 50vw);
+}
+
+/* 画面幅いっぱいの画面の下に置く切り替えは、ページの左右の余白の内側に戻す */
+.case[data-feature] .seg {
+  padding-inline: var(--ph-inset);
+}
+
+@media (min-width: 1024px) {
+  .case[data-feature] {
+    row-gap: var(--space-group);
+  }
+
+  .case[data-feature] .mediaCol {
+    grid-column: 1 / -1;
+  }
+
+  .case[data-feature] .screen {
+    aspect-ratio: 16 / 7;
+  }
+
+  .case[data-feature] .info {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-column: 1 / -1;
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .case[data-feature] .idx {
+    grid-row: 1;
+    grid-column: 1 / 7;
+  }
+
+  .case[data-feature] .title {
+    grid-row: 2 / span 3;
+    grid-column: 1 / 7;
+    font-size: var(--fs-heading);
+  }
+
+  .case[data-feature] .lead {
+    grid-row: 1 / span 2;
+    grid-column: 8 / 13;
+    margin-top: 0;
+  }
+
+  .case[data-feature] .facts {
+    grid-row: 3;
+    grid-column: 8 / 13;
+  }
+
+  .case[data-feature] .links {
+    grid-row: 4;
+    grid-column: 8 / 13;
   }
 }
 

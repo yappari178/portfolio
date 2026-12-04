@@ -38,6 +38,7 @@ export async function Works() {
           key={work.slug}
           work={work}
           index={i + 1}
+          feature={i === 0}
           reverse={i % 2 === 1}
         />
       ))}

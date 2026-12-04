@@ -1,5 +1,6 @@
 /**
- * スキル一覧。レベルは 3 段階（盛らないこと。CLAUDE.md 7章）。
+ * Expertise セクション：強み（どう仕事をするか）と、スキル一覧。
+ * スキルのレベルは 3 段階（盛らないこと。CLAUDE.md 7章）。
  * ※ いまはワイヤーフレームの仮の値
  */
 
@@ -15,6 +16,22 @@ export type SkillCategory = {
   title: string;
   items: { name: string; level: SkillLevel }[];
 };
+
+/** 強み 3 つ（2026-12-04 に Profile から Expertise へ移した） */
+export const strengths = [
+  {
+    title: "デザインの意図を汲んだ実装",
+    body: "デザイン専門学校の出身。余白や文字組み、動きの速度まで、デザイナーの意図を理解して再現します。",
+  },
+  {
+    title: "運用まで見据えたコード",
+    body: "公開時だけでなく、その後の改修や更新のしやすさを考えて、保守性と拡張性のある構成で組みます。",
+  },
+  {
+    title: "気づかれない部分の改善",
+    body: "表示速度や操作感、アクセシビリティなど、目立たないけれど体験を左右する部分を継続的に整えます。",
+  },
+] as const;
 
 export const skills: SkillCategory[] = [
   {
