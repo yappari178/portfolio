@@ -11,10 +11,13 @@ import {
   saveSettings,
   type Settings,
 } from "./settings";
+import { GridSwitch } from "./GridSwitch";
 import styles from "./Customize.module.css";
 
 /**
- * 表示のカスタマイズ（右下のボタン）。カラー（ライト / デフォルト / ダーク）とスピード（1〜3）を見る人が選べる。
+ * 右下の「Grid · Display」。Grid は Inspect mode のスイッチ、Display は表示のカスタマイズ。
+ * 背景を持たない小さな文字のボタンで、ページの余白（右端・下端）にそろえて置く（2026-12-04）。
+ * 表示のカスタマイズ：カラー（ライト / デフォルト / ダーク）とスピード（1〜3）を見る人が選べる。
  * - 選択肢はネイティブのラジオボタン（矢印キーで選べる・読み上げにも対応）
  * - Esc・パネルの外のクリックで閉じ、ボタンにフォーカスを戻す
  * - 設定はこのブラウザにだけ保存（配色と動きは app/layout.tsx の bootScript が描画前に復元する）
@@ -142,22 +145,25 @@ export function Customize() {
         </section>
       )}
 
-      <button
-        ref={toggleRef}
-        type="button"
-        className={styles.toggle}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen(!open)}
-      >
-        <span className={styles.toggleIcon} aria-hidden="true">
-          Aa
+      <div className={styles.bar}>
+        <span className={styles.gridItem}>
+          <GridSwitch />
+          <span className={styles.dot} aria-hidden="true">
+            ·
+          </span>
         </span>
-        <span className={styles.toggleLabel}>
-          {open ? "Close" : "Customize"}
-        </span>
-        <span className="visually-hidden">（表示のカスタマイズ）</span>
-      </button>
+        <button
+          ref={toggleRef}
+          type="button"
+          className={styles.text}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Display"}
+          <span className="visually-hidden">（表示のカスタマイズ）</span>
+        </button>
+      </div>
     </div>
   );
 }

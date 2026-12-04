@@ -267,7 +267,7 @@ function ShotFigure({ label, shot }: { label: string; shot: Shot }) {
 
 function KpiItem({ kpi }: { kpi: Kpi }) {
   return (
-    <li className={styles.kpi}>
+    <li>
       <b className={styles.kpiValue}>
         {kpi.before && (
           <>

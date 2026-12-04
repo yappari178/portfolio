@@ -1,7 +1,6 @@
 import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Link from "next/link";
 import { getProfile, getSections } from "@/lib/content";
-import { GridSwitch } from "./GridSwitch";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
 
@@ -32,10 +31,6 @@ export async function Header() {
             </ul>
           </nav>
 
-          <div className={styles.grid}>
-            <GridSwitch />
-          </div>
-
           <a
             href={profile.links.github}
             className={`${styles.github} hover-line`}
@@ -46,7 +41,11 @@ export async function Header() {
             <span className="visually-hidden">（新しいタブで開きます）</span>
           </a>
 
-          <a href={profile.links.resume} className={styles.resume} download>
+          <a
+            href={profile.links.resume}
+            className={`${styles.resume} hover-line`}
+            download
+          >
             Résumé<span className={styles.pdf}> (PDF)</span>{" "}
             <Arrow dir="down" className={styles.arrow} />
           </a>

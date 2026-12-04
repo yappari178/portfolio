@@ -46,7 +46,7 @@
 /* ---------- 四隅 ---------- */
 .corners {
   position: absolute;
-  inset: auto var(--page-margin) 40px;
+  inset: auto var(--page-margin) var(--hero-corner-bottom);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: end;
@@ -60,35 +60,14 @@
   letter-spacing: var(--ls-label);
 }
 
-.cornerRight {
-  text-align: right;
-}
-
-.scroll {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  font-family: var(--font-en);
-  font-feature-settings: "case"; /* カッコ・記号を大文字の高さに合わせる */
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
-}
-
-.scrollLine {
-  width: 1px;
-  height: 46px;
-  background: linear-gradient(var(--color-text), transparent);
+.cornerCenter {
+  text-align: center;
 }
 
 @media (max-width: 767px) {
-  .cornerLeft,
-  .cornerRight {
-    visibility: hidden;
-  }
-
-  .scrollLine {
-    height: 34px;
+  /* スマホは四隅の文字を出さない（右下の Display ボタンだけ） */
+  .corners {
+    display: none;
   }
 
   /* SP は補足を2行目に小さく（ワイヤー mobile.html の .role span） */

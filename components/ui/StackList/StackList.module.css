@@ -1,0 +1,18 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-en);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.item {
+  white-space: nowrap;
+}
+
+/* 区切りは項目の後ろに付ける（折り返したとき、行頭に「/」が来ないように） */
+.item:not(:last-child)::after {
+  padding-inline: 0.45em;
+  color: var(--color-text-mute);
+  content: "/";
+}

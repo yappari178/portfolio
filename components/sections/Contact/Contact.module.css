@@ -49,45 +49,26 @@
   letter-spacing: var(--ls-ja);
 }
 
-.cards {
+/*
+ * 連絡先：カードにせず、大きな文字のリンクを縦に 3 行（2026-12-04）。
+ * PC はラベルを左の 3 列、リンクを 4 列目から（ページ全体の「4 列目から始まる」軸にそろえる）
+ */
+.links {
   display: grid;
-  gap: 14px var(--grid-gap);
+  gap: var(--space-near);
   margin-top: var(--space-group);
 }
 
-/*
- * カード：スマホは「ラベル / 名前」の右に矢印、PC は上にラベル・下に名前と矢印
- */
-.card {
+.link {
   display: grid;
   grid-template-areas:
-    "label arrow"
-    "name arrow";
-  grid-template-columns: 1fr auto;
-  row-gap: 10px;
-  align-items: center;
-  height: 100%;
-  padding: clamp(18px, 13.54px + 1.143vw, 30px)
-    clamp(18px, 14.29px + 0.952vw, 28px);
-  background: var(--color-tint);
-  border-radius: 4px;
-  transition: background-color var(--dur-hover);
+    "label"
+    "name";
+  row-gap: var(--space-tight);
+  align-items: baseline;
 }
 
-.card:hover {
-  background: color-mix(in srgb, var(--color-text) 12%, var(--color-bg));
-}
-
-.main {
-  color: var(--color-bg);
-  background: var(--color-text);
-}
-
-.main:hover {
-  background: color-mix(in srgb, var(--color-text) 88%, var(--color-bg));
-}
-
-.cardLabel {
+.linkLabel {
   grid-area: label;
   font-family: var(--font-en);
   font-size: var(--fs-label);
@@ -99,40 +80,50 @@
   letter-spacing: var(--ls-label);
 }
 
-.main .cardLabel {
-  color: color-mix(in srgb, var(--color-bg) 70%, var(--color-text));
-}
-
-.cardName {
+/* 名前と矢印はひと続き。ホバーで名前の下に線が伸びる */
+.linkName {
   grid-area: name;
+  justify-self: start;
   min-width: 0;
-  font-size: clamp(17px, 14.4px + 0.667vw, 24px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  padding-bottom: 0.08em;
+  font-family: var(--font-ja-display);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-display);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px
+    no-repeat;
+  transition: background-size var(--dur-move) var(--ease-out);
 }
 
 .arrow {
-  grid-area: arrow;
-  font-size: clamp(17px, 14.4px + 0.667vw, 24px);
-  line-height: 1.2;
+  grid-area: name;
+  justify-self: end;
+  font-size: var(--fs-title);
+  line-height: 1;
 }
 
-.card[data-copied] .arrow {
+.link[data-copied] .arrow {
   font-family: var(--font-en);
-  font-size: 13px;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+}
+
+@media (hover: hover) {
+  .link:hover .linkName {
+    background-size: 100% 1px;
+  }
 }
 
 @media (min-width: 1024px) {
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .card {
-    grid-template-areas:
-      "label label"
-      "name arrow";
-    row-gap: 30px;
-    align-items: end;
+  .link {
+    grid-template-areas: "label name";
+    grid-template-columns:
+      calc((100% + var(--grid-gap)) / 12 * 3 - var(--grid-gap))
+      1fr;
+    column-gap: var(--grid-gap);
   }
 }

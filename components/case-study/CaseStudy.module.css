@@ -67,16 +67,12 @@
   font-size: 16px;
   font-style: normal;
   font-weight: 300;
-  border: 1px solid var(--color-text);
-  border-radius: 50%;
-  transition:
-    color var(--dur-hover),
-    background-color var(--dur-hover);
+  transition: transform var(--dur-move) var(--ease-out);
 }
 
+/* 丸い枠はやめ、× の記号だけ。ホバーで少し回す */
 .close:hover i {
-  color: var(--color-bg);
-  background: var(--color-text);
+  transform: rotate(90deg);
 }
 
 /* ---------- 本文 ---------- */
@@ -204,7 +200,6 @@
 .code {
   margin-top: 24px;
   overflow: hidden;
-  border-radius: 8px;
 }
 
 .ba {
@@ -253,20 +248,14 @@
   gap: clamp(10px, 7.77px + 0.571vw, 16px);
 }
 
-.kpi {
-  padding: clamp(18px, 16.51px + 0.381vw, 22px)
-    clamp(16px, 14.51px + 0.381vw, 20px);
-  background: var(--color-tint);
-  border-radius: 4px;
-}
-
+/* 改善の数値：タイルにせず、大きな数字 + 小さな説明だけ（トップの Lighthouse と同じ扱い） */
 .kpiValue {
   display: block;
-  font-family: var(--font-en);
-  font-size: clamp(28px, 25.77px + 0.571vw, 34px);
-  font-weight: 500;
+  font-family: var(--font-figure);
+  font-size: var(--fs-heading);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 /* 「00 → 00」の矢印。数字より細く・薄くして、数字を主役にする */

@@ -53,11 +53,10 @@
   position: relative;
 }
 
-/* 画面は枠を付けず、角を少しだけ丸めた面として見せる（2026-11-30「静かなミニマル」） */
+/* 画面は枠も角丸も付けず、面として置くだけ（2026-12-04） */
 .frame {
   overflow: hidden;
   background: var(--color-placeholder);
-  border-radius: 4px;
 }
 
 .screen {
@@ -87,16 +86,13 @@
   object-position: top;
 }
 
-/* ---------- Design / Code 切り替え ---------- */
+/* ---------- Design / Code 切り替え ----------
+ * 画面の下に置く文字のタブ。選んでいる方だけ文字色＋下線、もう一方は補足色（ピル型の面はやめた）
+ */
 .seg {
-  position: absolute;
-  right: clamp(10px, 7.77px + 0.571vw, 16px);
-  bottom: clamp(10px, 7.77px + 0.571vw, 16px);
-  z-index: 2;
   display: flex;
-  padding: 4px;
-  background: rgb(20 20 20 / 86%);
-  border-radius: var(--radius-pill);
+  gap: var(--space-near);
+  margin-top: var(--space-tight);
 }
 
 /* JS が無いと切り替えられないので出さない */
@@ -105,30 +101,29 @@ html:not([data-js]) .seg {
 }
 
 .segButton {
-  padding: 8px 14px;
+  padding-block: 6px;
   font-family: var(--font-en);
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 500;
+  font-feature-settings: "case";
   line-height: 1;
-  color: #bbb;
-  border-radius: var(--radius-pill);
+  color: var(--color-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px
+    no-repeat;
   transition:
     color var(--dur-hover),
-    background-color var(--dur-hover);
+    background-size var(--dur-move) var(--ease-out);
 }
 
 .segButton:hover {
-  color: var(--color-white);
+  color: var(--color-text);
 }
 
 .segButton[aria-pressed="true"] {
-  color: #141414; /* 切り替えは常に黒地なので、ページのトーンに関係なく固定 */
-  background: var(--color-white);
-}
-
-.segButton:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 1px;
+  color: var(--color-text);
+  background-size: 100% 1px;
 }
 
 /* ---------- 情報 ---------- */
@@ -228,6 +223,11 @@ html:not([data-js]) .seg {
   letter-spacing: 0.04em;
 }
 
+/* 一覧は細い罫線だけで区切る（サイトで罫線を使うのはここだけ） */
+.rows {
+  border-bottom: 1px solid var(--color-line);
+}
+
 .row {
   position: relative;
   display: grid;
@@ -238,11 +238,8 @@ html:not([data-js]) .seg {
   grid-template-columns: 1fr auto;
   gap: 10px 20px;
   align-items: center;
-  /* 行同士は線で仕切らず、余白とホバー時の面で見せる。面がはみ出すぶん左右に余白を持たせる */
-  padding: 20px 16px;
-  margin-inline: -16px;
-  border-radius: 6px;
-  transition: background-color var(--dur-hover);
+  padding-block: var(--space-near);
+  border-top: 1px solid var(--color-line);
 }
 
 .rowYear {
@@ -283,16 +280,12 @@ html:not([data-js]) .seg {
 }
 
 .nda {
-  display: inline-block;
-  padding: 6px 8px;
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: var(--fs-label);
   font-weight: 500;
   line-height: 1;
   color: var(--color-text-mute);
-  letter-spacing: 0.1em;
-  border: 1px dashed color-mix(in srgb, var(--color-text-mute) 60%, transparent);
-  border-radius: var(--radius-chip);
+  letter-spacing: var(--ls-label);
 }
 
 /* 行全体をリンクの押せる範囲にする */
@@ -311,9 +304,17 @@ html:not([data-js]) .seg {
   outline-offset: -2px;
 }
 
+/* ホバーでタイトルに下線（リンクのある行だけ） */
+.rowTitle a {
+  padding-bottom: 3px;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px
+    no-repeat;
+  transition: background-size var(--dur-move) var(--ease-out);
+}
+
 @media (hover: hover) {
-  .row:hover {
-    background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  .row:hover .rowTitle a {
+    background-size: 100% 1px;
   }
 }
 
@@ -321,8 +322,7 @@ html:not([data-js]) .seg {
   .row {
     grid-template-areas: "year title role end";
     grid-template-columns: 72px 1.5fr 1fr 48px;
-    min-height: 84px;
-    padding: 20px 16px;
+    min-height: 88px;
   }
 }
 
@@ -339,7 +339,6 @@ html:not([data-js]) .seg {
   overflow: hidden;
   pointer-events: none;
   background: var(--color-placeholder);
-  box-shadow: 0 20px 40px rgb(0 0 0 / 8%);
   opacity: 0;
   transition:
     opacity var(--dur-hover),

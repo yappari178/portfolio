@@ -5,7 +5,7 @@ import { getProfile, getSection } from "@/lib/content";
 import { EmailCard } from "./EmailCard";
 import styles from "./Contact.module.css";
 
-/** 反転（黒背景）セクション。Email / 職務経歴書 / GitHub の3つだけで、フォームは置かない */
+/** 反転（墨色）セクション。Email / 職務経歴書 / GitHub の3つを大きな文字のリンクで縦に並べる（カードにしない）。フォームは置かない */
 export async function Contact() {
   const { contact, links } = await getProfile();
   const section = getSection("contact");
@@ -42,21 +42,21 @@ export async function Contact() {
         </h2>
         <p className={styles.message}>{contact.message}</p>
 
-        <ul className={styles.cards}>
+        <ul className={styles.links}>
           <li>
             <EmailCard
               email={links.email}
-              className={`${styles.card} ${styles.main}`}
+              className={styles.link}
               arrowClassName={styles.arrow}
             >
-              <span className={styles.cardLabel}>Email</span>
-              <span className={styles.cardName}>{links.email}</span>
+              <span className={styles.linkLabel}>Email</span>
+              <span className={styles.linkName}>{links.email}</span>
             </EmailCard>
           </li>
           <li>
-            <a href={links.resume} className={styles.card} download>
-              <span className={styles.cardLabel}>Résumé</span>
-              <span className={styles.cardName}>職務経歴書（PDF）</span>
+            <a href={links.resume} className={styles.link} download>
+              <span className={styles.linkLabel}>Résumé</span>
+              <span className={styles.linkName}>職務経歴書（PDF）</span>
               <span className={styles.arrow} aria-hidden="true">
                 <Arrow dir="down" />
               </span>
@@ -65,12 +65,12 @@ export async function Contact() {
           <li>
             <a
               href={links.github}
-              className={styles.card}
+              className={styles.link}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className={styles.cardLabel}>Code</span>
-              <span className={styles.cardName}>
+              <span className={styles.linkLabel}>Code</span>
+              <span className={styles.linkName}>
                 GitHub
                 <span className="visually-hidden">
                   （新しいタブで開きます）

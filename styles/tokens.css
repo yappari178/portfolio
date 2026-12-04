@@ -84,6 +84,8 @@
   --grid-columns: 12;
   --grid-gap: clamp(16px, 13.03px + 0.762vw, 24px);
   --header-height: 76px;
+  /* Hero の四隅の文字と、右下の「Grid · Display」の下端の高さ（同じ線にそろえる） */
+  --hero-corner-bottom: clamp(16px, 7.09px + 2.286vw, 40px);
 
   /* ---------- Spacing ----------
    * 余白は 4 段階 + 「間」。関係の近いものほど近く、違う話題ほど大きく離す。
@@ -106,7 +108,6 @@
 
   /* ---------- Misc ---------- */
   --radius-pill: 999px;
-  --radius-chip: 4px;
   --font-figure: var(
     --font-display
   ); /* 年号・番号は Cardo の数字（等幅は使わない） */

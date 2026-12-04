@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Image from "next/image";
-import { Chips } from "@/components/ui/Chips/Chips";
+import { StackList } from "@/components/ui/StackList/StackList";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { SectionHead } from "@/components/ui/SectionHead/SectionHead";
 import { getProfile, getThisSite } from "@/lib/content";
@@ -72,7 +72,7 @@ export async function ThisSite() {
           <h3 className="label">Lighthouse（Mobile）</h3>
           <ul className={styles.scores}>
             {lighthouse.scores.map((s) => (
-              <li key={s.label} className={styles.score}>
+              <li key={s.label}>
                 <b className={styles.scoreValue}>
                   {s.value ?? (
                     <>
@@ -91,7 +91,7 @@ export async function ThisSite() {
               : "公開後に計測して掲載します"}
           </p>
 
-          <Chips items={site.stack} label="使用技術" />
+          <StackList items={site.stack} label="使用技術" />
 
           <a
             href={profile.links.source}

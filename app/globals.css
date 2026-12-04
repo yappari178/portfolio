@@ -219,7 +219,6 @@ p {
   line-height: 1;
   color: var(--color-bg);
   background: var(--color-text);
-  border-radius: var(--radius-pill);
   transform: translateY(calc(-100% - 16px));
 }
 

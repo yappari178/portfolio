@@ -1,7 +1,7 @@
 import { Arrow } from "@/components/ui/Arrow/Arrow";
 import Link from "next/link";
 import { opticalIndent } from "@/lib/optical";
-import { Chips } from "@/components/ui/Chips/Chips";
+import { StackList } from "@/components/ui/StackList/StackList";
 import { CodeBlock } from "@/components/ui/CodeBlock/CodeBlock";
 import { Placeholder } from "@/components/ui/Placeholder/Placeholder";
 import type { Work } from "@/content/works";
@@ -85,7 +85,7 @@ export function WorkCase({ work, index, reverse }: Props) {
           <div className={styles.fact}>
             <dt>Stack</dt>
             <dd>
-              <Chips items={work.stack} />
+              <StackList items={work.stack} />
             </dd>
           </div>
         </dl>

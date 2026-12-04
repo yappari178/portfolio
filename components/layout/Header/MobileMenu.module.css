@@ -177,9 +177,7 @@
 }
 
 .resume {
-  padding: 12px 18px;
-  border: 1px solid var(--color-inverse-text);
-  border-radius: var(--radius-pill);
+  padding-block: 12px;
 }
 
 .github {

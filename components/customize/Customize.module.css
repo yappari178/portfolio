@@ -10,73 +10,92 @@
   --c-line: rgb(255 255 255 / 14%);
   --c-hover: rgb(255 255 255 / 6%);
 
+  /* 右端はページの左右マージン、下端は Hero の四隅の文字と同じ高さ */
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(var(--page-margin), env(safe-area-inset-right));
+  /* ボタンの高さ（32px）の中で文字は上下中央にあるので、そのぶん下げて文字の下端を四隅の文字にそろえる */
+  bottom: max(
+    calc(var(--hero-corner-bottom) - (32px - var(--fs-label)) / 2),
+    env(safe-area-inset-bottom)
+  );
   z-index: 300; /* ヘッダー（100）より上 */
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-end;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 2 * var(--page-margin));
   font-family: var(--font-sans);
   font-feature-settings: normal;
-  color: var(--c-text);
   letter-spacing: 0;
 }
 
-/* ---------- ボタン ---------- */
-.toggle {
-  display: inline-flex;
-  gap: 10px;
+/* ---------- 「Grid · Display」 ----------
+ * 背景色はページと同じ色（面には見えない）。下のコンテンツと重なったときに文字が読めるようにするためだけ
+ */
+.bar {
+  display: flex;
   align-items: center;
-  height: 44px;
-  padding: 0 18px 0 8px;
+  padding-left: 12px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.gridItem {
+  display: none;
+  align-items: center;
+}
+
+/* Grid（Inspect mode）は PC だけ */
+@media (min-width: 1024px) {
+  .gridItem {
+    display: inline-flex;
+  }
+}
+
+.dot {
+  padding-inline: 10px;
+  font-size: var(--fs-label);
+  color: var(--color-text-mute);
+}
+
+.text {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
   font-family: var(--font-en);
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 500;
+  font-feature-settings: "case";
   line-height: 1;
-  color: var(--c-text);
-  letter-spacing: 0.04em;
-  background: var(--c-bg);
-  border-radius: var(--radius-pill);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
-  transition: transform var(--dur-move) var(--ease-out);
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  transition: color var(--dur-hover);
 }
 
-.toggle:hover {
-  transform: translateY(-2px);
+.text:hover {
+  color: var(--color-text-sub);
 }
 
-.toggleIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--c-bg);
-  letter-spacing: -0.02em;
-  background: var(--c-text);
-  border-radius: 50%;
+/* Grid のオン・オフを示す小さな四角（オンで塗る・注釈の色） */
+.mark {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentcolor;
+  transition: background-color var(--dur-hover);
 }
 
-/* スマホは丸いボタンだけ */
-@media (max-width: 767px) {
-  .toggle {
-    justify-content: center;
-    width: 44px;
-    padding: 0;
-  }
+.switch[aria-checked="true"] {
+  color: var(--color-inspect);
+}
 
-  .toggleLabel {
-    display: none;
-  }
+.switch[aria-checked="true"] .mark {
+  background: currentcolor;
 }
 
 .root :focus-visible {
-  outline: 2px solid var(--c-text);
+  outline: 2px solid currentcolor;
   outline-offset: 2px;
 }
 
@@ -88,9 +107,10 @@
   padding: 22px 20px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  color: var(--c-text);
   background: var(--c-bg);
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgb(0 0 0 / 30%);
+  /* 角丸と影はやめ、墨色の面 + 細い縁（暗いトーンの上でも輪郭が分かるように） */
+  outline: 1px solid var(--c-line);
   animation: panel-in var(--dur-move) var(--ease-out);
 }
 
@@ -169,7 +189,6 @@
   gap: 4px;
   padding: 10px 12px;
   cursor: pointer;
-  border-radius: 8px;
   box-shadow: inset 0 0 0 1px var(--c-line);
   transition:
     background-color var(--dur-hover),
@@ -230,7 +249,6 @@
   display: flex;
   height: 22px;
   overflow: hidden;
-  border-radius: 4px;
   /* いちばん暗い色がパネルの地と同じなので、うっすら縁取って見分けられるように */
   box-shadow: 0 0 0 1px var(--c-line);
 }

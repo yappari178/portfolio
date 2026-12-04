@@ -4,31 +4,6 @@
   background: var(--color-placeholder);
 }
 
-.ph::before,
-.ph::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
-.ph::before {
-  background: linear-gradient(
-    to top right,
-    transparent calc(50% - 0.5px),
-    color-mix(in srgb, var(--color-text) 12%, var(--color-placeholder)) 50%,
-    transparent calc(50% + 0.5px)
-  );
-}
-
-.ph::after {
-  background: linear-gradient(
-    to top left,
-    transparent calc(50% - 0.5px),
-    color-mix(in srgb, var(--color-text) 12%, var(--color-placeholder)) 50%,
-    transparent calc(50% + 0.5px)
-  );
-}
-
 .text {
   position: absolute;
   bottom: 12px;

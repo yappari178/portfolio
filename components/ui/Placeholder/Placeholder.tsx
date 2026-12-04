@@ -1,6 +1,6 @@
 import styles from "./Placeholder.module.css";
 
-/** 画像・動画が用意できるまでの仮の枠（ワイヤーフレームの .ph：対角線入りのグレー） */
+/** 画像・動画が用意できるまでの仮の面。無地の面に小さなラベルだけ（2026-12-04 に対角線の×をやめた） */
 export function Placeholder({
   label,
   className,

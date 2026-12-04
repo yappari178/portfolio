@@ -7,11 +7,12 @@ import {
   setInspect,
   subscribeInspect,
 } from "@/lib/inspect-store";
-import styles from "./Header.module.css";
+import styles from "./Customize.module.css";
 
 /**
- * Inspect mode のスイッチ。オンで <html data-inspect> が付く
- * （重ね表示は components/inspect/InspectLayer.tsx）
+ * Inspect mode のスイッチ（右下の「Grid · Display」の Grid）。オンで <html data-inspect> が付く
+ * （重ね表示は components/inspect/InspectLayer.tsx。PC＝1024px 以上のみ）。
+ * 見た目は文字だけ。オンのときは小さな四角が塗られ、文字が注釈の色になる
  */
 export function GridSwitch() {
   const on = useSyncExternalStore(
@@ -25,12 +26,10 @@ export function GridSwitch() {
       type="button"
       role="switch"
       aria-checked={on}
-      className={styles.switch}
+      className={`${styles.text} ${styles.switch}`}
       onClick={() => setInspect(!on)}
     >
-      <span className={styles.track} aria-hidden="true">
-        <span className={styles.thumb} />
-      </span>
+      <span className={styles.mark} aria-hidden="true" />
       Grid
       <span className="visually-hidden">（グリッド線と余白の数値を表示）</span>
     </button>

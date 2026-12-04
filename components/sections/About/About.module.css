@@ -62,16 +62,9 @@
   color: var(--color-text-mute);
 }
 
+/* 箱で囲まず、ラベル + 本文だけで置く（2026-12-04） */
 .looking {
-  padding: clamp(24px, 15.09px + 2.286vw, 48px);
   margin-top: var(--space-group);
-  background: var(--color-tint);
-  border-radius: 4px;
-}
-
-/* 面（surface）の上では補足文字の色だとコントラストが足りないので、一段濃い色に */
-.looking .smallLabel {
-  color: var(--color-text-sub);
 }
 
 .smallLabel {

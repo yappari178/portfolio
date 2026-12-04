@@ -39,12 +39,9 @@ export async function Hero() {
       </div>
 
       <div className={`${styles.corners} intro-fade`}>
-        <p className={styles.cornerLeft}>{profile.hero.cornerLeft}</p>
-        <a className={styles.scroll} href="#profile">
-          Scroll
-          <span className={styles.scrollLine} aria-hidden="true" />
-        </a>
-        <p className={styles.cornerRight}>
+        <p>{profile.hero.cornerLeft}</p>
+        {/* 右下は固定の「Grid · Display」が同じ高さに来るので、ここは左と中央の 2 つだけ */}
+        <p className={styles.cornerCenter}>
           {profile.hero.cornerRight}
           {lighthouseText}
         </p>

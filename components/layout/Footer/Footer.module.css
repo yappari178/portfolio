@@ -1,7 +1,8 @@
 /* desktop.html / mobile.html の footer */
 
 .footer {
-  padding-bottom: clamp(30px, 24.8px + 1.333vw, 44px);
+  /* 右下に固定の「Grid · Display」があるので、そのぶん下を空けて重ならないようにする */
+  padding-bottom: calc(var(--hero-corner-bottom) + 56px);
   /* 背景はページ全体のトーン（Contact と同じ暗い色）に任せる */
   color: var(--color-text-mute);
 }

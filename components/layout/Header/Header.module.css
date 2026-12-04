@@ -31,8 +31,7 @@
   align-items: center;
 }
 
-.nav,
-.grid {
+.nav {
   display: none;
 }
 
@@ -42,7 +41,8 @@
 }
 
 .link,
-.github {
+.github,
+.resume {
   font-family: var(--font-en);
   font-weight: 500;
   line-height: 1;
@@ -52,28 +52,14 @@
   font-size: 13px;
 }
 
-.github {
-  font-size: 10px;
-}
-
+.github,
 .resume {
-  display: inline-block;
-  padding: 8px 11px;
-  font-family: var(--font-en);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-pill);
-  transition:
-    color var(--dur-hover),
-    background-color var(--dur-hover);
+  font-size: 12px;
 }
 
-.resume:hover {
-  color: var(--color-bg);
-  background: var(--color-text);
+/* 職務経歴書も GitHub と同じ文字のリンク（2026-12-04 に枠付きのピル型をやめた） */
+.resume {
+  white-space: nowrap;
 }
 
 /* スマホ・タブレットでは「(PDF)」を読み上げだけにする */
@@ -84,56 +70,6 @@
   overflow: hidden;
   white-space: nowrap;
   clip: rect(0 0 0 0);
-}
-
-/* ---------- Grid スイッチ ---------- */
-.switch {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  font-family: var(--font-en);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  font-feature-settings: "case";
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
-  line-height: 1;
-  color: var(--color-text-sub);
-}
-
-.track {
-  position: relative;
-  display: inline-block;
-  width: 30px;
-  height: 18px;
-  background: var(--color-line);
-  border-radius: 9px;
-  transition: background-color var(--dur-hover);
-}
-
-.thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  background: var(--color-white);
-  border-radius: 50%;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
-  transition: transform var(--dur-hover) var(--ease-out);
-}
-
-/* オンのときは Inspect mode の注釈と同じ色 */
-.switch[aria-checked="true"] {
-  color: var(--color-inspect);
-}
-
-.switch[aria-checked="true"] .track {
-  background: var(--color-inspect);
-}
-
-.switch[aria-checked="true"] .thumb {
-  transform: translateX(12px);
 }
 
 /* ---------- PC ---------- */
@@ -147,17 +83,12 @@
     --gap: clamp(20px, -19.38px + 3.846vw, 36px);
   }
 
-  .nav,
-  .grid {
+  .nav {
     display: flex;
   }
 
-  .github {
-    font-size: 13px;
-  }
-
+  .github,
   .resume {
-    padding: 12px 20px;
     font-size: 13px;
   }
 
